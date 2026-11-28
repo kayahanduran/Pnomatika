@@ -65,6 +65,7 @@ svg path.wire.P:not(.sel),svg path.wire.TP:not(.sel){stroke:var(--pw)}
 #trg .tc{min-height:44px;padding:10px 16px;font-size:14px;font-weight:600}
 #trg input[type=range]{flex:1 1 180px;min-width:160px}
 svg circle.hb,svg rect.hb{fill:var(--card)}svg .hb.d{stroke:var(--bad)}svg .hb.r{stroke:var(--acc)}
+#ar{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}#ar[hidden]{display:none}#ar>div{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;max-width:520px;width:100%;max-height:80vh;overflow:auto}#arb{white-space:pre-wrap;font:14px/1.45 inherit;font-family:inherit;margin:10px 0}
 svg rect.ph{fill:transparent;stroke:none}
 svg text.hg{stroke:none;font-family:system-ui,-apple-system,sans-serif;font-weight:700;pointer-events:none}
 #th,.th{touch-action:pan-x}
@@ -75,7 +76,7 @@ svg text.hg{stroke:none;font-family:system-ui,-apple-system,sans-serif;font-weig
 svg path.wire.hl{stroke:var(--bad)!important;stroke-width:5;stroke-dasharray:none!important}
 #zb{position:fixed;right:8px;top:130px;z-index:15;display:flex;flex-direction:column;gap:6px}
 #zb button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;font-size:19px;line-height:1;opacity:.88;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
-button:disabled{opacity:.4}#bm[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.4}#bm[aria-pressed="true"],#bh[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 svg rect.grp{fill:var(--acc);fill-opacity:.05;stroke:var(--acc);stroke-dasharray:7 4;stroke-width:1.5;pointer-events:none}svg rect.grp.on{fill-opacity:.1;stroke-width:2.5}
 svg rect.msb{fill:var(--acc);fill-opacity:.15;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:5 3;pointer-events:none}
 .top{gap:8px}.top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
@@ -104,10 +105,10 @@ button{min-height:36px}#ta,input{-webkit-user-select:text;user-select:text}
 </style></head><body>
 <header><div class="top"><button id="bmenu" class="ib" aria-label="Menü">☰</button><b id="pn">Devre</b><div class="seg"><button id="md" aria-pressed="true">Tasarım</button><button id="mr" aria-pressed="false">Uygulama</button></div><button id="bi" class="ib" aria-label="Bilgi" aria-pressed="false">ⓘ</button></div></header>
 <div id="info"></div><svg id="cv"></svg>
-<div id="lb"><button id="bm" class="dm" aria-pressed="false" aria-label="Çoklu seçim"><i>☑</i><span>Çoklu</span></button><button id="bg" class="dm" disabled aria-label="Gruplandır"><i>▣</i><span>Grupla</span></button><button id="bu" class="dm" disabled aria-label="Grubu çöz"><i>▢</i><span>Çöz</span></button><button id="bs" class="dm" aria-label="Akıllı güzergah"><i>⤳</i><span>Rota</span></button><button id="bl" class="rm" aria-pressed="false" aria-label="Mandal modu"><i>🔒</i><span>Mandal</span></button><button id="bq" class="rm" aria-label="Başa al"><i>↺</i><span>Başa al</span></button></div>
+<div id="lb"><button id="bm" class="dm" aria-pressed="false" aria-label="Çoklu seçim"><i>☑</i><span>Çoklu</span></button><button id="bg" class="dm" disabled aria-label="Gruplandır"><i>▣</i><span>Grupla</span></button><button id="bu" class="dm" disabled aria-label="Grubu çöz"><i>▢</i><span>Çöz</span></button><button id="bs" class="dm" aria-label="Akıllı güzergah"><i>⤳</i><span>Rota</span></button><button id="bl" class="rm" aria-pressed="false" aria-label="Mandal modu"><i>🔒</i><span>Mandal</span></button><button id="bh" class="rm" aria-pressed="false" aria-label="Tüm valflere hava"><i>💨</i><span>Hava yok</span></button><button id="bq" class="rm" aria-label="Başa al"><i>↺</i><span>Başa al</span></button></div>
 <div id="dr" hidden><div id="drb"></div><aside id="drp"><div class="dh"><b>Menü</b><button id="dx" class="ib" aria-label="Kapat">✕</button></div>
 <h4>Projelerim</h4><button id="pnew" class="wide p">＋ Yeni proje</button><div id="plist"></div>
-<h4>Araçlar</h4><button id="bx" class="wide">📐 Örnek devre (yeni projede aç)</button><button id="bc" class="wide">🗑 Devreyi temizle</button><button id="be" class="wide">⇅ Dışa / içe aktar</button><button id="bth" class="wide">🎨 Tema</button></aside></div>
+<h4>Araçlar</h4><button id="bx" class="wide">📐 Örnek devre (yeni projede aç)</button><button id="bc" class="wide">🗑 Devreyi temizle</button><button id="be" class="wide">⇅ Dışa / içe aktar</button><button id="bth" class="wide">🎨 Tema</button><h4>📷 Fotoğraftan şema</h4><button id="bph" class="wide p">📷 Fotoğraf çek / seç</button><button id="bai" class="wide">⚙ Bağlantı ayarı</button><button id="bsh" class="wide">🔗 Ayar linkini kopyala (arkadaşa gönder)</button><input type="file" id="fph" accept="image/*" hidden></aside></div><div id="ar" hidden><div><b id="art"></b><pre id="arb"></pre><button id="aro" class="p">Tamam</button></div></div>
 <div id="trg"></div><section id="pal"><nav id="tabs"></nav><div id="sub"></div><div id="th"></div></section>
 <div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button></div><div id="toast"></div><div id="io" hidden><div><textarea id="ta"></textarea><p style="margin:8px 0 0;display:flex;gap:8px"><button id="imp" class="p">İçe aktar</button><button id="cls">Kapat</button></p></div></div>
 <script>
@@ -262,7 +263,7 @@ const PT0=[[8,45,'1'],[92,45,'2']],ORP=[[8,52,'1'],[92,52,'1'],[50,12,'2']];
 const PT={'Filtre, manuel tahliyeli':PT0,'Filtre, otomatik tahliyeli':PT0,'Yağlayıcı':PT0,'Regülatör (ayarlı, tahliyeli)':PT0,'FRL ünitesi (filtre-regülatör-yağlayıcı)':[[6,45,'1'],[214,45,'2']],'Çekvalf (yaysız)':[[10,45,'1'],[90,45,'2']],'Pilot kumandalı çekvalf':[[10,45,'1'],[90,45,'2'],[54,82,'Z']],'Kısma valfi (ayarlı)':[[10,45,'1'],[90,45,'2']],'Tek yönlü hız kontrol':PT0,'Hızlı egzoz valfi':[[8,40,'1'],[92,40,'2'],[50,66,'3']],'Çift yönlü valf (OR)':ORP,'İki basınç valfi (AND)':ORP,'Emniyet valfi (ayarlı)':[[50,80,'1'],[50,10,'2']],'Kompresör':PT0,'Pnömatik motor':PT0,'Yarım dönel aktüatör':[[45,16,'A'],[75,16,'B']],'Hava tankı':[[50,16,'1'],[50,72,'2']],'Manometre':[[50,76,'1']],'Susturucu':[[50,14,'1']],'Ana hava (basınç kaynağı)':[[50,76,'1']]};
 S.forEach(s=>{if(!s.g[3])s.g[3]=PT[s.tr]||[];if(s.g[4])s.cy=s.g[4]});
 const CAT=[['valve','Valfler'],['cyl','Silindirler'],['prep','Hava hazırlama'],['aux','Yardımcı / mantık'],['plant','Kaynak / diğer'],['fit','Rakor / bağlantı']];
-let mode='d',latch=false,lastv=null;const held=new Map();let delArm=null,hlW=null,LP=null,multi=false,lpT=0,tapN=0,tapT=0,dup=null,hlP=null;const msel=new Set();
+let mode='d',latch=false,lastv=null;const held=new Map();let delArm=null,hlW=null,LP=null,multi=false,lpT=0,tapN=0,tapT=0,dup=null,hlP=null,airAll=false;const airBar=6;const msel=new Set();
 let comps=[],wires=[],sel=null,nid=1,pend=null,drag=null,vb={x:-20,y:-20,w:640,h:640};
 const $=id=>document.getElementById(id),svg=$('cv');
 const setVB=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);placeTrg()};
@@ -484,15 +485,16 @@ function tags(){const m={};let a=0,b=0,hh=0,pp=0,rr=0,ss=0;comps.forEach(c=>{if(
 function trg(){const B=$('trg'),tg=tags(),it=[];let sl=null,msg='';
  const c=mode==='r'?lastv:(sel&&sel.t==='c'?comps.find(x=>x.id===sel.id):null);
  if(c&&comps.includes(c)){const v=S[c.k].v,t=AUX[S[c.k].tr];
-  if(v&&mode==='r'){const nb=v.pos.length,sp=vspr(v),bi=!sp&&two(v),p=vpos(c);
+  if(v){}
+  else if(false){const v=S[c.k].v,nb=v.pos.length,sp=vspr(v),bi=!sp&&two(v),p=vpos(c);
    ['l','r'].forEach(s=>{const a=vacts(v,s);if(!a.length)return;
     const on=sp?!!(c.st&&c.st[s]):bi?p===(s==='l'?0:nb-1):!!(c.st&&c.st.l);
     it.push({c:c.id,s,on,lb:tg[c.id]+(two(v)?(s==='l'?' ◀ ':' ▶ '):' ')+OPN[a[a.length-1]]+(a.includes('estop')?(on?' 🔴 KİLİTLİ · serbest bırak (çevir)':' (bas: kilitlenir)'):sp?(latch?' (mandal)':' (basılı tut)'):bi?' (darbe)':' (mandal)')})})}
   else if(t==='src')sl={c:c.id,tg:tg[c.id],lb:'basınç',v:c.bar??6,mn:0,mx:10,st:.5,u:' bar'};
   else if(t==='reg'||t==='rel')sl={c:c.id,tg:tg[c.id],lb:t==='rel'?'açma basıncı':'çıkış basıncı',v:dset(c),mn:0,mx:10,st:.5,u:' bar'};
   else if(t==='thr'||t==='tc')sl={c:c.id,tg:tg[c.id],lb:'açıklık',v:Math.round((c.kf??.35)*100),mn:5,mx:100,st:5,u:'%'};
-  else if(mode==='r')msg='Bu eleman için kumanda yok.'}
- else if(mode==='r')msg='Bir valfe dokun: kumandası burada çıkar. Hız kontrol elemanına dokunursan ayarı çıkar.';
+  }
+ else if(mode==='r')msg='';
  const key=mode+msg+it.map(x=>x.c+x.s+x.lb).join('|')+(sl?'S'+sl.c:'');
  if(trg.key!==key){trg.key=key;B.innerHTML=sl?`<span>${sl.tg} ${sl.lb}</span><input type="range" min="${sl.mn}" max="${sl.mx}" step="${sl.st}" value="${sl.v}" data-c="${sl.c}"><b class="kv">${sl.v}${sl.u}</b>`:it.length?it.map(x=>`<button class="tc${x.on?' on':''}" data-c="${x.c}" data-s="${x.s}">${x.lb}</button>`).join(''):msg;B.classList.toggle('off',!sl&&!it.length&&!msg)}
  else{[...B.querySelectorAll('.tc')].forEach((b,i)=>b.classList.toggle('on',!!it[i].on));if(sl){const r=B.querySelector('input'),k=B.querySelector('.kv');if(r&&document.activeElement!==r&&+r.value!==sl.v)r.value=sl.v;if(k)k.textContent=sl.v+sl.u}}}
@@ -520,6 +522,8 @@ function recalc(){
   else if(t==='src'){sup.push(n(0));srcs.push([n(0),c.bar??6])}
   else if(t==='pck')cond.push([t,c]);
   else if(t==='qe'||t==='or'||t==='and'){if(t==='qe')exh.push(n(2));cond.push([t,c])}});
+ if(airAll){const A=new Map();base.forEach(([a,b])=>(A.get(a)||A.set(a,[]).get(a)).push(b));const q=[...sup],R=new Set(sup);while(q.length){const x=q.pop();(A.get(x)||[]).forEach(y=>{if(!R.has(y)){R.add(y);q.push(y)}})}
+  comps.forEach(c=>{if(!S[c.k].v)return;const i=S[c.k].g[3].findIndex(p=>p[2]==='1');if(i<0)return;const k=nk(c,i);if(!R.has(k)){sup.push(k);srcs.push([k,airBar])}})}
  let ns=new Map(),adj,radj;
  for(let it=0;it<6;it++){
   const ed=[...base],st=k=>ns.get(k)||'T',da=(a,b,f=1)=>ed.push([a,b,f]);
@@ -603,13 +607,16 @@ function setMode(m){mode=m;document.body.classList.toggle('run',m==='r');$('md')
  sel=null;pend=null;drag=null;lastv=null;resetSim();draw();setTimeout(fit,0)}
 $('md').onclick=()=>setMode('d');$('mr').onclick=()=>setMode('r');
 $('bq').onclick=()=>{resetSim();draw()};
+const setAir=v=>{airAll=v;$('bh').setAttribute('aria-pressed',v);$('bh').querySelector('span').textContent=v?'Hava var':'Hava yok';try{localStorage.setItem('pnomatik.hava',v?1:0)}catch(_){}};
+$('bh').onclick=()=>{setAir(!airAll);toast(airAll?'Havası olmayan tüm valflere '+airBar+' bar hava verildi':'Ek hava kapatıldı: yalnız Ana hava kaynağı besler');draw()};
+try{setAir(localStorage.getItem('pnomatik.hava')==='1')}catch(_){}
 const THM=[['nane','Turkuaz','#009b9b'],['mavi','Teknik mavi','#0b3a66'],['gunes','Gün batımı','#d6336c'],['neon','Neon','#0d0221']];let thi=0;
 const setTh=i=>{thi=(i+THM.length)%THM.length;document.documentElement.setAttribute('data-theme',THM[thi][0]);$('bth').textContent='🎨 '+THM[thi][1];try{localStorage.setItem('pnomatik.tema',thi)}catch(_){}try{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THM[thi][2]}catch(_){}};
 $('bth').onclick=()=>setTh(thi+1);try{setTh(+(localStorage.getItem('pnomatik.tema')||0))}catch(_){setTh(0)}
 $('bl').onclick=()=>{latch=!latch;held.clear();comps.forEach(c=>{if(c.st)c.st={l:false,r:false}});$('bl').setAttribute('aria-pressed',latch);toast(latch?'Mandal modu açık: tetikler basılı kalır':'Mandal modu kapalı: yaylı valf bırakınca döner');draw()};
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const H1=`<b>Tasarım modu</b><ul><li>Alttaki paletten bir sembolü <b>yukarı, şemaya sürükle</b>. Hortumun üstüne bırakırsan seri bağlanır.</li><li>Porta dokun, sonra diğer porta dokun: <b>hortum bağlanır</b>. Hortuma dokunup noktalarını sürükleyerek güzergahı değiştir; ✕ ile sil.</li><li>Sembole dokununca köşelerinde <b>✕ (sil)</b> ve <b>⟳ (90° döndür)</b> çıkar. Seçiliyken ⓘ'ye basarsan o sembolün bilgisi gelir.</li><li>Bir elemana <b>uzun basıp sürüklersen</b> çoğaltma modu açılır: bıraktığın yere bir kopyası gelir (çoklu seçim ve grup da kopyalanır). Hortuma seri takılı elemanda uzun basıp çekmek onu hattan çıkarır, hortum yeniden birleşir. Boş alana <b>3 kez dokunursan</b> görünüm sığdırılır.</li><li>Sol kenar: <b>Çoklu seçim</b>, <b>Grupla</b>, <b>Çöz</b>, <b>Rota</b> (otomatik güzergah). Sağ kenar: yakınlaştır, uzaklaştır, sığdır.</li><li>Valflere hava vermek için <b>Kaynak / diğer</b> sekmesinden Ana hava ekle, valfin 1 portuna bağla.</li><li>☰ menüden projelerine, örnek devreye ve dışa aktarmaya ulaşırsın. Devren otomatik kaydedilir.</li></ul>`;
-const H2=`<b>Uygulama modu</b><ul><li>Bir valfe dokun: <b>kumanda butonları valfin hemen altında</b> çıkar (ya da valfin kumanda elemanına doğrudan bas).</li><li>Yaylı valfler elini çekince geri döner, mandallılar konumunda kalır. Sol kenardaki <b>Mandal</b> açıksa tetikler basılı kalır; <b>Başa al</b> simülasyonu sıfırlar.</li><li>Ana hava, regülatör, emniyet valfi ve kısma elemanlarına dokununca ayar çubuğu çıkar.</li><li>Turuncu hat basınçlı, kesikli turuncu sıkışmış basınç, gri egzozdur. Valfler ancak Ana havaya bağlıysa hava alır.</li><li>Bir elemanı seçip ⓘ'ye basarsan bilgisi gelir.</li></ul>`;
+const H2=`<b>Uygulama modu</b><ul><li>Valfin <b>sol veya sağ kumanda elemanına</b> (solenoid, buton, pilot…) doğrudan dokun, valf konum değiştirir.</li><li>Yaylı valfler elini çekince geri döner, mandallılar konumunda kalır. Sol kenardaki <b>Mandal</b> açıksa tetikler basılı kalır; <b>Başa al</b> simülasyonu sıfırlar.</li><li>Ana hava, regülatör, emniyet valfi ve kısma elemanlarına dokununca ayar çubuğu çıkar.</li><li>Turuncu hat basınçlı, kesikli turuncu sıkışmış basınç, gri egzozdur. Valfler Ana havaya bağlıysa hava alır; sol kenardaki <b>Hava</b> düğmesini açarsan beslemesi olmayan tüm valflere 6 bar hava verilir (Ana hava çizmeye gerek kalmaz).</li><li>Bir elemanı seçip ⓘ'ye basarsan bilgisi gelir.</li></ul>`;
 const INFO={
 'Yarım dönel aktüatör':'Pistonun doğrusal hareketini sınırlı (90°–180°) dönme hareketine çevirir. Kapak, damper, döner tabla indeksleme gibi işlerde kullanılır. Tork basınç ve kanat/piston alanıyla belirlenir.',
 'Pnömatik motor':'Basınçlı havayı sürekli dönme hareketine çevirir. Hız yük ve debiyle değişir, tork basınçla artar. Kıvılcım çıkarmadığı için patlayıcı ortamlarda tercih edilir; hızı kısma valfiyle ayarlanır.',
@@ -720,6 +727,38 @@ $('plist').addEventListener('click',e=>{const row=e.target.closest('.pi'),b=e.ta
  else if(a==='del'){if(b.dataset.arm){pjDel(id)}else{b.dataset.arm=1;b.textContent='Sil?';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='🗑'}},2500)}}
  else if(a==='ren'){const nm=row.querySelector('.nm');nm.removeAttribute('data-a');nm.innerHTML=`<input value="${esc(p.name)}" maxlength="40">`;const inp=nm.firstChild;inp.focus();inp.select();
   const done=()=>{const v=inp.value.trim();if(v)p.name=v;pjIdx();pjName();renderPj()};inp.addEventListener('blur',done);inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')inp.blur()})}});
+
+/* ===== Fotoğraftan şema (Cloudflare Worker üzerinden Claude) ===== */
+const AIK='pnomatik.ai';
+const aiCfg=()=>{try{return JSON.parse(LS.g(AIK)||'null')}catch(_){return null}};
+(function(){const m=location.hash.match(/^#k=(.+)$/);if(m){try{const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c.u&&c.k){LS.s(AIK,JSON.stringify({u:c.u,k:c.k}));history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>toast('Fotoğraf özelliği ayarlandı ✓'),600)}}catch(_){}}})();
+function aiCatalog(){return S.map((s,i)=>{const P=s.g[3].map((q,j)=>j+(q[2]!=null?'='+q[2]:'')).join(' ');return i+'|'+s.tr+'|'+s.c+'|ports '+P}).join('\n')}
+function aiSet(){const c=aiCfg()||{};const u=prompt('Worker adresi (https://....workers.dev)',c.u||'');if(u===null)return;const k=prompt('Erişim şifresi',c.k||'');if(k===null)return;LS.s(AIK,JSON.stringify({u:u.trim(),k:k.trim()}));toast('Ayar kaydedildi')}
+function aiShare(){const c=aiCfg();if(!c){toast('Önce bağlantı ayarını gir');return}const link=location.origin+location.pathname+'#k='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(c)))));
+ const done=()=>toast('Link kopyalandı: arkadaşına gönder, açınca ayarlanır');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done,()=>prompt('Linki kopyala',link));else prompt('Linki kopyala',link)}
+function aiShow(t,b){$('art').textContent=t;$('arb').textContent=b;$('ar').hidden=false}
+$('aro').onclick=()=>{$('ar').hidden=true};
+async function aiImg(file){const bm=await createImageBitmap(file),k=Math.min(1,1568/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(bm,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.85).split(',')[1]}
+function aiBuild(d){const rows=(d.comps||[]).filter(c=>Number.isInteger(c.k)&&S[c.k]);if(!rows.length)throw new Error('Fotoğrafta tanınan eleman bulunamadı');
+ pjWrite();const id=pjNew((d.title||'Fotoğraftan şema').slice(0,40));curP=id;LS.s('pnomatik.aktif',id);
+ const map=new Map();comps=[];wires=[];nid=1;
+ rows.forEach(r=>{const c={id:nid++,k:r.k,x:Math.round(+r.x||0)*10,y:Math.round((+r.y||0)*8/10)*10,r:[0,90,180,270].includes(+r.r)?+r.r:0};const v=S[c.k].v;if(v)c.ep=v.nm;map.set(r.id,c);comps.push(c)});
+ const bx=c=>{const g=S[c.k].g,q=(c.r||0)%180!==0;return[c.x,c.y,q?g[2]:g[1],q?g[1]:g[2]]};
+ for(let it=0;it<40;it++){let mv=false;for(let i=0;i<comps.length;i++)for(let j=i+1;j<comps.length;j++){const a=bx(comps[i]),b=bx(comps[j]),ox=Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])+30,oy=Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])+30;if(ox>0&&oy>0){mv=true;if(ox<oy)comps[j].x+=(comps[j].x>=comps[i].x?1:-1)*Math.ceil(ox/10)*10;else comps[j].y+=(comps[j].y>=comps[i].y?1:-1)*Math.ceil(oy/10)*10}}if(!mv)break}
+ const seen=new Set(),bad=[];(d.wires||[]).forEach(w=>{const A=map.get(w[0]),B=map.get(w[2]);if(!A||!B||A===B||!S[A.k].g[3][w[1]]||!S[B.k].g[3][w[3]]){bad.push(JSON.stringify(w));return}const key=A.id+':'+w[1]+'-'+B.id+':'+w[3];if(seen.has(key))return;seen.add(key);wires.push({id:nid++,a:[A.id,w[1]],b:[B.id,w[3]]})});
+ wires.forEach(route);multi=false;lastv=null;resetSim();pjLast='';pjName();if(mode!=='d')setMode('d');draw();fitAll();pjWrite();return{n:comps.length,w:wires.length,bad}}
+async function aiRun(file){const c=aiCfg();if(!c||!c.u||!c.k){toast('Önce ⚙ Bağlantı ayarını gir');return}
+ closeDr();toast('Fotoğraf okunuyor… (10-30 sn)');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),120000);
+ try{const image=await aiImg(file);const r=await fetch(c.u,{method:'POST',headers:{'Content-Type':'application/json','X-Key':c.k},body:JSON.stringify({image,catalog:aiCatalog()}),signal:ac.signal});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Sunucu hatası '+r.status));
+  const t=String(j.text||''),a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('Cevap okunamadı');
+  const res=aiBuild(JSON.parse(t.slice(a,b+1))),d=JSON.parse(t.slice(a,b+1));
+  const notes=(d.notes||[]).map(x=>'• '+x).join('\n');aiShow('Şema kuruldu: '+res.n+' eleman, '+res.w+' hortum','Fotoğraftan yapay zekâ ile çıkarıldı. Mutlaka gözle kontrol et, hatalı bağlantıyı hortuma dokunup silebilirsin.'+(notes?'\n\nEmin olmadığım yerler:\n'+notes:'')+(res.bad.length?'\n\n'+res.bad.length+' hortum geçersiz olduğu için atlandı.':''))}
+ catch(e){aiShow('Olmadı',(e.name==='AbortError'?'Zaman aşımı, tekrar dene.':e.message||String(e)))}
+ finally{clearTimeout(to)}}
+$('bph').onclick=()=>{if(!aiCfg()){aiSet();if(!aiCfg())return}$('fph').value='';$('fph').click()};
+$('fph').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)aiRun(f)};
+$('bai').onclick=aiSet;$('bsh').onclick=aiShare;
 addEventListener('pagehide',()=>{try{pjWrite()}catch(_){}});document.addEventListener('visibilitychange',()=>{if(document.hidden){try{pjWrite()}catch(_){}}});
 {let o=LS.g('pnomatik.projeler');try{PJ=JSON.parse(o||'[]')}catch(_){PJ=[]}
  if(!PJ.length){const id=pjNew('Devre 1'),old=LS.g('pnomatik.devre');if(old)LS.s('pnomatik.p.'+id,old)}
