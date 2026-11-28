@@ -1,0 +1,13 @@
+PNOMATIK DEVRE KURUCU - iPhone'a kurulum (PWA)
+
+1) GitHub'da ucretsiz hesap ac, "New repository" -> adi: pnomatik (Public).
+2) "uploading an existing file" ile bu klasordeki 6 dosyayi yukle:
+   index.html, manifest.webmanifest, sw.js, icon-180.png, icon-192.png, icon-512.png
+3) Repo -> Settings -> Pages -> Source: "Deploy from a branch", Branch: main, / (root) -> Save.
+4) 1-2 dk sonra adres: https://KULLANICIADIN.github.io/pnomatik/
+5) iPhone'da Safari ile bu adresi ac -> Paylas -> "Ana Ekrana Ekle".
+   Ilk acilista internet gerekir; sonrasinda cevrimdisi calisir.
+
+Alternatif: netlify.com/drop sayfasina klasoru surukle-birak, verdigi adresi Safari'de ac.
+Guncelleme: dosyalari ayni adla tekrar yukle; uygulama bir sonraki acilista yenilenir.
+Devre telefonda otomatik kaydedilir (Safari verisi silinmedigi surece).

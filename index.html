@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pnömatik Devre Kurucu</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pnömatik"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f6f8b">
+<style>
+:root{--bg:#fafaf8;--ink:#1d2330;--mut:#667085;--card:#fff;--line:#dcdcd4;--acc:#1f6f8b;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--ink:#e6e9ef;--mut:#9aa3b2;--card:#1c222c;--line:#2e3644;--acc:#5bb6d4;--bad:#ff7a6b}}
+:root[data-theme="dark"]{--bg:#14181f;--ink:#e6e9ef;--mut:#9aa3b2;--card:#1c222c;--line:#2e3644;--acc:#5bb6d4;--bad:#ff7a6b}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+header{padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card)}
+header b{font-size:15px}header small{display:block;color:var(--mut);font-size:11px;margin:2px 0 6px}
+.bar{display:flex;gap:6px;overflow-x:auto}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 11px;font:inherit;cursor:pointer;flex:0 0 auto}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+#cv{flex:1;min-height:0;width:100%;touch-action:none;display:block}
+#pal{border-top:1px solid var(--line);background:var(--card);flex:0 0 auto}
+#tabs{display:flex;gap:6px;padding:6px 8px 0;overflow-x:auto}
+#tabs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+#th{display:flex;gap:8px;overflow-x:auto;padding:8px}
+.th{flex:0 0 104px;padding:4px;text-align:center}
+.th svg{width:100%;height:56px;display:block}
+.th span{display:block;font-size:10px;line-height:1.15;margin-top:2px}
+#io{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#io[hidden]{display:none}
+#io div{background:var(--card);border-radius:12px;padding:12px;width:100%;max-width:480px}
+#ta{width:100%;height:200px;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:11px monospace}
+svg line,svg rect,svg circle,svg path,svg polyline,svg polygon{stroke:var(--ink);stroke-width:1.5;fill:none}
+svg .f{fill:var(--ink)}svg .t{fill:var(--ink);stroke:none;font:8px sans-serif}
+svg rect.bg{fill:url(#gr);stroke:none}svg circle.gd{fill:var(--line);stroke:none}
+svg rect.hit{fill:transparent;stroke:none}svg rect.selb{stroke:var(--acc);stroke-dasharray:4 3}
+svg circle.pt{fill:var(--acc);stroke:none}svg circle.pt.on{fill:var(--bad)}svg circle.ph{fill:transparent;stroke:none}
+svg path.wire{stroke:var(--acc);stroke-width:2}svg path.wire.sel{stroke:var(--bad);stroke-width:3}
+svg path.wh{stroke:transparent;stroke-width:14}
+svg path.wire.P:not(.sel){stroke:#e8590c}svg path.wire.E:not(.sel){stroke:var(--mut)}
+svg path.tmp{stroke:var(--bad);stroke-dasharray:4 3}
+svg circle.hv{fill:var(--acc);stroke:var(--card);stroke-width:2}svg circle.hm{fill:var(--card);stroke:var(--acc)}svg circle.hh{fill:transparent;stroke:none}
+svg rect.act{fill:var(--acc);fill-opacity:.18;stroke:none}svg text.tg{fill:var(--acc);stroke:none;font:600 11px sans-serif}
+#trg{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:6px 8px;border-top:1px solid var(--line);background:var(--card);font-size:12px;min-height:36px;color:var(--mut)}
+.tc.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seg{display:flex;flex:0 0 auto}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+body.run #pal,body.run .dm{display:none}body:not(.run) .rm,#trg.off{display:none}
+svg rect.opr{fill:transparent;stroke:none}svg rect.opr.on{fill:var(--acc);fill-opacity:.3}
+#info{display:none;padding:6px 10px;font-size:12px;line-height:1.4;border-bottom:1px solid var(--line);background:var(--card);max-height:96px;overflow:auto}#info.on{display:block}#info b{color:var(--acc)}
+#sub{display:flex;gap:6px;padding:4px 8px 0;overflow-x:auto}#sub button{padding:3px 10px;font-size:12px}#sub button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+#trg input[type=range]{flex:1 1 140px;min-width:120px;accent-color:var(--acc)}#trg .kv{color:var(--ink);min-width:44px}
+svg path.wire.TP:not(.sel){stroke:#e8590c;stroke-dasharray:6 4}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+button{min-height:36px}#ta,input{-webkit-user-select:text;user-select:text}
+@media (pointer:coarse){button{min-height:40px}#trg input[type=range]{height:32px}}
+@media (max-height:480px){#info{max-height:48px}.th{flex-basis:84px}.th svg{height:42px}}
+#hint{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#hint.x{display:block}
+</style></head><body>
+<header><div class="top"><b>Pnömatik Devre Kurucu</b><div class="seg"><button id="md" aria-pressed="true">Tasarım</button><button id="mr" aria-pressed="false">Uygulama</button></div></div><small id="hint"></small>
+<div class="bar"><button id="bd" class="dm p">Seçileni sil</button><button id="br" class="dm">⟳ Döndür</button><button id="bw" class="dm">Güzergahı sıfırla</button><button id="bs" class="dm">Akıllı güzergah</button><button id="bx" class="dm">Örnek devre</button><button id="bc" class="dm">Temizle</button><button id="be" class="dm">Dışa/İçe aktar</button><button id="bl" class="rm">Mandal modu: kapalı</button><button id="bq" class="rm">Başa al</button><button id="bz1">Yakınlaştır</button><button id="bz2">Uzaklaştır</button><button id="bf">Sığdır</button></div></header>
+<div id="info"></div><svg id="cv"></svg>
+<div id="trg"></div><section id="pal"><nav id="tabs"></nav><div id="sub"></div><div id="th"></div></section>
+<div id="io" hidden><div><textarea id="ta"></textarea><p style="margin:8px 0 0;display:flex;gap:8px"><button id="imp" class="p">İçe aktar</button><button id="cls">Kapat</button></p></div></div>
+<script>
+const l=(a,b,c,d,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${x}/>`;
+const r=(x,y,w,h,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${e}/>`;
+const c=(x,y,R,e='')=>`<circle cx="${x}" cy="${y}" r="${R}" ${e}/>`;
+const pg=(p,e='')=>`<polygon points="${p}" ${e}/>`;
+const pl=(p,e='')=>`<polyline points="${p}" ${e}/>`;
+const pa=(d,e='')=>`<path d="${d}" ${e}/>`;
+const tx=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle" class="t">${s}</text>`;
+const F='class="f"',D='stroke-dasharray="3 2"';
+const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=5,p=t=>`${x2-h*Math.cos(a+t)},${y2-h*Math.sin(a+t)}`;return l(x1,y1,x2,y2)+pg(`${x2},${y2} ${p(.45)} ${p(-.45)}`,F)};
+const zig=(x,y,n)=>{let s=`${x},${y} ${x+4},${y}`;for(let i=0;i<n;i++)s+=` ${x+7+i*6},${y+(i%2?8:-8)}`;return pl(s+` ${x+7+n*6-3},${y} ${x+n*6+10},${y}`)};
+const OP={
+spring:()=>pl('0,44 4,44 7,36 13,52 19,36 25,52 28,44 32,44'),
+push:()=>l(0,44,10,44)+l(10,34,10,54)+l(10,34,22,34)+l(10,54,22,54),
+manual:()=>l(0,44,6,44)+r(6,34,18,20),
+lever:()=>l(0,44,6,44)+r(6,34,18,20)+l(6,54,24,34),
+pedal:()=>l(0,44,6,44)+l(6,34,6,54)+l(6,54,24,54),
+roller:()=>l(0,44,8,44)+c(14,44,6),
+sol:()=>r(0,32,24,24)+l(0,56,24,32),
+pilot:()=>pg('0,44 14,36 14,52',F)+l(14,44,20,44),
+psol:()=>pg('0,44 10,38 10,50',F)+l(10,44,14,44)+r(14,32,24,24)+l(14,56,38,32)};
+const W={spring:32,push:24,manual:26,lever:26,pedal:26,roller:22,sol:24,pilot:22,psol:38};
+const PM={2:{1:[20,40],2:[20,0]},3:{1:[30,40],2:[30,0],3:[10,40]},5:{5:[6,40],1:[20,40],3:[34,40],4:[10,0],2:[30,0]},4:{1:[10,40],2:[30,0],3:[30,40],4:[10,0]}};
+function valve(s){
+ const M=PM[+s.n[0]],nb=s.pos.length,lw=s.L.reduce((a,k)=>a+W[k],0),rw=s.R.reduce((a,k)=>a+W[k],0),x0=8+lw,Wd=x0+nb*40+rw+8;let o='';
+ for(let i=0;i<nb;i++){o+=r(x0+i*40,24,40,40);let g='';
+  s.pos[i].split(' ').forEach(t=>{const m=t.match(/^(\d)(?:>(\d)|x)$/),a=M[m[1]];
+   if(m[2]){const b=M[m[2]];g+=ar(a[0],a[1],b[0],b[1])}
+   else{const y=a[1]===0?7:33;g+=l(a[0],a[1],a[0],y)+l(a[0]-5,y,a[0]+5,y)}});
+  o+=`<g transform="translate(${x0+i*40},24)">${g}</g>`}
+ let p='',pts=[];for(const k in M){const[px,py]=M[k];pts.push([x0+s.normal*40+px,py===0?12:76,k]);p+=py===0?l(px,0,px,-12)+tx(px,-14,k):l(px,40,px,52)+tx(px,61,k)}
+ const po=`<g transform="translate(${x0+s.normal*40},24)">${p}</g>`;
+ let q='',off=0;s.L.forEach(k=>{q+=`<g transform="translate(${off},0)">${OP[k]()}</g>`;off+=W[k]});
+ o+=`<g transform="translate(${x0},0) scale(-1,1)">${q}</g>`;
+ q='';off=0;s.R.forEach(k=>{q+=`<g transform="translate(${off},0)">${OP[k]()}</g>`;off+=W[k]});
+ o+=`<g transform="translate(${x0+nb*40},0)">${q}</g>`;
+ return['<g class="vs">'+o+'</g>'+po,Wd,92,pts]}
+const P={nc22:['1>2','1x 2x'],no22:['1x 2x','1>2'],nc32:['1>2 3x','1x 2>3'],no32:['1x 2>3','1>2 3x'],v52:['1>4 2>3','1>2 4>5'],
+c53:['1>4 2>3','1x 2x 3x 4x 5x','1>2 4>5'],e53:['1>4 2>3','1x 2>3 4>5','1>2 4>5'],p53:['1>4 2>3','1>2 1>4 3x 5x','1>2 4>5'],c33:['1>2 3x','1x 2x 3x','1x 2>3'],v42:['1>4 2>3','1>2 4>3'],c43:['1>4 2>3','1x 2x 3x 4x','1>2 4>3'],e43:['1>4 2>3','1x 2>3 4>3','1>2 4>3'],p43:['1>4 2>3','1>2 1>4 3x','1>2 4>3']};
+const V=(n,pos,L,R,tr,en,nm=1)=>({c:'valve',tr,en,g:valve({n,pos,L,R,normal:nm}),v:{n,pos,L,R,nm}});
+const cyl=(o,t)=>{t=t??(o.sp==='out'?1:0);let s=r(30,26,70,34),px=40+50*t,e='';
+ s+=r(px-2,26,4,34);
+ if(!o.rl){const x1=o.sp==='in'?100:px+2;s+=l(x1,40,px+88,40)+l(x1,46,px+88,46)}
+ if(o.thru)s+=l(8,40,px-2,40)+l(8,46,px-2,46);
+ if(o.rl)s+=l(px,26,px,17,D)+r(px-14,9,28,8);
+ if(o.sp==='in')s+=zig(px+4,43,Math.max(1,Math.round((86-px)/6))),e='L';
+ if(o.sp==='out')s+=zig(32,43,Math.max(1,Math.round((px-44)/6))),e='R';
+ if(o.dbl)e='LR';if(o.ext)e='L';
+ if(e.includes('L'))s+=l(34,26,34,12);if(e.includes('R'))s+=l(96,26,96,12);
+ if(o.cu){s+=r(px-8,38,6,10)+r(px+2,38,6,10);if(o.cu==='adj')s+=ar(px-10,54,px+10,32)}
+ if(o.mg)s+=l(px+12,28,px+12,58,D);
+ const PP=[];if(e.includes('L'))PP.push([34,12,'A']);if(e.includes('R'))PP.push([96,12,'B']);return[s,190,80,PP,o]};
+const rot=(t)=>{let s;if(t==='semi')s=pa('M30 32 A30 30 0 0 0 90 32 Z')+l(45,32,45,16)+l(75,32,75,16)+l(60,62,60,74)+l(54,62,66,62);
+ else{const cp=t==='comp';s=c(50,45,20)+(cp?pg('70,45 36,31 36,59'):pg('36,31 36,59 62,45'))+l(70,45,92,45)+l(8,45,30,45)}
+ return[s,t==='semi'?120:100,90]};
+const dia=(x,y=45,k=22)=>pg(`${x},${y-k} ${x+k},${y} ${x},${y+k} ${x-k},${y}`);
+const fil=(x,d)=>dia(x)+l(x-11,34,x+11,56,D)+(d==='m'?l(x,67,x,78)+l(x-4,78,x+4,78):d==='a'?l(x,67,x,76)+pg(`${x-4},76 ${x+4},76 ${x},82`,F):'');
+const lub=x=>dia(x)+pg(`${x-5},34 ${x+5},34 ${x},46`,F)+l(x,23,x,34);
+const reg=x=>r(x-20,25,40,40)+ar(x-6,60,x-6,32)+pl(`${x},25 ${x},22 ${x-5},19 ${x+5},14 ${x-5},9 ${x+5},5 ${x},3`)+ar(x-10,24,x+10,2)+pl(`${x+28},45 ${x+28},74 ${x},74 ${x},65`,D);
+const thr=(y,adj)=>pa(`M40 ${y-11} Q50 ${y+1} 60 ${y-11}`)+pa(`M40 ${y+11} Q50 ${y-1} 60 ${y+11}`)+(adj?ar(36,y+13,64,y-15):'');
+const chk=y=>l(10,y,49,y)+c(54,y,5)+l(59,y,90,y)+pl(`38,${y-12} 49,${y} 38,${y+12}`);
+const S=[
+V('22',P.nc22,['sol'],['spring'],'2/2 NC, solenoid, yaylı','2/2 normally closed, solenoid, spring return'),
+V('22',P.no22,['push'],['spring'],'2/2 NO, butonlu, yaylı','2/2 normally open, push button, spring return'),
+V('32',P.nc32,['push'],['spring'],'3/2 NC, butonlu, yaylı','3/2 NC, push button, spring return'),
+V('32',P.nc32,['roller'],['spring'],'3/2 NC, makaralı, yaylı','3/2 NC, roller, spring return'),
+V('32',P.nc32,['lever'],[],'3/2 NC, kollu (mandallı)','3/2 NC, lever, detented'),
+V('32',P.nc32,['pedal'],['spring'],'3/2 NC, pedallı, yaylı','3/2 NC, pedal, spring return'),
+V('32',P.nc32,['pilot'],['spring'],'3/2 NC, pnömatik pilot, yaylı','3/2 NC, air pilot, spring return'),
+V('32',P.nc32,['sol'],['spring'],'3/2 NC, solenoid, yaylı','3/2 NC, solenoid, spring return'),
+V('32',P.nc32,['psol'],['spring'],'3/2 NC, pilot solenoid, yaylı','3/2 NC, pilot solenoid, spring return'),
+V('32',P.no32,['push'],['spring'],'3/2 NO, butonlu, yaylı','3/2 NO, push button, spring return'),
+V('52',P.v52,['push'],['spring'],'5/2, butonlu, yaylı','5/2 push button, spring return'),
+V('52',P.v52,['lever'],[],'5/2, kollu (mandallı)','5/2 lever, detented'),
+V('52',P.v52,['sol'],['spring'],'5/2, solenoid, yaylı','5/2 monostable solenoid'),
+V('52',P.v52,['psol'],['spring'],'5/2, pilot solenoid, yaylı','5/2 pilot solenoid, spring return'),
+V('52',P.v52,['pilot'],['spring'],'5/2, pnömatik, yaylı','5/2 pneumatic, spring return'),
+V('52',P.v52,['sol'],['sol'],'5/2 bistabil, çift solenoid','5/2 bistable, double solenoid'),
+V('52',P.v52,['pilot'],['pilot'],'5/2 bistabil, çift pilot','5/2 bistable, double pilot'),
+V('53',P.c53,['spring','sol'],['spring','sol'],'5/3 kapalı orta, çift solenoid','5/3 closed centre, double solenoid',1),
+V('53',P.e53,['spring','sol'],['spring','sol'],'5/3 egzoz orta, çift solenoid','5/3 exhaust centre, double solenoid',1),
+V('53',P.p53,['spring','sol'],['spring','sol'],'5/3 basınçlı orta, çift solenoid','5/3 pressure centre, double solenoid',1),
+V('53',P.c53,['spring','pilot'],['spring','pilot'],'5/3 kapalı orta, çift pilot','5/3 closed centre, double pilot',1),
+V('22',P.no22,['sol'],['spring'],'2/2 NO, solenoid, yaylı','2/2 normally open, solenoid, spring return'),
+V('32',P.no32,['sol'],['spring'],'3/2 NO, solenoid, yaylı','3/2 NO, solenoid, spring return'),
+V('33',P.c33,['spring','sol'],['spring','sol'],'3/3 kapalı orta, çift solenoid','3/3 closed centre, double solenoid'),
+V('42',P.v42,['push'],['spring'],'4/2, butonlu, yaylı','4/2 push button, spring return'),
+V('42',P.v42,['sol'],['spring'],'4/2, solenoid, yaylı','4/2 monostable solenoid'),
+V('42',P.v42,['sol'],['sol'],'4/2 bistabil, çift solenoid','4/2 bistable, double solenoid'),
+V('43',P.c43,['spring','sol'],['spring','sol'],'4/3 kapalı orta, çift solenoid','4/3 closed centre, double solenoid'),
+V('43',P.e43,['spring','sol'],['spring','sol'],'4/3 egzoz orta, çift solenoid','4/3 exhaust centre, double solenoid'),
+V('43',P.p43,['spring','sol'],['spring','sol'],'4/3 basınçlı orta, çift solenoid','4/3 pressure centre, double solenoid'),
+{c:'cyl',tr:'Çift etkili silindir',en:'Double-acting cylinder',g:cyl({dbl:1})},
+{c:'cyl',tr:'Çift etkili, ayarlı yastıklı',en:'Double-acting, adjustable cushion',g:cyl({dbl:1,cu:'adj'})},
+{c:'cyl',tr:'Çift etkili, sabit yastıklı',en:'Double-acting, fixed cushion',g:cyl({dbl:1,cu:'fix'})},
+{c:'cyl',tr:'Çift etkili, manyetik pistonlu',en:'Double-acting, magnetic piston',g:cyl({dbl:1,cu:'adj',mg:1})},
+{c:'cyl',tr:'Çift milli (geçişli) silindir',en:'Double-acting, through rod',g:cyl({dbl:1,thru:1})},
+{c:'cyl',tr:'Tek etkili, yay içeride',en:'Single-acting, spring return',g:cyl({sp:'in'})},
+{c:'cyl',tr:'Tek etkili, yay dışarıda',en:'Single-acting, spring extend',g:cyl({sp:'out'})},
+{c:'cyl',tr:'Tek etkili, dış kuvvetle dönüş',en:'Single-acting, return by external force',g:cyl({ext:1})},
+{c:'cyl',tr:'Mil-sız silindir, manyetik kuplajlı',en:'Rodless, magnetically coupled',g:cyl({dbl:1,rl:1,cu:'adj'})},
+{c:'cyl',tr:'Yarım dönel aktüatör',en:'Semi-rotary actuator, double-acting',g:rot('semi')},
+{c:'cyl',tr:'Pnömatik motor',en:'Pneumatic motor, one direction',g:rot('motor')},
+{c:'prep',tr:'Filtre, manuel tahliyeli',en:'Filter, manual drain',g:[l(8,45,28,45)+fil(50,'m')+l(72,45,92,45),100,90]},
+{c:'prep',tr:'Filtre, otomatik tahliyeli',en:'Filter, automatic drain',g:[l(8,45,28,45)+fil(50,'a')+l(72,45,92,45),100,90]},
+{c:'prep',tr:'Yağlayıcı',en:'Lubricator',g:[l(8,45,28,45)+lub(50)+l(72,45,92,45),100,90]},
+{c:'prep',tr:'Regülatör (ayarlı, tahliyeli)',en:'Pressure regulator, relieving',g:[l(8,45,30,45)+reg(50)+l(70,45,92,45),100,90]},
+{c:'prep',tr:'Basınç regülatörü, tahliyeli (hat tipi)',en:'Pressure regulator, relieving, in-line',g:[l(8,45,30,45)+reg(50)+l(70,45,92,45)+l(62,65,62,70)+pg('56,70 68,70 62,80'),100,90,[[8,45,'1'],[92,45,'2']]]},
+{c:'prep',tr:'Basınç regülatörü + manometre (hat tipi)',en:'Pressure regulator with gauge, in-line',g:[l(8,45,30,45)+reg(50)+l(70,45,92,45)+l(86,45,86,32)+c(86,24,8)+ar(82,28,90,20),100,90,[[8,45,'1'],[92,45,'2']]]},
+{c:'prep',tr:'FRL ünitesi (filtre-regülatör-yağlayıcı)',en:'FRL combination',g:[l(6,45,18,45)+fil(40,'a')+reg(110)+lub(180)+l(62,45,90,45)+l(130,45,158,45)+l(202,45,214,45)+r(4,4,212,82,'stroke-dasharray="8 3 2 3"'),220,90]},
+{c:'aux',tr:'Pilot kumandalı çekvalf',en:'Pilot-operated check valve',g:[chk(45)+r(40,57,28,12,D)+l(54,69,54,82,D)+l(54,57,54,50,D),100,90]},
+{c:'aux',tr:'Çekvalf (yaysız)',en:'Non-return valve',g:[chk(45),100,90]},
+{c:'aux',tr:'Kısma valfi (ayarlı)',en:'Adjustable throttle valve',g:[l(10,45,90,45)+thr(45,1),100,90]},
+{c:'aux',tr:'Tek yönlü hız kontrol',en:'One-way flow control',g:[l(8,45,92,45)+thr(45,1)+pl('26,45 26,22 48,22')+c(53,22,5)+l(58,22,74,22)+pl('74,22 74,45')+pl('37,13 48,22 37,31'),100,90]},
+{c:'aux',tr:'Hızlı egzoz valfi',en:'Quick exhaust valve',g:[c(50,40,16)+l(8,40,34,40)+l(66,40,92,40)+ar(40,36,60,36)+l(50,56,50,66)+pa('M40 78 Q50 62 60 78')+l(40,78,60,78),100,90]},
+{c:'aux',tr:'Çift yönlü valf (OR)',en:'Shuttle valve (OR)',g:[r(25,30,50,32)+l(8,52,36,52)+l(64,52,92,52)+l(50,30,50,12)+pl('44,44 36,52 44,60')+pl('56,44 64,52 56,60')+c(50,52,5),100,90]},
+{c:'aux',tr:'İki basınç valfi (AND)',en:'Dual pressure valve (AND)',g:[r(25,30,50,32)+l(8,52,30,52)+l(70,52,92,52)+l(50,30,50,12)+l(50,30,50,52)+pl('30,44 44,52 30,60')+pl('70,44 56,52 70,60'),100,90]},
+{c:'aux',tr:'Emniyet valfi (ayarlı)',en:'Adjustable relief valve',g:[r(30,25,40,40)+ar(44,60,44,30)+l(50,65,50,80)+l(50,25,50,10)+pl('70,45 74,45 77,38 82,52 87,38 92,52 95,45')+pl('50,72 20,72 20,45 30,45',D),100,90]},
+{c:'plant',tr:'Kompresör',en:'Compressor',g:rot('comp')},
+{c:'plant',tr:'Hava tankı',en:'Air receiver',g:[r(22,32,56,28,'rx="14"')+l(50,32,50,16)+l(50,60,50,72)+l(44,72,56,72),100,90]},
+{c:'plant',tr:'Manometre',en:'Pressure gauge',g:[c(50,40,16)+ar(42,48,58,32)+l(50,56,50,76),100,90]},
+{c:'fit',tr:'T rakor',en:'T fitting (tee)',g:[l(0,20,48,20)+l(24,20,24,40)+c(24,20,3,F),48,40,[[0,20,'1'],[48,20,'2'],[24,40,'3']]]},
+{c:'fit',tr:'Çapraz (4 yollu) rakor',en:'Cross fitting',g:[l(0,24,48,24)+l(24,0,24,48)+c(24,24,3,F),48,48,[[0,24,'1'],[48,24,'2'],[24,0,'3'],[24,48,'4']]]},
+{c:'fit',tr:'Manifold (4 çıkışlı)',en:'Manifold, 4 outlets',g:[r(10,22,100,16)+l(60,22,60,0)+l(25,38,25,60)+l(48,38,48,60)+l(72,38,72,60)+l(95,38,95,60),120,60,[[60,0,'1'],[25,60,'2'],[48,60,'3'],[72,60,'4'],[95,60,'5']]]},
+{c:'plant',tr:'Ana hava (basınç kaynağı)',en:'Pressure source',g:[c(50,38,14)+c(50,38,2,F)+l(50,52,50,76),100,90]},
+{c:'plant',tr:'Susturucu',en:'Silencer',g:[l(50,14,50,40)+pa('M34 62 Q50 34 66 62 Z'),100,90]}
+];
+
+const PT0=[[8,45,'1'],[92,45,'2']],ORP=[[8,52,'1'],[92,52,'1'],[50,12,'2']];
+const PT={'Filtre, manuel tahliyeli':PT0,'Filtre, otomatik tahliyeli':PT0,'Yağlayıcı':PT0,'Regülatör (ayarlı, tahliyeli)':PT0,'FRL ünitesi (filtre-regülatör-yağlayıcı)':[[6,45,'1'],[214,45,'2']],'Çekvalf (yaysız)':[[10,45,'1'],[90,45,'2']],'Pilot kumandalı çekvalf':[[10,45,'1'],[90,45,'2'],[54,82,'Z']],'Kısma valfi (ayarlı)':[[10,45,'1'],[90,45,'2']],'Tek yönlü hız kontrol':PT0,'Hızlı egzoz valfi':[[8,40,'1'],[92,40,'2'],[50,66,'3']],'Çift yönlü valf (OR)':ORP,'İki basınç valfi (AND)':ORP,'Emniyet valfi (ayarlı)':[[50,80,'1'],[50,10,'2']],'Kompresör':PT0,'Pnömatik motor':PT0,'Yarım dönel aktüatör':[[45,16,'A'],[75,16,'B']],'Hava tankı':[[50,16,'1'],[50,72,'2']],'Manometre':[[50,76,'1']],'Susturucu':[[50,14,'1']],'Ana hava (basınç kaynağı)':[[50,76,'1']]};
+S.forEach(s=>{if(!s.g[3])s.g[3]=PT[s.tr]||[];if(s.g[4])s.cy=s.g[4]});
+const CAT=[['valve','Valfler'],['cyl','Silindirler'],['prep','Hava hazırlama'],['aux','Yardımcı / mantık'],['plant','Kaynak / diğer'],['fit','Rakor / bağlantı']];
+let mode='d',latch=false,lastv=null;const held=new Map();
+let comps=[],wires=[],sel=null,nid=1,pend=null,drag=null,vb={x:-20,y:-20,w:640,h:640};
+const $=id=>document.getElementById(id),svg=$('cv');
+const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+const fit=()=>{const b=svg.getBoundingClientRect();if(b.width){vb.h=vb.w*b.height/b.width;setVB()}};
+const zoom=f=>{const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w*=f;vb.h*=f;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;setVB()};
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y]};
+const rt=(x,y,r)=>{for(let n=0;n<r;n++)[x,y]=[-y,x];return[x,y]};
+const cp=(c,i)=>{const g=S[c.k].g,p=g[3][i],q=rt(p[0]-g[1]/2,p[1]-g[2]/2,(c.r||0)/90);return[c.x+g[1]/2+q[0],c.y+g[2]/2+q[1]]};
+const stub=(c,i)=>{const a=cp(c,i),d=dir(c,i);return[a[0]+d[0]*18,a[1]+d[1]*18]};
+function dir(c,i){const d=dir0(c,i);return rt(d[0],d[1],(c.r||0)/90)}
+function dir0(c,i){const g=S[c.k].g,p=g[3][i],dx=p[0]-g[1]/2;
+ if(p[1]<=16)return[0,-1];if(p[1]>=g[2]-16)return[0,1];if(Math.abs(dx)>20)return[Math.sign(dx),0];return[0,1]}
+function rnd(P){const Q=[P[0]];for(let i=1;i<P.length;i++){const p=Q[Q.length-1],q=P[i];if(p[0]!==q[0]||p[1]!==q[1])Q.push(q)}
+ const R=[Q[0]];for(let i=1;i<Q.length-1;i++){const a=R[R.length-1],b=Q[i],c=Q[i+1];if((a[0]===b[0]&&b[0]===c[0])||(a[1]===b[1]&&b[1]===c[1]))continue;R.push(b)}R.push(Q[Q.length-1]);
+ const u=v=>{const l=Math.hypot(v[0],v[1])||1;return[v[0]/l,v[1]/l]};let d='M'+R[0].join(' ');
+ for(let i=1;i<R.length-1;i++){const a=R[i-1],b=R[i],c=R[i+1],r=Math.min(8,Math.hypot(b[0]-a[0],b[1]-a[1])/2,Math.hypot(c[0]-b[0],c[1]-b[1])/2),ua=u([a[0]-b[0],a[1]-b[1]]),uc=u([c[0]-b[0],c[1]-b[1]]);
+  d+=` L${b[0]+ua[0]*r} ${b[1]+ua[1]*r} Q${b[0]} ${b[1]} ${b[0]+uc[0]*r} ${b[1]+uc[1]*r}`}
+ return d+' L'+R[R.length-1].join(' ')}
+function wpath(A,i,B,j,pp){const a=cp(A,i),b=cp(B,j),da=dir(A,i),db=dir(B,j),a2=[a[0]+da[0]*18,a[1]+da[1]*18],b2=[b[0]+db[0]*18,b[1]+db[1]*18];let m;
+ if(pp&&pp.length){const o=[a2];let H=!!da[0];[...pp,b2].forEach(q=>{const p=o[o.length-1];if(p[0]===q[0]||p[1]===q[1]){H=p[1]===q[1];o.push(q)}else if(H)o.push([p[0],q[1]],q);else o.push([q[0],p[1]],q)});return rnd([a,...o,b])}
+ if(da[0]&&db[0]){const x=(a2[0]+b2[0])/2;m=[[x,a2[1]],[x,b2[1]]]}
+ else if(!da[0]&&!db[0]){const y=(a2[1]+b2[1])/2;m=[[a2[0],y],[b2[0],y]]}
+ else m=da[0]?[[b2[0],a2[1]]]:[[a2[0],b2[1]]];
+ return rnd([a,a2,...m,b2,b])}
+var svT=0;function autosave(){if(typeof ser!=='function')return;clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('pnomatik.devre',ser())}catch(_){}},400)}
+function draw(){autosave();recalc();trg();info(mode==='d'?(sel&&sel.t==='c'?comps.find(c=>c.id===sel.id):null):lastv);const tg=tags();
+ let hd='',h='<defs><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" class="gd"/></pattern></defs><rect class="bg" x="-5000" y="-5000" width="10000" height="10000"/>';
+ wires.forEach(w=>{const A=comps.find(c=>c.id===w.a[0]),B=comps.find(c=>c.id===w.b[0]);if(!A||!B)return;const d=wpath(A,w.a[1],B,w.b[1],w.p);
+  h+=`<path d="${d}" class="wire ${mode==='r'?(NS.get(w.a[0]+':'+w.a[1])||(TM.get(w.a[0]+':'+w.a[1])==='p'?'TP':'T')):'T'}${sel&&sel.t==='w'&&sel.id===w.id?' sel':''}"/><path d="${d}" class="wh" data-w="${w.id}"/>`;
+  if(sel&&sel.t==='w'&&sel.id===w.id){const an=[stub(A,w.a[1]),...(w.p||[]),stub(B,w.b[1])];an.forEach((q,k)=>{if(k>0&&k<an.length-1)hd+=`<circle class="hv" cx="${q[0]}" cy="${q[1]}" r="6"/><circle class="hh" cx="${q[0]}" cy="${q[1]}" r="13" data-hk="v" data-hw="${w.id}" data-hi="${k-1}"/>`;if(k<an.length-1){const n=an[k+1],mx=(q[0]+n[0])/2,my=(q[1]+n[1])/2;hd+=`<circle class="hm" cx="${mx}" cy="${my}" r="5"/><circle class="hh" cx="${mx}" cy="${my}" r="13" data-hk="m" data-hw="${w.id}" data-hi="${k}"/>`}});}});
+ comps.forEach(c=>{const g=S[c.k].g;
+  h+=`<g transform="translate(${c.x},${c.y}) rotate(${c.r||0} ${g[1]/2} ${g[2]/2})" data-c="${c.id}"><rect class="hit" width="${g[1]}" height="${g[2]}"/>${S[c.k].cy?cyl(S[c.k].cy,c.t)[0]:S[c.k].v?vsh(c):g[0]}${S[c.k].v?actbox(c):''}${mode==='r'&&S[c.k].v?opr(c):''}`;
+  if((mode==='d'&&sel&&sel.t==='c'&&sel.id===c.id)||(mode==='r'&&lastv&&lastv.id===c.id))h+=`<rect class="selb" x="-2" y="-2" width="${g[1]+4}" height="${g[2]+4}"/>`;
+  if(mode==='d')g[3].forEach((p,i)=>{h+=`<circle class="pt${pend&&pend[0]===c.id&&pend[1]===i?' on':''}" cx="${p[0]}" cy="${p[1]}" r="4"/><circle class="ph" cx="${p[0]}" cy="${p[1]}" r="11" data-c="${c.id}" data-p="${i}"/>`});
+  h+='</g>';if(tg[c.id])h+=`<text class="tg" x="${c.x+2}" y="${c.y-3}">${tg[c.id]}${AUX[S[c.k].tr]==='src'?' · '+(c.bar??6)+' bar':(AUX[S[c.k].tr]==='reg'||AUX[S[c.k].tr]==='rel')?' · '+dset(c)+' bar':''}</text>`});
+ if(drag&&drag.t==='w'&&pend){const A=comps.find(c=>c.id===pend[0]),a=cp(A,pend[1]);h+=`<path class="tmp" d="M${a.join(' ')} L${drag.cur.join(' ')}"/>`}
+ h+=hd;svg.innerHTML=h}
+function link(a,b){if(a[0]===b[0]&&a[1]===b[1])return;if(wires.some(w=>(w.a+''===a+''&&w.b+''===b+'')||(w.a+''===b+''&&w.b+''===a+'')))return;const nw={id:nid++,a,b};wires.push(nw);route(nw)}
+function add(k,x,y){const g=S[k].g;if(x===undefined){const n=comps.length%6*20;x=Math.round((vb.x+vb.w/2-g[1]/2+n)/10)*10;y=Math.round((vb.y+vb.h/2-g[2]/2+n)/10)*10}
+ const c={id:nid++,k,x,y,r:0};if(S[k].v)c.ep=S[k].v.nm;comps.push(c);sel={t:'c',id:c.id};draw();return c}
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){startPinch();return}if(ptrs.size>2)return;try{svg.setPointerCapture(e.pointerId)}catch(_){}
+ if(mode==='r'){const op=e.target.closest('[data-op]');if(op)press(comps.find(x=>x.id===+op.dataset.c),op.dataset.s,e.pointerId);else{const cc=e.target.closest('[data-c]');if(cc){lastv=comps.find(x=>x.id===+cc.dataset.c);draw()}drag={t:'p',sx:e.clientX,sy:e.clientY,vx:vb.x,vy:vb.y}}e.preventDefault();return}
+ const p=e.target.closest('[data-p]'),c=e.target.closest('[data-c]'),w=e.target.closest('[data-w]'),hk=e.target.closest('[data-hk]'),q=pt(e);
+ if(hk){const W=wires.find(x=>x.id===+hk.dataset.hw);W.p=W.p||[];const i=+hk.dataset.hi;if(hk.dataset.hk==='m')W.p.splice(i,0,[Math.round(q[0]/10)*10,Math.round(q[1]/10)*10]);drag={t:'h',W,i};pend=null}
+ else if(p){const id=+p.dataset.c,i=+p.dataset.p;
+  if(pend&&!(pend[0]===id&&pend[1]===i)){link(pend,[id,i]);pend=null;drag=null;draw();e.preventDefault();return}
+  pend=[id,i];sel=null;drag={t:'w',from:q,cur:q,moved:0}}
+ else if(w){sel={t:'w',id:+w.dataset.w};pend=null}
+ else if(c){const id=+c.dataset.c,cc=comps.find(x=>x.id===id);sel={t:'c',id};pend=null;drag={t:'c',cc,ox:q[0]-cc.x,oy:q[1]-cc.y}}
+ else{sel=null;pend=null;drag={t:'p',sx:e.clientX,sy:e.clientY,vx:vb.x,vy:vb.y}}
+ draw();e.preventDefault()});
+addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(pinch){doPinch();return}if(!drag)return;const q=pt(e);
+ if(drag.t==='c'){drag.mv=1;drag.cc.x=Math.round((q[0]-drag.ox)/10)*10;drag.cc.y=Math.round((q[1]-drag.oy)/10)*10}
+ else if(drag.t==='h'){drag.W.p[drag.i]=[Math.round(q[0]/10)*10,Math.round(q[1]/10)*10]}
+ else if(drag.t==='w'){drag.cur=q;drag.moved=Math.hypot(q[0]-drag.from[0],q[1]-drag.from[1])}
+ else{const k=vb.w/svg.getBoundingClientRect().width;vb.x=drag.vx-(e.clientX-drag.sx)*k;vb.y=drag.vy-(e.clientY-drag.sy)*k;setVB()}
+ if(drag.t!=='p')draw()});
+addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}if(!drag)return;
+ if(drag.t==='w'){const t=document.elementFromPoint(e.clientX,e.clientY),p=t&&t.closest&&t.closest('[data-p]');
+  if(p&&pend){const b=[+p.dataset.c,+p.dataset.p];if(b[0]!==pend[0]||b[1]!==pend[1]){link(pend,b);pend=null}}
+  else if(drag.moved>12)pend=null}
+ if(drag.t==='c'&&drag.mv){const c=drag.cc;wires.filter(w=>w.a[0]===c.id||w.b[0]===c.id).forEach(route)}
+ drag=null;draw()});
+addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;drag=null;draw()});
+$('bd').onclick=()=>{if(!sel)return;if(sel.t==='c'){comps=comps.filter(c=>c.id!==sel.id);wires=wires.filter(w=>w.a[0]!==sel.id&&w.b[0]!==sel.id)}else wires=wires.filter(w=>w.id!==sel.id);sel=null;pend=null;draw()};
+$('bc').onclick=()=>{comps=[];wires=[];sel=pend=null;draw()};
+$('br').onclick=()=>{if(sel&&sel.t==='c'){const c=comps.find(x=>x.id===sel.id);c.r=((c.r||0)+90)%360;wires.filter(w=>w.a[0]===c.id||w.b[0]===c.id).forEach(route);draw()}};
+$('bw').onclick=()=>{if(sel&&sel.t==='w'){wires.find(x=>x.id===sel.id).p=[];draw()}};
+const zc=f=>{const b=svg.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,f)};$('bz1').onclick=()=>zc(.75);$('bz2').onclick=()=>zc(1.33);$('bf').onclick=fitAll;
+const ix=t=>S.findIndex(s=>s.tr===t);
+$('bx').onclick=()=>{comps=[];wires=[];nid=1;pend=sel=null;
+ const sr=add(ix('Ana hava (basınç kaynağı)'),-120,-10),a=add(ix('FRL ünitesi (filtre-regülatör-yağlayıcı)'),20,20),v=add(ix('5/2, solenoid, yaylı'),20,160),y=add(ix('Çift etkili silindir'),300,160);
+ link([sr.id,0],[a.id,0]);link([a.id,1],[v.id,0]);link([v.id,3],[y.id,0]);link([v.id,1],[y.id,1]);sel=null;draw()};
+const ser=()=>JSON.stringify({comps:comps.map(c=>({n:S[c.k].tr,x:c.x,y:c.y,r:c.r||0,kf:c.kf,bar:c.bar,set:c.set,id:c.id})),wires});
+$('be').onclick=()=>{$('ta').value=ser();$('io').hidden=false};
+$('cls').onclick=()=>$('io').hidden=true;
+const loadD=d=>{comps=d.comps.map(c=>({id:c.id,k:ix(c.n),x:c.x,y:c.y,r:c.r||0,kf:c.kf,bar:c.bar,set:c.set})).filter(c=>c.k>=0);comps.forEach(c=>{const v=S[c.k].v;if(v)c.ep=v.nm});wires=d.wires;nid=1+Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id));sel=pend=null};
+$('imp').onclick=()=>{try{loadD(JSON.parse($('ta').value));$('io').hidden=true;draw()}catch(_){$('ta').value='Geçersiz veri'}};
+
+try{const sv=localStorage.getItem('pnomatik.devre');if(sv){loadD(JSON.parse(sv));draw()}}catch(_){}
+$('hint').onclick=()=>$('hint').classList.toggle('x');
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const OPN={push:'Buton',lever:'Kol',pedal:'Pedal',roller:'Makara',sol:'Solenoid',pilot:'Pilot',psol:'Pilot solenoid',manual:'Manuel'};
+const vacts=(v,s)=>(s==='l'?v.L:v.R).filter(o=>o!=='spring'),vspr=v=>[...v.L,...v.R].includes('spring'),two=v=>vacts(v,'l').length&&vacts(v,'r').length;
+function vpos(c){const v=S[c.k].v,nb=v.pos.length,st=c.st||{};
+ if(vspr(v))return st.l&&!st.r?0:st.r&&!st.l?nb-1:v.nm;
+ if(two(v))return c.mem??v.nm;
+ return st.l?0:v.nm}
+const actbox=c=>{const v=S[c.k].v,lw=v.L.reduce((a,k)=>a+W[k],0);return `<rect class="act" x="${8+lw+v.nm*40}" y="24" width="40" height="40"/>`};
+function tags(){const m={};let a=0,b=0,hh=0,pp=0,rr=0,ss=0;comps.forEach(c=>{if(S[c.k].v)m[c.id]='V'+ ++a;else if(S[c.k].cy)m[c.id]='Y'+ ++b;else if(AUX[S[c.k].tr]==='thr'||AUX[S[c.k].tr]==='tc')m[c.id]='H'+ ++hh;else if(AUX[S[c.k].tr]==='src')m[c.id]='P'+ ++pp;else if(AUX[S[c.k].tr]==='reg')m[c.id]='R'+ ++rr;else if(AUX[S[c.k].tr]==='rel')m[c.id]='S'+ ++ss});return m}
+function trg(){const B=$('trg'),tg=tags(),it=[];let sl=null,msg='';
+ const c=mode==='r'?lastv:(sel&&sel.t==='c'?comps.find(x=>x.id===sel.id):null);
+ if(c&&comps.includes(c)){const v=S[c.k].v,t=AUX[S[c.k].tr];
+  if(v&&mode==='r'){const nb=v.pos.length,sp=vspr(v),bi=!sp&&two(v),p=vpos(c);
+   ['l','r'].forEach(s=>{const a=vacts(v,s);if(!a.length)return;
+    const on=sp?!!(c.st&&c.st[s]):bi?p===(s==='l'?0:nb-1):!!(c.st&&c.st.l);
+    it.push({c:c.id,s,on,lb:tg[c.id]+(two(v)?(s==='l'?' ◀ ':' ▶ '):' ')+OPN[a[a.length-1]]+(sp?(latch?' (mandal)':' (basılı tut)'):bi?' (darbe)':' (mandal)')})})}
+  else if(t==='src')sl={c:c.id,tg:tg[c.id],lb:'basınç',v:c.bar??6,mn:0,mx:10,st:.5,u:' bar'};
+  else if(t==='reg'||t==='rel')sl={c:c.id,tg:tg[c.id],lb:t==='rel'?'açma basıncı':'çıkış basıncı',v:dset(c),mn:0,mx:10,st:.5,u:' bar'};
+  else if(t==='thr'||t==='tc')sl={c:c.id,tg:tg[c.id],lb:'açıklık',v:Math.round((c.kf??.35)*100),mn:5,mx:100,st:5,u:'%'};
+  else if(mode==='r')msg='Bu eleman için kumanda yok.'}
+ else if(mode==='r')msg='Bir valfe dokun: kumandası burada çıkar. Hız kontrol elemanına dokunursan ayarı çıkar.';
+ const key=mode+msg+it.map(x=>x.c+x.s+x.lb).join('|')+(sl?'S'+sl.c:'');
+ if(trg.key!==key){trg.key=key;B.innerHTML=sl?`<span>${sl.tg} ${sl.lb}</span><input type="range" min="${sl.mn}" max="${sl.mx}" step="${sl.st}" value="${sl.v}" data-c="${sl.c}"><b class="kv">${sl.v}${sl.u}</b>`:it.length?it.map(x=>`<button class="tc${x.on?' on':''}" data-c="${x.c}" data-s="${x.s}">${x.lb}</button>`).join(''):msg;B.classList.toggle('off',!sl&&!it.length&&!msg)}
+ else{[...B.querySelectorAll('.tc')].forEach((b,i)=>b.classList.toggle('on',!!it[i].on));if(sl){const r=B.querySelector('input'),k=B.querySelector('.kv');if(r&&document.activeElement!==r&&+r.value!==sl.v)r.value=sl.v;if(k)k.textContent=sl.v+sl.u}}}
+$('trg').addEventListener('pointerdown',e=>{const b=e.target.closest('.tc');if(!b)return;e.preventDefault();press(comps.find(x=>x.id===+b.dataset.c),b.dataset.s,e.pointerId)});
+$('trg').addEventListener('input',e=>{const r=e.target;if(r.type!=='range')return;const c=comps.find(x=>x.id===+r.dataset.c);if(!c)return;if(AUX[S[c.k].tr]==='src')c.bar=+r.value;else if(AUX[S[c.k].tr]==='reg'||AUX[S[c.k].tr]==='rel')c.set=+r.value;else c.kf=r.value/100;draw()});
+addEventListener('pointerup',e=>release(e.pointerId));addEventListener('pointercancel',e=>release(e.pointerId));
+const AUX={'Çekvalf (yaysız)':'chk','Pilot kumandalı çekvalf':'pck','Kısma valfi (ayarlı)':'thr','Tek yönlü hız kontrol':'tc','Hızlı egzoz valfi':'qe','Çift yönlü valf (OR)':'or','İki basınç valfi (AND)':'and','Susturucu':'sil','T rakor':'jn','Çapraz (4 yollu) rakor':'jn','Manifold (4 çıkışlı)':'jn','Ana hava (basınç kaynağı)':'src','Filtre, manuel tahliyeli':'pass','Filtre, otomatik tahliyeli':'pass','Yağlayıcı':'pass','Regülatör (ayarlı, tahliyeli)':'reg','Basınç regülatörü, tahliyeli (hat tipi)':'reg','Basınç regülatörü + manometre (hat tipi)':'reg','FRL ünitesi (filtre-regülatör-yağlayıcı)':'reg','Emniyet valfi (ayarlı)':'rel','Hava tankı':'pass'};
+function dset(c){const t=S[c.k].tr;return c.set??(t.startsWith('FRL')?6:AUX[t]==='rel'?7:4)}
+const KS=[.15,.35,.6,1];let NS=new Map(),TM=new Map(),ADJ=new Map(),NP=new Map();
+function recalc(){
+ const nk=(c,i)=>c.id+':'+i,wired=new Set(),sup=[],exh=[],base=[],cond=[],srcs=[],caps=new Map(),rels=[],regOut=new Map();
+ const bi=(a,b,f=1)=>base.push([a,b,f],[b,a,f]),di=(a,b,f=1)=>base.push([a,b,f]);
+ wires.forEach(w=>{const a=w.a[0]+':'+w.a[1],b=w.b[0]+':'+w.b[1];bi(a,b);wired.add(a);wired.add(b)});
+ comps.forEach(c=>{const s=S[c.k],v=s.v,t=AUX[s.tr],n=i=>nk(c,i);
+  if(v){const P=s.g[3],ip=m=>P.findIndex(p=>p[2]===m);
+   P.forEach((p,i)=>{if(p[2]==='3'||p[2]==='5')exh.push(n(i))});
+   v.pos[c.ep??vpos(c)].split(' ').forEach(tk=>{const m=tk.match(/^(\d)>(\d)$/);if(m)bi(n(ip(m[1])),n(ip(m[2])))})}
+  else if(t==='reg'){bi(n(0),n(1));caps.set(n(0)+'>'+n(1),dset(c));regOut.set(n(1),dset(c));caps.set(n(1)+'>'+n(0),0)}
+  else if(t==='pass'||t==='thr')bi(n(0),n(1),t==='thr'?(c.kf??.35):1);
+  else if(t==='tc'){di(n(0),n(1));di(n(1),n(0),c.kf??.35)}
+  else if(t==='chk')di(n(0),n(1));
+  else if(t==='rel')rels.push([n(0),c]);
+  else if(t==='jn'){const k=s.g[3].length;for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)bi(n(i),n(j))}
+  else if(t==='sil')exh.push(n(0));
+  else if(t==='src'){sup.push(n(0));srcs.push([n(0),c.bar??6])}
+  else if(t==='pck')cond.push([t,c]);
+  else if(t==='qe'||t==='or'||t==='and'){if(t==='qe')exh.push(n(2));cond.push([t,c])}});
+ let ns=new Map(),adj,radj;
+ for(let it=0;it<6;it++){
+  const ed=[...base],st=k=>ns.get(k)||'T',da=(a,b,f=1)=>ed.push([a,b,f]);
+  cond.forEach(([t,c])=>{const n=i=>nk(c,i);
+   if(t==='qe'){da(n(0),n(1));if(st(n(0))!=='P')da(n(1),n(2),2.2)}
+   else if(t==='pck'){da(n(0),n(1));if(st(n(2))==='P')da(n(1),n(0))}
+   else if(t==='or'){da(n(0),n(2));da(n(1),n(2));if(st(n(1))!=='P'&&st(n(0))==='E')da(n(2),n(0));if(st(n(0))!=='P'&&st(n(1))==='E')da(n(2),n(1))}
+   else if(st(n(0))==='P'&&st(n(1))==='P'){da(n(0),n(2));da(n(1),n(2))}
+   else{if(st(n(0))==='E')da(n(2),n(0));if(st(n(1))==='E')da(n(2),n(1))}});
+  adj=new Map();radj=new Map();
+  ed.forEach(([a,b,f])=>{(adj.get(a)||adj.set(a,[]).get(a)).push([b,f]);(radj.get(b)||radj.set(b,[]).get(b)).push([a,f])});
+  const reach=(src,g)=>{const q=[...src],r=new Set(src);while(q.length){const x=q.pop();(g.get(x)||[]).forEach(([y])=>{if(!r.has(y)){r.add(y);q.push(y)}})}return r};
+  const Ps=reach(sup,adj),Es=reach(exh,radj),nn=new Map();Es.forEach(k=>nn.set(k,'E'));Ps.forEach(k=>nn.set(k,'P'));
+  const same=nn.size===ns.size&&[...nn].every(([k,v])=>ns.get(k)===v);ns=nn;if(same)break}
+ NS=ns;
+ new Set([...adj.keys(),...radj.keys()]).forEach(k=>{const q=ns.get(k);if(q==='P')TM.set(k,'p');else if(q==='E')TM.set(k,'e')});
+ const best=(src,g)=>{const b=new Map();src.forEach(k=>b.set(k,1));for(let it=0;it<60;it++){let ch=0;[...b].forEach(([k,v])=>{(g.get(k)||[]).forEach(([y,f])=>{const nv=v*f;if(nv>(b.get(y)||0)+1e-9){b.set(y,nv);ch=1}})});if(!ch)break}return b};
+ const bP=best(sup,adj),bE=best(exh,radj);
+ NP=new Map();{const q=[];srcs.forEach(([k,b])=>{if((NP.get(k)??-1)<b){NP.set(k,b);q.push(k)}});while(q.length){const x=q.shift(),bx=NP.get(x);(adj.get(x)||[]).forEach(([y])=>{const cp=caps.get(x+'>'+y),v=cp===undefined?bx:Math.min(bx,cp);if(v>(NP.get(y)??-1)){NP.set(y,v);q.push(y)}})}}
+ rels.forEach(([k,c])=>{const v=NP.get(k),st=dset(c);if(v!==undefined&&v>st){const q=[k],seen=new Set([k]);while(q.length){const x=q.pop();NP.set(x,st);[...(adj.get(x)||[]),...(radj.get(x)||[])].forEach(([y])=>{if(!seen.has(y)&&NP.get(y)===v){seen.add(y);q.push(y)}})}}});
+ const rcap=k=>{if(!k||ns.has(k))return 99;const q=[k],seen=new Set([k]);let m=99;while(q.length){const x=q.pop();if(regOut.has(x))m=Math.min(m,regOut.get(x));[...(adj.get(x)||[]),...(radj.get(x)||[])].forEach(([y])=>{if(!seen.has(y)&&!ns.has(y)){seen.add(y);q.push(y)}})}return m};
+ ADJ=adj;
+ comps.forEach(c=>{const y=S[c.k].cy;if(!y)return;const ps=S[c.k].g[3],A=ps.findIndex(p=>p[2]==='A'),B=ps.findIndex(p=>p[2]==='B');
+  const q=i=>i<0||!wired.has(nk(c,i))?'E':(ns.get(nk(c,i))||'T'),fc=i=>{if(i<0||!wired.has(nk(c,i)))return 1;const k=nk(c,i),z=ns.get(k);return z==='P'?(bP.get(k)??1):z==='E'?(bE.get(k)??1):1};
+  c.qa=q(A);c.qb=q(B);c.ra=A>=0&&wired.has(nk(c,A))?rcap(nk(c,A)):99;c.rb=B>=0&&wired.has(nk(c,B))?rcap(nk(c,B)):99;c.ba=A>=0?(NP.get(nk(c,A))||0):0;c.bb=B>=0?(NP.get(nk(c,B))||0):0;c.fa=fc(A);c.fb=fc(B);c.nA=nk(c,A);c.nB=nk(c,B);c.wA=A>=0&&wired.has(c.nA);c.wB=B>=0&&wired.has(c.nB)})}
+let lt=performance.now();
+(function loop(n){const dt=Math.max(0,Math.min(.05,(n-lt)/1000));lt=n;let mv=false;
+ if(mode==='r')comps.forEach(c=>{const vv=S[c.k].v;if(vv){const tgt=(vv.nm-vpos(c))*40,x=c.vx??tgt;if(Math.abs(tgt-x)>.5){c.vx=x+Math.sign(tgt-x)*Math.min(Math.abs(tgt-x),dt*360);mv=true}else c.vx=tgt;const e=Math.max(0,Math.min(vv.pos.length-1,Math.round(vv.nm-c.vx/40)));if(c.ep!==e){c.ep=e;mv=true}return}if(S[c.k].cy&&cylStep(c,dt))mv=true});
+ if(mv)draw();requestAnimationFrame(loop)})(lt);
+const cb=c=>{const g=S[c.k].g,r=((c.r||0)/90)%2,w=r?g[2]:g[1],h=r?g[1]:g[2],cx=c.x+g[1]/2,cy=c.y+g[2]/2;return[cx-w/2-2,cy-h/2-2,cx+w/2+2,cy+h/2+2]};
+function route(w){
+ const A=comps.find(c=>c.id===w.a[0]),B=comps.find(c=>c.id===w.b[0]);if(!A||!B)return;
+ const s0=stub(A,w.a[1]),e0=stub(B,w.b[1]),bx=comps.map(cb),da=dir(A,w.a[1]),db=dir(B,w.b[1]);
+ const D=[[1,0],[0,1],[-1,0],[0,-1]],sd=Math.max(0,D.findIndex(d=>d[0]===da[0]&&d[1]===da[1])),rq=(D.findIndex(d=>d[0]===db[0]&&d[1]===db[1])+2)%4;
+ const lx=Math.min(s0[0],e0[0],...bx.map(b=>b[0]))-50,hx=Math.max(s0[0],e0[0],...bx.map(b=>b[2]))+50,ly=Math.min(s0[1],e0[1],...bx.map(b=>b[1]))-50,hy=Math.max(s0[1],e0[1],...bx.map(b=>b[3]))+50;
+ const lines=(lo,hi,a,b,ix)=>{const S=new Set([a,b]);for(let v=Math.ceil(lo/10)*10;v<=hi;v+=10)S.add(v);bx.forEach(q=>{S.add(q[ix]-8);S.add(q[ix+2]+8)});return[...S].filter(v=>v>=lo&&v<=hi).sort((p,q)=>p-q)};
+ let xs=lines(lx,hx,s0[0],e0[0],0),ys=lines(ly,hy,s0[1],e0[1],1);
+ if(xs.length*ys.length>60000)return;
+ const NX=xs.length,NY=ys.length,xi=new Map(xs.map((v,i)=>[v,i])),yi=new Map(ys.map((v,i)=>[v,i])),ins=(x,y)=>bx.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);
+ const bl=new Uint8Array(NX*NY);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)if(ins(xs[i],ys[j]))bl[j*NX+i]=1;
+ const si=xi.get(s0[0]),sj=yi.get(s0[1]),gi=xi.get(e0[0]),gj=yi.get(e0[1]);bl[sj*NX+si]=0;bl[gj*NX+gi]=0;
+ const BP=45,N=NX*NY*4,dist=new Float64Array(N).fill(1e12),prev=new Int32Array(N).fill(-1),hp=[];
+ const push=x=>{hp.push(x);let k=hp.length-1;while(k>0){const p=(k-1)>>1;if(hp[p][0]<=hp[k][0])break;[hp[p],hp[k]]=[hp[k],hp[p]];k=p}};
+ const pop=()=>{const t=hp[0],l=hp.pop();if(hp.length){hp[0]=l;let k=0;for(;;){const a=2*k+1,b=a+1;let m=k;if(a<hp.length&&hp[a][0]<hp[m][0])m=a;if(b<hp.length&&hp[b][0]<hp[m][0])m=b;if(m===k)break;[hp[m],hp[k]]=[hp[k],hp[m]];k=m}}return t};
+ const st0=(sj*NX+si)*4+sd;dist[st0]=0;push([0,st0]);let end=-1;
+ while(hp.length){const[,u]=pop(),cell=u>>2,d=u&3,ci=cell%NX,cj=(cell/NX)|0;
+  if(ci===gi&&cj===gj&&d===rq){end=u;break}
+  for(let nd=0;nd<4;nd++){if(nd===(d+2)%4)continue;const ni=ci+D[nd][0],nj=cj+D[nd][1];if(ni<0||ni>=NX||nj<0||nj>=NY||bl[nj*NX+ni])continue;
+   const mx=(xs[ci]+xs[ni])/2,my=(ys[cj]+ys[nj])/2;if(ins(mx,my))continue;
+   const len=Math.abs(xs[ni]-xs[ci])+Math.abs(ys[nj]-ys[cj]),g=dist[u]+len+(nd!==d?BP:0),ns2=(nj*NX+ni)*4+nd;
+   if(g<dist[ns2]){dist[ns2]=g;prev[ns2]=u;push([g+Math.abs(xs[ni]-e0[0])+Math.abs(ys[nj]-e0[1]),ns2])}}}
+ if(end<0)return;
+ const pts=[];for(let k=end;k>=0;k=prev[k]){const cell=k>>2;pts.unshift([k&3,xs[cell%NX],ys[(cell/NX)|0]])}
+ const bends=[];for(let k=1;k<pts.length-1;k++)if(pts[k][0]!==pts[k+1][0]&&(pts[k][1]!==s0[0]||pts[k][2]!==s0[1])&&(pts[k][1]!==e0[0]||pts[k][2]!==e0[1]))bends.push([pts[k][1],pts[k][2]]);
+ const fx=D[rq][0],fy=D[rq][1];
+ if(bends.length>=2){const L=bends[bends.length-1],K=bends[bends.length-2];
+  if(fx&&K[0]===L[0]&&Math.abs(e0[0]-L[0])<14){const x=e0[0]-fx*16;K[0]=x;L[0]=x}
+  else if(fy&&K[1]===L[1]&&Math.abs(e0[1]-L[1])<14){const y=e0[1]-fy*16;K[1]=y;L[1]=y}}
+ w.p=bends}
+$('bs').onclick=()=>{(sel&&sel.t==='w'?wires.filter(w=>w.id===sel.id):wires).forEach(route);draw()};
+const vsh=c=>{const v=S[c.k].v;return S[c.k].g[0].replace('<g class="vs">',`<g class="vs" transform="translate(${c.vx??(v.nm-vpos(c))*40},0)">`)};
+const ptrs=new Map();let pinch=null;
+const mid2=()=>{const a=[...ptrs.values()];return[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2,Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1]};
+function startPinch(){drag=null;pend=null;const m=mid2();pinch={d0:m[2],w0:vb.w,h0:vb.h,F:pt({clientX:m[0],clientY:m[1]})}}
+function doPinch(){if(ptrs.size<2)return;const m=mid2(),b=svg.getBoundingClientRect(),k=Math.min(8,Math.max(.1,pinch.d0/m[2])),nw=Math.min(6000,Math.max(120,pinch.w0*k)),nh=nw*pinch.h0/pinch.w0;vb.w=nw;vb.h=nh;vb.x=pinch.F[0]-(m[0]-b.left)/b.width*nw;vb.y=pinch.F[1]-(m[1]-b.top)/b.height*nh;setVB()}
+function zoomAt(cx,cy,f){const b=svg.getBoundingClientRect(),F=pt({clientX:cx,clientY:cy}),nw=Math.min(6000,Math.max(120,vb.w*f)),k=nw/vb.w;vb.w=nw;vb.h*=k;vb.x=F[0]-(cx-b.left)/b.width*vb.w;vb.y=F[1]-(cy-b.top)/b.height*vb.h;setVB()}
+svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?.88:1.14)},{passive:false});
+function fitAll(){if(!comps.length)return;const bs=comps.map(cb),x0=Math.min(...bs.map(b=>b[0]))-30,y0=Math.min(...bs.map(b=>b[1]))-30,x1=Math.max(...bs.map(b=>b[2]))+30,y1=Math.max(...bs.map(b=>b[3]))+30,r=svg.getBoundingClientRect(),k=r.height/r.width,w=Math.max(x1-x0,(y1-y0)/k,120);vb.w=w;vb.h=w*k;vb.x=(x0+x1)/2-w/2;vb.y=(y0+y1)/2-vb.h/2;setVB()}
+const H1='Aşağıdan sembole dokun: ekle. Sürükle: taşı. Porta dokun, sonra diğer porta dokun: bağla. Hatta dokun: noktalarını sürükleyerek güzergahı değiştir. Sembole dokun + Döndür: 90° çevir. Valflere hava vermek için Kaynak / diğer sekmesinden Ana hava ekle, valfin 1 portuna bağla; ona dokunup basıncını ayarla.';
+const H2='Bir valfe dokun: kumandası altta çıkar (ya da doğrudan valfin kumanda elemanına bas). Yaylı valfler elini çekince geri döner, mandallı olanlar konumunda kalır. Turuncu hat: basınçlı, kesikli turuncu: sıkışmış basınç, gri: egzoz. Valfler ancak ana havaya (basınç kaynağı sembolü) bağlıysa hava alır; kaynağa dokunup basıncını ayarlayabilirsin.';
+function press(c,s,pid){const v=S[c.k].v;if(!v)return;lastv=c;c.st=c.st||{l:false,r:false};
+ if(vspr(v)){if(latch)c.st[s]=!c.st[s];else{c.st[s]=true;held.set(pid,[c,s])}}
+ else if(two(v))c.mem=s==='l'?0:v.pos.length-1;
+ else c.st.l=!c.st.l;
+ draw()}
+function release(pid){const h=held.get(pid);if(!h)return;held.delete(pid);h[0].st[h[1]]=false;draw()}
+function resetSim(){held.clear();TM.clear();comps.forEach(c=>{c.st={l:false,r:false};c.mem=undefined;c.vx=undefined;c.t=undefined;c.tg=null;c.pA=undefined;c.pB=undefined;c.mvg=0;const v=S[c.k].v;if(v)c.ep=v.nm})}
+const opr=c=>{const v=S[c.k].v,lw=v.L.reduce((a,k)=>a+W[k],0),rw=v.R.reduce((a,k)=>a+W[k],0),nb=v.pos.length,sx=c.vx??(v.nm-vpos(c))*40;let h='';
+ [['l',8,lw],['r',8+lw+nb*40,rw]].forEach(([s,x,w])=>{if(!w||!vacts(v,s).length)return;const on=vspr(v)&&!!(c.st&&c.st[s]);h+=`<rect class="opr${on?' on':''}" x="${x-2}" y="26" width="${w+4}" height="36" data-c="${c.id}" data-s="${s}" data-op="1"/>`});
+ return `<g transform="translate(${sx},0)">${h}</g>`};
+function setMode(m){mode=m;document.body.classList.toggle('run',m==='r');$('md').setAttribute('aria-pressed',m==='d');$('mr').setAttribute('aria-pressed',m==='r');
+ sel=null;pend=null;drag=null;lastv=null;resetSim();$('hint').textContent=m==='d'?H1:H2;draw();setTimeout(fit,0)}
+$('md').onclick=()=>setMode('d');$('mr').onclick=()=>setMode('r');
+$('bq').onclick=()=>{resetSim();draw()};
+$('bl').onclick=()=>{latch=!latch;held.clear();comps.forEach(c=>{if(c.st)c.st={l:false,r:false}});$('bl').textContent='Mandal modu: '+(latch?'açık':'kapalı');draw()};
+$('hint').textContent=H1;
+const dsc=t=>t.split(' ').map(x=>{const m=x.match(/^(\d)(?:>(\d)|x)$/);return m[2]?`${m[1]}→${m[2]}`:`${m[1]} kapalı`}).join(', ');
+function info(c){const el=$('info');let h='';
+ if(c&&S[c.k].cy)h=cinfo(c);else if(c&&S[c.k].v){const v=S[c.k].v,nb=v.pos.length,sp=vspr(v),tg=tags()[c.id],cur=vpos(c),cen=nb===3?v.pos[1]:'',
+  cn=nb===3?(cen.includes('>')?(cen.includes('1>')?'basınçlı orta':'egzoz (açık) orta'):'kapalı orta'):'',
+  nc=nb===2&&+v.n[0]<4?(v.pos[v.nm].includes('1>')?'NO (normalde açık)':'NC (normalde kapalı)'):'',
+  ty=nb===3?'yaylı merkezlemeli':sp?'monostabil, yay dönüşlü':two(v)?'bistabil, konumunu korur':'mandallı, konumunu korur',
+  ops=[...new Set([...v.L,...v.R].filter(o=>o!=='spring').map(o=>OPN[o]))].join(' / '),
+  how=sp?'Kumanda sürdükçe konum değiştirir, bırakınca yay geri alır.':two(v)?'Bir darbe konumu değiştirir ve korur; karşı kumanda geri alır.':'Kumanda konumu değiştirip mandalla tutar; tekrar kumanda geri alır.',
+  fl=nb===2?`Normal: ${dsc(v.pos[v.nm])} · Kumandalı: ${dsc(v.pos[0])}`:`Sol: ${dsc(v.pos[0])} · Orta: ${dsc(v.pos[1])} · Sağ: ${dsc(v.pos[2])}`,
+  ct=cn==='kapalı orta'?'Orta konumda çalışma portları kapalı: hava sıkışır, silindir durur, tahliye olmaz. Tahliye ancak valf bir yana geçince olur.':cn==='basınçlı orta'?'Orta konumda çalışma portları basınçlı: çift etkili silindir fark alanla uzar.':cn?'Orta konumda çalışma portları egzoza açık: silindir serbest kalır.':'',
+  pn=nb===2?(cur===v.nm?'normal':'kumandalı'):['sol','orta','sağ'][cur];
+  h=`<b>${tg} · ${v.n[0]}/${nb}</b> ${ty}${nc?' · '+nc:''}${cn?' · '+cn:''} · ${ops}<br>${fl}<br>Şu an: <b>${pn}</b>. ${how} ${ct}`}
+ if(info.h!==h){info.h=h;el.innerHTML=h;el.className=h?'on':''}}
+const FR=.3,RA=.85,VMAX=.5;
+function spread(k,val){const q=[k],seen=new Set([k]);while(q.length){const n=q.pop();TM.set(n,val);(ADJ.get(n)||[]).forEach(([m])=>{if(!seen.has(m)&&!NS.has(m)){seen.add(m);q.push(m)}})}}
+function cylStep(c,dt){
+ const y=S[c.k].cy,AB=y.rl?1:RA,x0=c.t??(y.sp==='out'?1:0),hA=y.dbl||y.rl||y.sp==='in'||y.ext,hB=y.dbl||y.rl||y.sp==='out';
+ const sA=hA?(c.qa||'E'):'X',sB=hB?(c.qb||'E'):'X',gA=c.ba||0,gB=c.bb||0;
+ if(c.pA===undefined){c.pA=1;c.pB=1}
+ const spr=x=>y.sp==='in'?-(.6+.9*x):y.sp==='out'?.6+.9*(1-x):y.ext?-.2:0,bk=f=>.15+2.5*Math.max(0,1-Math.min(1,f));
+ const F=(x,d)=>(sA==='P'?gA:sA==='E'&&d<0?bk(c.fa):0)-(sB==='P'?gB:sB==='E'&&d>0?bk(c.fb):0)*AB+spr(x);
+ const lock=sA==='T'||sB==='T';
+ let d=0,x=x0,moved=false;const F0=F(x0,0),thr=c.mvg?.9*FR:1.1*FR;
+ if(!lock){if(F0>thr)d=1;else if(F0<-thr)d=-1;
+  if(d&&d*F(x0,d)<.9*FR)d=0}
+ if(d){const fin=(d>0?sA:sB)==='P'?(d>0?c.fa:c.fb):1,fout=(d>0?sB:sA)==='E'?(d>0?c.fb:c.fa):1,fs=Math.max(.08,Math.min(2.5,fin*fout)),vf=Math.max(.1,Math.min(1,(Math.abs(F(x0,d))-FR)/2));
+  let x1=Math.max(0,Math.min(1,x0+d*VMAX*fs*vf*dt));
+  if(d*F(x1,d)<.9*FR){let lo=x0,hi=x1;for(let i=0;i<10;i++){const m=(lo+hi)/2;if(d*F(m,d)>=.9*FR)lo=m;else hi=m}x1=lo}
+  x=x1;moved=Math.abs(x-x0)>1e-5}
+ c.mvg=moved?1:0;
+ const pA=sA==='P'?1+gA:sA==='E'?1:Math.min(c.pA,1+(c.ra??99)),pB=sB==='P'?1+gB:sB==='E'?1:Math.min(c.pB,1+(c.rb??99));
+ const ch=moved||Math.abs(pA-c.pA)>.02||Math.abs(pB-c.pB)>.02;
+ c.t=x;c.pA=pA;c.pB=pB;c.lk=lock;
+ if(sA==='T'&&c.wA)spread(c.nA,pA>1.6?'p':'e');if(sB==='T'&&c.wB)spread(c.nB,pB>1.6?'p':'e');
+ return ch}
+const dur=q=>({P:'beslemede',E:'egzozda',T:'sıkışmış',X:''}[q]),gb=p=>(p-1).toFixed(1);
+function cinfo(c){const y=S[c.k].cy,hA=y.dbl||y.rl||y.sp==='in'||y.ext,hB=y.dbl||y.rl||y.sp==='out',x=c.t??(y.sp==='out'?1:0);
+ return `<b>${tags()[c.id]}</b> piston %${Math.round(x*100)} uzamış`+(hA?` · A odası: ${dur(c.qa||'E')}, ${gb(c.pA??1)} bar`:'')+(hB?` · B odası: ${dur(c.qb||'E')}, ${gb(c.pB??1)} bar`:'')+'<br>Sıkışan hava sıkıştırılamaz sayılır: bir odası kapalıysa piston kilitlenir.'}
+const tabs=$('tabs');
+let vf='';const vc=s=>s.v.n[0]+'/'+s.v.pos.length;
+function pal(k){[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('sub').innerHTML=k==='valve'?['',...new Set(S.filter(s=>s.v).map(vc))].sort().map(x=>`<button data-f="${x}" aria-pressed="${vf===x}">${x||'Tümü'}</button>`).join(''):'';
+ $('th').innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>s.c===k&&(k!=='valve'||!vf||vc(s)===vf)).sort((a,b)=>k==='valve'?vc(a[0]).localeCompare(vc(b[0])):0).map(([s,i])=>`<button class="th" data-i="${i}"><svg viewBox="0 0 ${s.g[1]} ${s.g[2]}">${s.g[0]}</svg><span>${s.tr}</span></button>`).join('')}
+$('sub').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vf=b.dataset.f;pal('valve')}});
+$('th').addEventListener('click',e=>{const b=e.target.closest('.th');if(b)add(+b.dataset.i)});
+CAT.forEach(([k,n])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=n;b.onclick=()=>pal(k);tabs.appendChild(b)});
+addEventListener('resize',fit);pal('valve');fit();draw();
+</script></body></html>
