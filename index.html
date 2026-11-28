@@ -5,10 +5,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pnömatik"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#1f6f8b">
+<meta name="theme-color" content="#009b9b">
 <style>
 :root{--bg:#fafaf8;--ink:#1d2330;--mut:#667085;--card:#fff;--line:#dcdcd4;--acc:#1f6f8b;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--ink:#e6e9ef;--mut:#9aa3b2;--card:#1c222c;--line:#2e3644;--acc:#5bb6d4;--bad:#ff7a6b}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#14181f;--ink:#e6e9ef;--mut:#9aa3b2;--card:#1c222c;--line:#2e3644;--acc:#5bb6d4;--bad:#ff7a6b}}
 :root[data-theme="dark"]{--bg:#14181f;--ink:#e6e9ef;--mut:#9aa3b2;--card:#1c222c;--line:#2e3644;--acc:#5bb6d4;--bad:#ff7a6b}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
@@ -51,18 +51,65 @@ svg rect.opr{fill:transparent;stroke:none}svg rect.opr.on{fill:var(--acc);fill-o
 #sub{display:flex;gap:6px;padding:4px 8px 0;overflow-x:auto}#sub button{padding:3px 10px;font-size:12px}#sub button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 #trg input[type=range]{flex:1 1 140px;min-width:120px;accent-color:var(--acc)}#trg .kv{color:var(--ink);min-width:44px}
 svg path.wire.TP:not(.sel){stroke:#e8590c;stroke-dasharray:6 4}
+
+:root{--cv:var(--bg);--hd:var(--card);--pw:#e8590c}
+:root[data-theme="nane"]{--bg:#e3faf4;--ink:#10333a;--mut:#4d7a80;--card:#ffffff;--line:#a8dcd2;--acc:#009b9b;--bad:#e5484d;--pw:#ff6a00;--cv:linear-gradient(160deg,#d8f8ef 0%,#c9ecff 100%);--hd:#bff0e6}
+:root[data-theme="mavi"]{--bg:#0b3a66;--ink:#eaf4ff;--mut:#9cc3e6;--card:#0f4577;--line:#2d6aa3;--acc:#ffd23f;--bad:#ff6b6b;--pw:#ff9f43;--cv:radial-gradient(ellipse at 30% 20%,#1a68b0 0%,#0a2f55 100%);--hd:#1a68b0}
+:root[data-theme="gunes"]{--bg:#fff1dc;--ink:#3a1f2b;--mut:#8a5a63;--card:#fffaf0;--line:#f0c9a0;--acc:#d6336c;--bad:#7048e8;--pw:#f76707;--cv:linear-gradient(160deg,#ffe8c2 0%,#ffd0dc 100%);--hd:#ffd8a8}
+:root[data-theme="neon"]{--bg:#0d0221;--ink:#f1e9ff;--mut:#b39ddb;--card:#1a0b33;--line:#4a2a7a;--acc:#00f5d4;--bad:#ff2e93;--pw:#ffd60a;--cv:radial-gradient(ellipse at 70% 10%,#3b0f6b 0%,#0d0221 100%);--hd:#3b0f6b}
+header{background:linear-gradient(90deg,var(--card),var(--hd))}#cv{background:var(--cv)}
+svg path.wire.P:not(.sel),svg path.wire.TP:not(.sel){stroke:var(--pw)}
+#trg{position:fixed;left:0;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 6px 24px rgba(0,0,0,.28);max-width:min(94vw,440px);overflow:visible;min-height:0;color:var(--ink)}
+#trg.off{display:none}
+#trg.dock{left:50%;transform:translateX(-50%);top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));color:var(--mut)}
+#trg .tc{min-height:44px;padding:10px 16px;font-size:14px;font-weight:600}
+#trg input[type=range]{flex:1 1 180px;min-width:160px}
+svg circle.hb,svg rect.hb{fill:var(--card)}svg .hb.d{stroke:var(--bad)}svg .hb.r{stroke:var(--acc)}
+svg rect.ph{fill:transparent;stroke:none}
+svg text.hg{stroke:none;font-family:system-ui,-apple-system,sans-serif;font-weight:700;pointer-events:none}
+#th,.th{touch-action:pan-x}
+.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.9;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.ghost svg{display:block;width:100%;height:100%}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(240px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:13px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.on{opacity:.95}
+svg path.wire.hl{stroke:var(--bad)!important;stroke-width:5;stroke-dasharray:none!important}
+#zb{position:fixed;right:8px;top:130px;z-index:15;display:flex;flex-direction:column;gap:6px}
+#zb button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;font-size:19px;line-height:1;opacity:.88;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
+button:disabled{opacity:.4}#bm[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+svg rect.grp{fill:var(--acc);fill-opacity:.05;stroke:var(--acc);stroke-dasharray:7 4;stroke-width:1.5;pointer-events:none}svg rect.grp.on{fill-opacity:.1;stroke-width:2.5}
+svg rect.msb{fill:var(--acc);fill-opacity:.15;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:5 3;pointer-events:none}
+.top{gap:8px}.top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.ib{width:36px;height:36px;min-height:0!important;padding:0!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
+#bi[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+#info{position:fixed;left:8px;top:64px;z-index:30;display:none;width:min(92vw,440px);max-height:50vh;overflow:auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 46px 12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:13px;line-height:1.5}
+#info.open{display:block}#info ul{margin:6px 0 0;padding-left:18px}#info li{margin:3px 0}#info .ib{position:absolute;right:6px;top:6px}
+#lb{position:fixed;left:calc(8px + env(safe-area-inset-left,0px));top:130px;z-index:15;display:flex;flex-direction:column;gap:6px}
+#lb button{width:52px;height:50px;min-height:0;padding:2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;line-height:1.1;opacity:.93;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#lb button i{font-style:normal;font-size:18px;line-height:1}
+#lb button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+body.run #lb .dm,body:not(.run) #lb .rm{display:none}
+#dr{position:fixed;inset:0;z-index:60}#dr[hidden]{display:none}#drb{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#drp{position:absolute;left:0;top:0;bottom:0;width:min(88vw,350px);box-sizing:border-box;background:var(--card);padding:calc(12px + env(safe-area-inset-top,0px)) 14px 20px;overflow:auto;box-shadow:6px 0 30px rgba(0,0,0,.35)}
+#drp .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}#drp .dh b{font-size:17px}
+#drp h4{margin:16px 0 8px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.wide{width:100%;text-align:left;margin:0 0 6px;padding:10px 12px;min-height:44px}
+.pi{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px;margin-bottom:6px}
+.pi.cur{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.pi .nm{flex:1;min-width:0;cursor:pointer}.pi .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.pi .nm small{color:var(--mut);font-size:11px}
+.pi button{min-height:34px;padding:4px 8px}.pi input{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid var(--acc);border-radius:8px;background:var(--bg);color:var(--ink);-webkit-user-select:text;user-select:text}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 button{min-height:36px}#ta,input{-webkit-user-select:text;user-select:text}
 @media (pointer:coarse){button{min-height:40px}#trg input[type=range]{height:32px}}
-@media (max-height:480px){#info{max-height:48px}.th{flex-basis:84px}.th svg{height:42px}}
-#hint{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#hint.x{display:block}
 </style></head><body>
-<header><div class="top"><b>Pnömatik Devre Kurucu</b><div class="seg"><button id="md" aria-pressed="true">Tasarım</button><button id="mr" aria-pressed="false">Uygulama</button></div></div><small id="hint"></small>
-<div class="bar"><button id="bd" class="dm p">Seçileni sil</button><button id="br" class="dm">⟳ Döndür</button><button id="bw" class="dm">Güzergahı sıfırla</button><button id="bs" class="dm">Akıllı güzergah</button><button id="bx" class="dm">Örnek devre</button><button id="bc" class="dm">Temizle</button><button id="be" class="dm">Dışa/İçe aktar</button><button id="bl" class="rm">Mandal modu: kapalı</button><button id="bq" class="rm">Başa al</button><button id="bz1">Yakınlaştır</button><button id="bz2">Uzaklaştır</button><button id="bf">Sığdır</button></div></header>
+<header><div class="top"><button id="bmenu" class="ib" aria-label="Menü">☰</button><b id="pn">Devre</b><div class="seg"><button id="md" aria-pressed="true">Tasarım</button><button id="mr" aria-pressed="false">Uygulama</button></div><button id="bi" class="ib" aria-label="Bilgi" aria-pressed="false">ⓘ</button></div></header>
 <div id="info"></div><svg id="cv"></svg>
+<div id="lb"><button id="bm" class="dm" aria-pressed="false" aria-label="Çoklu seçim"><i>☑</i><span>Çoklu</span></button><button id="bg" class="dm" disabled aria-label="Gruplandır"><i>▣</i><span>Grupla</span></button><button id="bu" class="dm" disabled aria-label="Grubu çöz"><i>▢</i><span>Çöz</span></button><button id="bs" class="dm" aria-label="Akıllı güzergah"><i>⤳</i><span>Rota</span></button><button id="bl" class="rm" aria-pressed="false" aria-label="Mandal modu"><i>🔒</i><span>Mandal</span></button><button id="bq" class="rm" aria-label="Başa al"><i>↺</i><span>Başa al</span></button></div>
+<div id="dr" hidden><div id="drb"></div><aside id="drp"><div class="dh"><b>Menü</b><button id="dx" class="ib" aria-label="Kapat">✕</button></div>
+<h4>Projelerim</h4><button id="pnew" class="wide p">＋ Yeni proje</button><div id="plist"></div>
+<h4>Araçlar</h4><button id="bx" class="wide">📐 Örnek devre (yeni projede aç)</button><button id="bc" class="wide">🗑 Devreyi temizle</button><button id="be" class="wide">⇅ Dışa / içe aktar</button><button id="bth" class="wide">🎨 Tema</button></aside></div>
 <div id="trg"></div><section id="pal"><nav id="tabs"></nav><div id="sub"></div><div id="th"></div></section>
-<div id="io" hidden><div><textarea id="ta"></textarea><p style="margin:8px 0 0;display:flex;gap:8px"><button id="imp" class="p">İçe aktar</button><button id="cls">Kapat</button></p></div></div>
+<div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button></div><div id="toast"></div><div id="io" hidden><div><textarea id="ta"></textarea><p style="margin:8px 0 0;display:flex;gap:8px"><button id="imp" class="p">İçe aktar</button><button id="cls">Kapat</button></p></div></div>
 <script>
 const l=(a,b,c,d,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${x}/>`;
 const r=(x,y,w,h,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${e}/>`;
@@ -83,8 +130,9 @@ pedal:()=>l(0,44,6,44)+l(6,34,6,54)+l(6,54,24,54),
 roller:()=>l(0,44,8,44)+c(14,44,6),
 sol:()=>r(0,32,24,24)+l(0,56,24,32),
 pilot:()=>pg('0,44 14,36 14,52',F)+l(14,44,20,44),
-psol:()=>pg('0,44 10,38 10,50',F)+l(10,44,14,44)+r(14,32,24,24)+l(14,56,38,32)};
-const W={spring:32,push:24,manual:26,lever:26,pedal:26,roller:22,sol:24,pilot:22,psol:38};
+psol:()=>pg('0,44 10,38 10,50',F)+l(10,44,14,44)+r(14,32,24,24)+l(14,56,38,32),
+estop:()=>pl('8,28 3,32 1,44 3,56 8,60')+l(8,28,8,60)+l(8,44,28,44)+l(18,37,18,51)};
+const W={spring:32,push:24,manual:26,lever:26,pedal:26,roller:22,sol:24,pilot:22,psol:38,estop:30};
 const PM={2:{1:[20,40],2:[20,0]},3:{1:[30,40],2:[30,0],3:[10,40]},5:{5:[6,40],1:[20,40],3:[34,40],4:[10,0],2:[30,0]},4:{1:[10,40],2:[30,0],3:[30,40],4:[10,0]}};
 function valve(s){
  const M=PM[+s.n[0]],nb=s.pos.length,lw=s.L.reduce((a,k)=>a+W[k],0),rw=s.R.reduce((a,k)=>a+W[k],0),x0=8+lw,Wd=x0+nb*40+rw+8;let o='';
@@ -103,7 +151,20 @@ function valve(s){
 const P={nc22:['1>2','1x 2x'],no22:['1x 2x','1>2'],nc32:['1>2 3x','1x 2>3'],no32:['1x 2>3','1>2 3x'],v52:['1>4 2>3','1>2 4>5'],
 c53:['1>4 2>3','1x 2x 3x 4x 5x','1>2 4>5'],e53:['1>4 2>3','1x 2>3 4>5','1>2 4>5'],p53:['1>4 2>3','1>2 1>4 3x 5x','1>2 4>5'],c33:['1>2 3x','1x 2x 3x','1x 2>3'],v42:['1>4 2>3','1>2 4>3'],c43:['1>4 2>3','1x 2x 3x 4x','1>2 4>3'],e43:['1>4 2>3','1x 2>3 4>3','1>2 4>3'],p43:['1>4 2>3','1>2 1>4 3x','1>2 4>3']};
 const V=(n,pos,L,R,tr,en,nm=1)=>({c:'valve',tr,en,g:valve({n,pos,L,R,normal:nm}),v:{n,pos,L,R,nm}});
-const cyl=(o,t)=>{t=t??(o.sp==='out'?1:0);let s=r(30,26,70,34),px=40+50*t,e='';
+const grip=(o,t)=>{t=t??(o.sp==='out'?1:0);const g=o.gr,e=o.dbl?'LR':o.sp==='in'?'L':o.sp==='out'?'R':'',PP=[];let s='';
+ const th='style="stroke-width:5;stroke-linecap:round"';
+ if(g==='3j'){const cx=60,cy=42,rho=28-14*t;s+=c(cx,cy,34)+c(cx,cy,6);
+  [-90,30,150].forEach(a=>{const ca=Math.cos(a*Math.PI/180),sa=Math.sin(a*Math.PI/180);s+=l(cx+rho*ca,cy+rho*sa,cx+(rho-10)*ca,cy+(rho-10)*sa,th)});
+  s+=l(44,12,44,4)+l(76,12,76,4);PP.push([44,4,'A'],[76,4,'B']);return[s,120,80,PP,o]}
+ if(g==='ang'){const al=(32-32*t)*Math.PI/180,sn=Math.sin(al),cs=Math.cos(al);s+=r(24,24,72,26);const px=44+32*t;s+=r(px-2,24,4,26);
+  s+=l(44,50,44,56)+l(76,50,76,56)+c(44,56,2.5,F)+c(76,56,2.5,F)+l(44,56,44-26*sn,56+26*cs,th)+l(76,56,76+26*sn,56+26*cs,th)}
+ else{s+=r(24,24,72,26);const px=44+32*t;s+=r(px-2,24,4,26);
+  if(o.sp==='out'){const n=Math.floor((px-4-26-10)/6);s+=n>=1?zig(26,37,n):l(26,37,px-2,37)}
+  if(o.sp==='in'){const n=Math.floor((94-(px+4)-10)/6);s+=n>=1?zig(px+4,37,n):l(px+2,37,94,37)}
+  const gap=46-34*t,j1=60-gap/2,j2=60+gap/2;s+=r(j1-8,50,8,26)+r(j2,50,8,26)+l(j1-8,76,j1+4,76)+l(j2-4,76,j2+8,76)}
+ if(e.includes('L')){s+=l(38,24,38,10);PP.push([38,10,'A'])}if(e.includes('R')){s+=l(82,24,82,10);PP.push([82,10,'B'])}
+ return[s,120,80,PP,o]};
+const cyl=(o,t)=>{if(o.gr)return grip(o,t);t=t??(o.sp==='out'?1:0);let s=r(30,26,70,34),px=40+50*t,e='';
  s+=r(px-2,26,4,34);
  if(!o.rl){const x1=o.sp==='in'?100:px+2;s+=l(x1,40,px+88,40)+l(x1,46,px+88,46)}
  if(o.thru)s+=l(8,40,px-2,40)+l(8,46,px-2,46);
@@ -135,6 +196,7 @@ V('32',P.nc32,['pilot'],['spring'],'3/2 NC, pnömatik pilot, yaylı','3/2 NC, ai
 V('32',P.nc32,['sol'],['spring'],'3/2 NC, solenoid, yaylı','3/2 NC, solenoid, spring return'),
 V('32',P.nc32,['psol'],['spring'],'3/2 NC, pilot solenoid, yaylı','3/2 NC, pilot solenoid, spring return'),
 V('32',P.no32,['push'],['spring'],'3/2 NO, butonlu, yaylı','3/2 NO, push button, spring return'),
+V('32',P.no32,['estop'],['spring'],'3/2 NO, acil durdurma (mantar başlı, kilitli)','3/2 NO, emergency stop (mushroom head, latching), spring return'),
 V('52',P.v52,['push'],['spring'],'5/2, butonlu, yaylı','5/2 push button, spring return'),
 V('52',P.v52,['lever'],[],'5/2, kollu (mandallı)','5/2 lever, detented'),
 V('52',P.v52,['sol'],['spring'],'5/2, solenoid, yaylı','5/2 monostable solenoid'),
@@ -164,6 +226,11 @@ V('43',P.p43,['spring','sol'],['spring','sol'],'4/3 basınçlı orta, çift sole
 {c:'cyl',tr:'Tek etkili, yay dışarıda',en:'Single-acting, spring extend',g:cyl({sp:'out'})},
 {c:'cyl',tr:'Tek etkili, dış kuvvetle dönüş',en:'Single-acting, return by external force',g:cyl({ext:1})},
 {c:'cyl',tr:'Mil-sız silindir, manyetik kuplajlı',en:'Rodless, magnetically coupled',g:cyl({dbl:1,rl:1,cu:'adj'})},
+{c:'cyl',tr:'Paralel tutucu (çift etkili)',en:'Parallel gripper, double-acting',g:cyl({dbl:1,gr:'par'})},
+{c:'cyl',tr:'Paralel tutucu, normalde kapalı (yaylı)',en:'Parallel gripper, single-acting, normally closed',g:cyl({sp:'out',gr:'par'})},
+{c:'cyl',tr:'Paralel tutucu, normalde açık (yaylı)',en:'Parallel gripper, single-acting, normally open',g:cyl({sp:'in',gr:'par'})},
+{c:'cyl',tr:'Açılı tutucu (çift etkili)',en:'Angular gripper, double-acting',g:cyl({dbl:1,gr:'ang'})},
+{c:'cyl',tr:'Üç çeneli tutucu (çift etkili)',en:'3-jaw gripper, double-acting',g:cyl({dbl:1,gr:'3j'})},
 {c:'cyl',tr:'Yarım dönel aktüatör',en:'Semi-rotary actuator, double-acting',g:rot('semi')},
 {c:'cyl',tr:'Pnömatik motor',en:'Pneumatic motor, one direction',g:rot('motor')},
 {c:'prep',tr:'Filtre, manuel tahliyeli',en:'Filter, manual drain',g:[l(8,45,28,45)+fil(50,'m')+l(72,45,92,45),100,90]},
@@ -195,10 +262,10 @@ const PT0=[[8,45,'1'],[92,45,'2']],ORP=[[8,52,'1'],[92,52,'1'],[50,12,'2']];
 const PT={'Filtre, manuel tahliyeli':PT0,'Filtre, otomatik tahliyeli':PT0,'Yağlayıcı':PT0,'Regülatör (ayarlı, tahliyeli)':PT0,'FRL ünitesi (filtre-regülatör-yağlayıcı)':[[6,45,'1'],[214,45,'2']],'Çekvalf (yaysız)':[[10,45,'1'],[90,45,'2']],'Pilot kumandalı çekvalf':[[10,45,'1'],[90,45,'2'],[54,82,'Z']],'Kısma valfi (ayarlı)':[[10,45,'1'],[90,45,'2']],'Tek yönlü hız kontrol':PT0,'Hızlı egzoz valfi':[[8,40,'1'],[92,40,'2'],[50,66,'3']],'Çift yönlü valf (OR)':ORP,'İki basınç valfi (AND)':ORP,'Emniyet valfi (ayarlı)':[[50,80,'1'],[50,10,'2']],'Kompresör':PT0,'Pnömatik motor':PT0,'Yarım dönel aktüatör':[[45,16,'A'],[75,16,'B']],'Hava tankı':[[50,16,'1'],[50,72,'2']],'Manometre':[[50,76,'1']],'Susturucu':[[50,14,'1']],'Ana hava (basınç kaynağı)':[[50,76,'1']]};
 S.forEach(s=>{if(!s.g[3])s.g[3]=PT[s.tr]||[];if(s.g[4])s.cy=s.g[4]});
 const CAT=[['valve','Valfler'],['cyl','Silindirler'],['prep','Hava hazırlama'],['aux','Yardımcı / mantık'],['plant','Kaynak / diğer'],['fit','Rakor / bağlantı']];
-let mode='d',latch=false,lastv=null;const held=new Map();
+let mode='d',latch=false,lastv=null;const held=new Map();let delArm=null,hlW=null,LP=null,multi=false,lpT=0,tapN=0,tapT=0,dup=null;const msel=new Set();
 let comps=[],wires=[],sel=null,nid=1,pend=null,drag=null,vb={x:-20,y:-20,w:640,h:640};
 const $=id=>document.getElementById(id),svg=$('cv');
-const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+const setVB=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);placeTrg()};
 const fit=()=>{const b=svg.getBoundingClientRect();if(b.width){vb.h=vb.w*b.height/b.width;setVB()}};
 const zoom=f=>{const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w*=f;vb.h*=f;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;setVB()};
 const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y]};
@@ -215,70 +282,184 @@ function rnd(P){const Q=[P[0]];for(let i=1;i<P.length;i++){const p=Q[Q.length-1]
   d+=` L${b[0]+ua[0]*r} ${b[1]+ua[1]*r} Q${b[0]} ${b[1]} ${b[0]+uc[0]*r} ${b[1]+uc[1]*r}`}
  return d+' L'+R[R.length-1].join(' ')}
 function wpath(A,i,B,j,pp){const a=cp(A,i),b=cp(B,j),da=dir(A,i),db=dir(B,j),a2=[a[0]+da[0]*18,a[1]+da[1]*18],b2=[b[0]+db[0]*18,b[1]+db[1]*18];let m;
- if(pp&&pp.length){const o=[a2];let H=!!da[0];[...pp,b2].forEach(q=>{const p=o[o.length-1];if(p[0]===q[0]||p[1]===q[1]){H=p[1]===q[1];o.push(q)}else if(H)o.push([p[0],q[1]],q);else o.push([q[0],p[1]],q)});return rnd([a,...o,b])}
+ if(pp&&pp.length){const o=[a2];let H=!!da[0];[...pp,b2].forEach(q=>{const p=o[o.length-1];if(p[0]===q[0]||p[1]===q[1]){H=p[1]===q[1];o.push(q)}else if(H)o.push([p[0],q[1]],q);else o.push([q[0],p[1]],q)});return rnd(LP=[a,...o,b])}
  if(da[0]&&db[0]){const x=(a2[0]+b2[0])/2;m=[[x,a2[1]],[x,b2[1]]]}
  else if(!da[0]&&!db[0]){const y=(a2[1]+b2[1])/2;m=[[a2[0],y],[b2[0],y]]}
  else m=da[0]?[[b2[0],a2[1]]]:[[a2[0],b2[1]]];
- return rnd([a,a2,...m,b2,b])}
-var svT=0;function autosave(){if(typeof ser!=='function')return;clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('pnomatik.devre',ser())}catch(_){}},400)}
-function draw(){autosave();recalc();trg();info(mode==='d'?(sel&&sel.t==='c'?comps.find(c=>c.id===sel.id):null):lastv);const tg=tags();
+ return rnd(LP=[a,a2,...m,b2,b])}
+function draw(){autosave();recalc();trg();info();const tg=tags();
  let hd='',h='<defs><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" class="gd"/></pattern></defs><rect class="bg" x="-5000" y="-5000" width="10000" height="10000"/>';
  wires.forEach(w=>{const A=comps.find(c=>c.id===w.a[0]),B=comps.find(c=>c.id===w.b[0]);if(!A||!B)return;const d=wpath(A,w.a[1],B,w.b[1],w.p);
-  h+=`<path d="${d}" class="wire ${mode==='r'?(NS.get(w.a[0]+':'+w.a[1])||(TM.get(w.a[0]+':'+w.a[1])==='p'?'TP':'T')):'T'}${sel&&sel.t==='w'&&sel.id===w.id?' sel':''}"/><path d="${d}" class="wh" data-w="${w.id}"/>`;
+  h+=`<path d="${d}" class="wire ${mode==='r'?(NS.get(w.a[0]+':'+w.a[1])||(TM.get(w.a[0]+':'+w.a[1])==='p'?'TP':'T')):'T'}${sel&&sel.t==='w'&&sel.id===w.id?' sel':''}${hlW===w.id?' hl':''}"/><path d="${d}" class="wh" data-w="${w.id}"/>`;
   if(sel&&sel.t==='w'&&sel.id===w.id){const an=[stub(A,w.a[1]),...(w.p||[]),stub(B,w.b[1])];an.forEach((q,k)=>{if(k>0&&k<an.length-1)hd+=`<circle class="hv" cx="${q[0]}" cy="${q[1]}" r="6"/><circle class="hh" cx="${q[0]}" cy="${q[1]}" r="13" data-hk="v" data-hw="${w.id}" data-hi="${k-1}"/>`;if(k<an.length-1){const n=an[k+1],mx=(q[0]+n[0])/2,my=(q[1]+n[1])/2;hd+=`<circle class="hm" cx="${mx}" cy="${my}" r="5"/><circle class="hh" cx="${mx}" cy="${my}" r="13" data-hk="m" data-hw="${w.id}" data-hi="${k}"/>`}});}});
  comps.forEach(c=>{const g=S[c.k].g;
   h+=`<g transform="translate(${c.x},${c.y}) rotate(${c.r||0} ${g[1]/2} ${g[2]/2})" data-c="${c.id}"><rect class="hit" width="${g[1]}" height="${g[2]}"/>${S[c.k].cy?cyl(S[c.k].cy,c.t)[0]:S[c.k].v?vsh(c):g[0]}${S[c.k].v?actbox(c):''}${mode==='r'&&S[c.k].v?opr(c):''}`;
   if((mode==='d'&&sel&&sel.t==='c'&&sel.id===c.id)||(mode==='r'&&lastv&&lastv.id===c.id))h+=`<rect class="selb" x="-2" y="-2" width="${g[1]+4}" height="${g[2]+4}"/>`;
+  if(mode==='d'&&multi&&msel.has(c.id))h+=`<rect class="msb" x="-3" y="-3" width="${g[1]+6}" height="${g[2]+6}" rx="4"/>`;
   if(mode==='d')g[3].forEach((p,i)=>{h+=`<circle class="pt${pend&&pend[0]===c.id&&pend[1]===i?' on':''}" cx="${p[0]}" cy="${p[1]}" r="4"/><circle class="ph" cx="${p[0]}" cy="${p[1]}" r="11" data-c="${c.id}" data-p="${i}"/>`});
   h+='</g>';if(tg[c.id])h+=`<text class="tg" x="${c.x+2}" y="${c.y-3}">${tg[c.id]}${AUX[S[c.k].tr]==='src'?' · '+(c.bar??6)+' bar':(AUX[S[c.k].tr]==='reg'||AUX[S[c.k].tr]==='rel')?' · '+dset(c)+' bar':''}</text>`});
+ {const gs=new Set(comps.filter(c=>c.gr).map(c=>c.gr));gs.forEach(g=>{const b=gbox(comps.filter(c=>c.gr===g)),on=sel&&sel.t==='g'&&sel.id===g;h+=`<rect class="grp${on?' on':''}" x="${b[0]-4}" y="${b[1]-4}" width="${b[2]-b[0]+8}" height="${b[3]-b[1]+8}" rx="8"/>`})}
  if(drag&&drag.t==='w'&&pend){const A=comps.find(c=>c.id===pend[0]),a=cp(A,pend[1]);h+=`<path class="tmp" d="M${a.join(' ')} L${drag.cur.join(' ')}"/>`}
- h+=hd;svg.innerHTML=h}
-function link(a,b){if(a[0]===b[0]&&a[1]===b[1])return;if(wires.some(w=>(w.a+''===a+''&&w.b+''===b+'')||(w.a+''===b+''&&w.b+''===a+'')))return;const nw={id:nid++,a,b};wires.push(nw);route(nw)}
+ h+=hd+hdl()+(dup?dupPrev():'');svg.innerHTML=h;placeTrg();placeZb();upBtns()}
+const grpOf=c=>c.gr?comps.filter(x=>x.gr===c.gr):[c];
+const membersOf=c=>multi&&msel.has(c.id)?comps.filter(x=>msel.has(x.id)):grpOf(c);
+const gbox=ms=>{const bs=ms.map(cb);return[Math.min(...bs.map(b=>b[0])),Math.min(...bs.map(b=>b[1])),Math.max(...bs.map(b=>b[2])),Math.max(...bs.map(b=>b[3]))]};
+function hdlW(){const w=wires.find(x=>x.id===sel.id);if(!w)return'';const P=wpoly(w);if(!P)return'';let bs=null;for(let i=0;i<P.length-1;i++){const L=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(!bs||L>bs.L)bs={L,i}}
+ const p=P[bs.i],q=P[bs.i+1],k=vb.w/(svg.getBoundingClientRect().width||400),R=14*k,H=Math.abs(q[0]-p[0])>=Math.abs(q[1]-p[1]),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,cx=H?mx:mx+30*k,cy=H?my-30*k:my;
+ return `<g data-act="wdel" data-c="${w.id}"><circle class="hb d" cx="${cx}" cy="${cy}" r="${R}" style="stroke-width:${1.5*k}"/><text class="hg" x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" style="font-size:${14*k}px;fill:var(--bad)">✕</text><circle class="ph" cx="${cx}" cy="${cy}" r="${R*1.4}"/></g>`}
+function hdl(){if(mode!=='d'||!sel)return'';if(sel.t==='w')return hdlW();let b,id,ad,ro,key;
+ if(sel.t==='c'){const c=comps.find(x=>x.id===sel.id);if(!c)return'';b=cb(c);id=c.id;ad='del';ro='rot';key=c.id}
+ else if(sel.t==='g'){const ms=comps.filter(x=>x.gr===sel.id);if(!ms.length)return'';b=gbox(ms);id=sel.id;ad='gdel';ro='grot';key='g'+id}
+ else return'';
+ const k=vb.w/(svg.getBoundingClientRect().width||400),R=15*k,o=R*.55,ar=delArm===key,lx=b[0]-o,ly=b[1]-o,rx=b[2]+o,sw=`stroke-width:${1.5*k}`,fs=`font-size:${15*k}px`;
+ const tx=(x,y,t,cl)=>`<text class="hg" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="${fs};fill:${cl}">${t}</text>`;
+ let h=`<g data-act="${ad}" data-c="${id}">`;
+ if(ar){const w=58*k,hh=28*k;h+=`<rect class="hb d" x="${lx-w/2}" y="${ly-hh/2}" width="${w}" height="${hh}" rx="${hh/2}" style="${sw}"/>`+tx(lx,ly,'Sil?','var(--bad)')+`<rect class="ph" x="${lx-w/2-4*k}" y="${ly-hh/2-4*k}" width="${w+8*k}" height="${hh+8*k}"/>`}
+ else h+=`<circle class="hb d" cx="${lx}" cy="${ly}" r="${R}" style="${sw}"/>`+tx(lx,ly,'✕','var(--bad)')+`<circle class="ph" cx="${lx}" cy="${ly}" r="${R*1.35}"/>`;
+ h+=`</g><g data-act="${ro}" data-c="${id}"><circle class="hb r" cx="${rx}" cy="${ly}" r="${R}" style="${sw}"/>`+tx(rx,ly,'⟳','var(--acc)')+`<circle class="ph" cx="${rx}" cy="${ly}" r="${R*1.35}"/></g>`;
+ return h}
+function grot(gid){const ms=comps.filter(c=>c.gr===gid);if(!ms.length)return;const b=gbox(ms),Gx=(b[0]+b[2])/2,Gy=(b[1]+b[3])/2,R=(x,y)=>{const q=rt(x-Gx,y-Gy,1);return[Gx+q[0],Gy+q[1]]},ids=new Set(ms.map(c=>c.id));
+ ms.forEach(c=>{const g=S[c.k].g,n=R(c.x+g[1]/2,c.y+g[2]/2);c.x=n[0]-g[1]/2;c.y=n[1]-g[2]/2;c.r=((c.r||0)+90)%360});
+ wires.forEach(w=>{const ia=ids.has(w.a[0]),ib=ids.has(w.b[0]);if(ia&&ib){if(w.p)w.p=w.p.map(q=>R(q[0],q[1]))}else if(ia||ib)route(w)})}
+function delIds(ids){comps=comps.filter(c=>!ids.has(c.id));wires=wires.filter(w=>!ids.has(w.a[0])&&!ids.has(w.b[0]))}
+function doAct(a,id){
+ if(a==='wdel'){wires=wires.filter(x=>x.id!==id);sel=null;draw();return}
+ if(a==='grot'){delArm=null;grot(id);draw();return}
+ if(a==='gdel'){const k='g'+id;if(delArm!==k){delArm=k;draw();return}delIds(new Set(comps.filter(c=>c.gr===id).map(c=>c.id)));sel=null;pend=null;delArm=null;draw();return}
+ const c=comps.find(x=>x.id===id);if(!c)return;
+ if(a==='rot'){delArm=null;c.r=((c.r||0)+90)%360;wires.filter(w=>w.a[0]===id||w.b[0]===id).forEach(route)}
+ else{if(delArm!==id){delArm=id;draw();return}delIds(new Set([id]));sel=null;pend=null;delArm=null}
+ draw()}
+function upBtns(){$('bg').disabled=!(multi&&msel.size>=2);$('bu').disabled=!((sel&&sel.t==='g')||(multi&&comps.some(c=>c.gr&&msel.has(c.id))))}
+$('bm').onclick=()=>{multi=!multi;msel.clear();sel=null;pend=null;$('bm').setAttribute('aria-pressed',multi);if(multi)toast('Sembollere dokunarak seç, sonra Gruplandır');draw()};
+$('bg').onclick=()=>{if(msel.size<2)return;const grs=new Set(comps.filter(c=>msel.has(c.id)&&c.gr).map(c=>c.gr)),ng=1+Math.max(0,...comps.map(c=>c.gr||0));
+ comps.forEach(c=>{if(msel.has(c.id)||(c.gr&&grs.has(c.gr)))c.gr=ng});multi=false;msel.clear();$('bm').setAttribute('aria-pressed',false);sel={t:'g',id:ng};toast('Gruplandı: birlikte taşınır, döner, silinir');draw()};
+$('bu').onclick=()=>{const grs=new Set();if(sel&&sel.t==='g')grs.add(sel.id);if(multi)comps.forEach(c=>{if(c.gr&&msel.has(c.id))grs.add(c.gr)});comps.forEach(c=>{if(grs.has(c.gr))delete c.gr});sel=null;msel.clear();toast('Grup çözüldü');draw()};
+function placeZb(){const r=svg.getBoundingClientRect();if(r.height){$('zb').style.top=(r.top+8)+'px';$('lb').style.top=(r.top+8)+'px'}}
+addEventListener('resize',placeZb);
+function alignSnap(c){let bx=null,by=null;
+ wires.forEach(w=>{let i,o;if(w.a[0]===c.id){i=w.a[1];o=w.b}else if(w.b[0]===c.id){i=w.b[1];o=w.a}else return;
+  const O=comps.find(x=>x.id===o[0]);if(!O||O===c)return;const a=cp(c,i),b=cp(O,o[1]),d=dir(c,i);
+  if(d[0]){const dy=b[1]-a[1];if(Math.abs(dy)<=14&&(by===null||Math.abs(dy)<Math.abs(by)))by=dy}
+  else{const dx=b[0]-a[0];if(Math.abs(dx)<=14&&(bx===null||Math.abs(dx)<Math.abs(bx)))bx=dx}});
+ return[bx,by]}
+function tryAlign(w){const A=comps.find(c=>c.id===w.a[0]),B=comps.find(c=>c.id===w.b[0]);if(!A||!B||A===B)return;
+ if(wires.some(x=>x!==w&&(x.a[0]===B.id||x.b[0]===B.id)))return;
+ const da=dir(A,w.a[1]),db=dir(B,w.b[1]);if(da[0]*db[0]+da[1]*db[1]!==-1)return;
+ const a=cp(A,w.a[1]),b=cp(B,w.b[1]);
+ if(da[0]){const d=a[1]-b[1];if(d&&Math.abs(d)<=40)B.y+=d}else{const d=a[0]-b[0];if(d&&Math.abs(d)<=40)B.x+=d}}
+function placeTrg(){const B=$('trg');if(!B||B.classList.contains('off'))return;
+ const c=mode==='r'?lastv:(sel&&sel.t==='c'?comps.find(x=>x.id===sel.id):null),g=c&&svg.querySelector(`g[data-c="${c.id}"]`);
+ B.classList.toggle('dock',!g);if(!g){B.style.left='';B.style.top='';return}
+ const r=g.getBoundingClientRect(),W=B.offsetWidth,H=B.offsetHeight,vw=innerWidth,vh=innerHeight,m=8,gap=mode==='d'?34:10;
+ let x=Math.max(m,Math.min(vw-W-m,r.left+r.width/2-W/2)),y=r.bottom+gap;if(y+H>vh-m)y=r.top-H-gap;y=Math.max(m,y);B.style.left=x+'px';B.style.top=y+'px'}
+addEventListener('resize',()=>placeTrg());
+const INL=['chk','thr','tc','pass','reg','pck','qe','or','and'],SPL={'Çift yönlü valf (OR)':[[0,2],[1,2]],'İki basınç valfi (AND)':[[0,2],[1,2]]};
+function inlK(k){const t=S[k].tr,a=AUX[t],v=S[k].v;return !!((a&&INL.includes(a))||t==='T rakor'||t==='Çapraz (4 yollu) rakor'||(v&&v.n==='22'))}
+const eq0=(p,q)=>p[0]+0===q[0]+0&&p[1]+0===q[1]+0;
+function wpoly(w){const A=comps.find(c=>c.id===w.a[0]),B=comps.find(c=>c.id===w.b[0]);if(!A||!B)return null;wpath(A,w.a[1],B,w.b[1],w.p);return LP}
+function findSeg(cx,cy,skip){const tol=Math.max(18,16*vb.w/(svg.getBoundingClientRect().width||400));let best=null;
+ wires.forEach(w=>{if(skip&&(w.a[0]===skip.id||w.b[0]===skip.id))return;const P=wpoly(w);if(!P)return;
+  for(let k=0;k<P.length-1;k++){const p=P[k],q=P[k+1],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(L<50||(dx&&dy))continue;
+   const t=((cx-p[0])*dx+(cy-p[1])*dy)/(L*L);if(t<.05||t>.95)continue;
+   const d=Math.hypot(cx-(p[0]+t*dx),cy-(p[1]+t*dy));if(d<=tol&&(!best||d<best.d))best={w,p,q,d,u:[Math.sign(dx),Math.sign(dy)]}}});
+ return best}
+function detach(c){const ws=wires.filter(w=>w.a[0]===c.id||w.b[0]===c.id);if(ws.length!==2)return false;
+ const far=w=>w.a[0]===c.id?w.b:w.a,w1=ws.find(w=>w.b[0]===c.id)||ws[0],w2=ws.find(w=>w!==w1),f1=far(w1),f2=far(w2);
+ if(f1[0]===c.id||f2[0]===c.id||(f1[0]===f2[0]&&f1[1]===f2[1]))return false;
+ wires=wires.filter(w=>!ws.includes(w));const nw={id:nid++,a:f1,b:f2};wires.push(nw);route(nw);
+ try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}toast('Hattan çıkarıldı');draw();return true}
+function startDup(c){const ms=membersOf(c);dup={ms,dx:0,dy:0};drag.dup=true;try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}toast('Çoğaltma modu: sürükle, bıraktığın yere kopyalanır');draw()}
+function dupPrev(){let h='';dup.ms.forEach(m=>{const g=S[m.k].g;h+=`<g opacity=".6" pointer-events="none" transform="translate(${m.x+dup.dx},${m.y+dup.dy}) rotate(${m.r||0} ${g[1]/2} ${g[2]/2})">${S[m.k].cy?cyl(S[m.k].cy,m.t)[0]:S[m.k].v?vsh(m):g[0]}</g>`});return h}
+function finishDup(){const d=dup;dup=null;if(!d||Math.abs(d.dx)+Math.abs(d.dy)<20){toast('Çoğaltma iptal edildi');return}
+ const map=new Map(),ng=d.ms.some(m=>m.gr)?1+Math.max(0,...comps.map(c=>c.gr||0)):0,ids=new Set(d.ms.map(m=>m.id));
+ d.ms.forEach(m=>{const n={id:nid++,k:m.k,x:m.x+d.dx,y:m.y+d.dy,r:m.r||0,kf:m.kf,bar:m.bar,set:m.set};if(m.gr)n.gr=ng;const v=S[m.k].v;if(v)n.ep=v.nm;map.set(m.id,n);comps.push(n)});
+ wires.filter(w=>ids.has(w.a[0])&&ids.has(w.b[0])).forEach(w=>{const nw={id:nid++,a:[map.get(w.a[0]).id,w.a[1]],b:[map.get(w.b[0]).id,w.b[1]]};if(w.p)nw.p=w.p.map(q=>[q[0]+d.dx,q[1]+d.dy]);wires.push(nw)});
+ const ns=[...map.values()];if(multi&&d.ms.length>1){msel.clear();ns.forEach(n=>msel.add(n.id));sel=null}else sel=ng?{t:'g',id:ng}:{t:'c',id:ns[0].id};
+ toast(ns.length>1?ns.length+' eleman kopyalandı':'Kopyalandı')}
+function trySplice(c){if(!inlK(c.k)||wires.some(w=>w.a[0]===c.id||w.b[0]===c.id))return false;
+ const g=S[c.k].g,cx=c.x+g[1]/2,cy=c.y+g[2]/2,sg=findSeg(cx,cy,c);if(!sg)return false;
+ const w=sg.w,A=comps.find(x=>x.id===w.a[0]),B=comps.find(x=>x.id===w.b[0]),rev=!!S[A.k].cy&&!S[B.k].cy,u=sg.u,ux=rev?[-u[0],-u[1]]:u,nm=[-ux[0],-ux[1]],N=g[3].length;let f=null;
+ const spl=SPL[S[c.k].tr];
+ for(let n=0;n<4&&!f;n++){const r=((c.r||0)+90*n)%360;
+  if(spl){for(const[i,j]of spl){if(eq0(rt(...dir0(c,i),r/90),nm)){f=[r,i,j,1];break}}}
+  else for(let i=0;i<N&&!f;i++)for(let j=0;j<N;j++){if(i===j)continue;if(eq0(rt(...dir0(c,i),r/90),nm)&&eq0(rt(...dir0(c,j),r/90),ux)){f=[r,i,j];break}}}
+ if(!f)return false;
+ c.r=f[0];const i=f[1],j=f[2],pi=cp(c,i),pj=cp(c,j),s0=sg.p,s1=sg.q;
+ if(f[3]){if(u[0]){const lo=Math.min(s0[0],s1[0])+30,hi=Math.max(s0[0],s1[0])-30;let X=Math.round(cx/10)*10;X=lo<=hi?Math.min(hi,Math.max(lo,X)):(s0[0]+s1[0])/2;c.x+=X-pi[0];c.y+=s0[1]-pi[1]}else{const lo=Math.min(s0[1],s1[1])+30,hi=Math.max(s0[1],s1[1])-30;let Y=Math.round(cy/10)*10;Y=lo<=hi?Math.min(hi,Math.max(lo,Y)):(s0[1]+s1[1])/2;c.y+=Y-pi[1];c.x+=s0[0]-pi[0]}}
+ else if(u[0]){const span=Math.abs(pj[0]-pi[0])+20,lo=Math.min(s0[0],s1[0])+span/2,hi=Math.max(s0[0],s1[0])-span/2;let X=Math.round(cx/10)*10;X=lo<=hi?Math.min(hi,Math.max(lo,X)):(s0[0]+s1[0])/2;c.x+=X-(pi[0]+pj[0])/2;c.y+=s0[1]-(pi[1]+pj[1])/2}
+ else{const span=Math.abs(pj[1]-pi[1])+20,lo=Math.min(s0[1],s1[1])+span/2,hi=Math.max(s0[1],s1[1])-span/2;let Y=Math.round(cy/10)*10;Y=lo<=hi?Math.min(hi,Math.max(lo,Y)):(s0[1]+s1[1])/2;c.y+=Y-(pi[1]+pj[1])/2;c.x+=s0[0]-(pi[0]+pj[0])/2}
+ const pa=rev?j:i,pb=rev?i:j;wires=wires.filter(x=>x!==w);
+ const w1={id:nid++,a:w.a,b:[c.id,pa]},w2={id:nid++,a:[c.id,pb],b:w.b};wires.push(w1,w2);route(w1);route(w2);sel={t:'c',id:c.id};return true}
+let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+let pd=null,gh=null;
+const endPd=()=>{if(gh){gh.remove();gh=null}pd=null;if(hlW!==null){hlW=null;draw()}};
+$('th').addEventListener('pointerdown',e=>{const b=e.target.closest('.th');if(!b||mode!=='d')return;pd={i:+b.dataset.i,id:e.pointerId,sx:e.clientX,sy:e.clientY,t:e.pointerType,act:false}});
+addEventListener('pointermove',e=>{if(!pd||e.pointerId!==pd.id)return;const dx=e.clientX-pd.sx,dy=e.clientY-pd.sy;
+ if(!pd.act){const go=pd.t==='mouse'?Math.hypot(dx,dy)>6:(dy<-8&&Math.abs(dy)>Math.abs(dx)*.8);
+  if(!go){if(pd.t!=='mouse'&&Math.abs(dx)>12)pd=null;return}
+  pd.act=true;const s=S[pd.i],r=svg.getBoundingClientRect(),k=r.width/vb.w,W=Math.max(48,s.g[1]*k),H=W*s.g[2]/s.g[1];
+  gh=document.createElement('div');gh.className='ghost';gh.style.width=W+'px';gh.style.height=H+'px';gh.innerHTML=`<svg viewBox="0 0 ${s.g[1]} ${s.g[2]}">${s.cy?cyl(s.cy,0)[0]:s.g[0]}</svg>`;document.body.appendChild(gh);pd.W=W;pd.H=H}
+ gh.style.left=(e.clientX-pd.W/2)+'px';gh.style.top=(e.clientY-pd.H/2)+'px';
+ const r=svg.getBoundingClientRect(),inn=e.clientY<r.bottom&&e.clientY>r.top&&e.clientX>r.left&&e.clientX<r.right;let h=null;
+ if(inn&&inlK(pd.i)){const q=pt(e),sg=findSeg(q[0],q[1],null);h=sg?sg.w.id:null}
+ if(h!==hlW){hlW=h;draw()}});
+addEventListener('pointerup',e=>{if(!pd||e.pointerId!==pd.id)return;const was=pd;
+ if(was.act){const r=svg.getBoundingClientRect(),inn=e.clientY<r.bottom&&e.clientY>r.top&&e.clientX>r.left&&e.clientX<r.right;
+  if(inn){const q=pt(e),g=S[was.i].g;hlW=null;const c=add(was.i,Math.round((q[0]-g[1]/2)/10)*10,Math.round((q[1]-g[2]/2)/10)*10);trySplice(c);draw()}}
+ else toast('Sembolü yukarı, şemaya sürükle');
+ endPd()});
+addEventListener('pointercancel',e=>{if(pd&&e.pointerId===pd.id)endPd()});
+function link(a,b){if(a[0]===b[0]&&a[1]===b[1])return;if(wires.some(w=>(w.a+''===a+''&&w.b+''===b+'')||(w.a+''===b+''&&w.b+''===a+'')))return;const nw={id:nid++,a,b};wires.push(nw);tryAlign(nw);route(nw)}
 function add(k,x,y){const g=S[k].g;if(x===undefined){const n=comps.length%6*20;x=Math.round((vb.x+vb.w/2-g[1]/2+n)/10)*10;y=Math.round((vb.y+vb.h/2-g[2]/2+n)/10)*10}
  const c={id:nid++,k,x,y,r:0};if(S[k].v)c.ep=S[k].v.nm;comps.push(c);sel={t:'c',id:c.id};draw();return c}
 svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){startPinch();return}if(ptrs.size>2)return;try{svg.setPointerCapture(e.pointerId)}catch(_){}
- if(mode==='r'){const op=e.target.closest('[data-op]');if(op)press(comps.find(x=>x.id===+op.dataset.c),op.dataset.s,e.pointerId);else{const cc=e.target.closest('[data-c]');if(cc){lastv=comps.find(x=>x.id===+cc.dataset.c);draw()}drag={t:'p',sx:e.clientX,sy:e.clientY,vx:vb.x,vy:vb.y}}e.preventDefault();return}
- const p=e.target.closest('[data-p]'),c=e.target.closest('[data-c]'),w=e.target.closest('[data-w]'),hk=e.target.closest('[data-hk]'),q=pt(e);
+ if(mode==='r'){const op=e.target.closest('[data-op]');if(op)press(comps.find(x=>x.id===+op.dataset.c),op.dataset.s,e.pointerId);else{const cc=e.target.closest('[data-c]');if(cc){lastv=comps.find(x=>x.id===+cc.dataset.c);draw()}drag={t:'p',empty:!cc,sx:e.clientX,sy:e.clientY,vx:vb.x,vy:vb.y}}e.preventDefault();return}
+ const p=e.target.closest('[data-p]'),c=e.target.closest('[data-c]'),w=e.target.closest('[data-w]'),hk=e.target.closest('[data-hk]'),q=pt(e),ac=e.target.closest('[data-act]');
+ if(ac){doAct(ac.dataset.act,+ac.dataset.c);e.preventDefault();return}delArm=null;
  if(hk){const W=wires.find(x=>x.id===+hk.dataset.hw);W.p=W.p||[];const i=+hk.dataset.hi;if(hk.dataset.hk==='m')W.p.splice(i,0,[Math.round(q[0]/10)*10,Math.round(q[1]/10)*10]);drag={t:'h',W,i};pend=null}
  else if(p){const id=+p.dataset.c,i=+p.dataset.p;
   if(pend&&!(pend[0]===id&&pend[1]===i)){link(pend,[id,i]);pend=null;drag=null;draw();e.preventDefault();return}
   pend=[id,i];sel=null;drag={t:'w',from:q,cur:q,moved:0}}
  else if(w){sel={t:'w',id:+w.dataset.w};pend=null}
- else if(c){const id=+c.dataset.c,cc=comps.find(x=>x.id===id);sel={t:'c',id};pend=null;drag={t:'c',cc,ox:q[0]-cc.x,oy:q[1]-cc.y}}
- else{sel=null;pend=null;drag={t:'p',sx:e.clientX,sy:e.clientY,vx:vb.x,vy:vb.y}}
+ else if(c){const id=+c.dataset.c,cc=comps.find(x=>x.id===id);pend=null;sel=multi?null:(cc.gr?{t:'g',id:cc.gr}:{t:'c',id});drag={t:'c',cc,ox:q[0]-cc.x,oy:q[1]-cc.y,tog:multi,x0:cc.x,y0:cc.y,cx0:e.clientX,cy0:e.clientY};clearTimeout(lpT);lpT=0;dup=null;
+  {const det=!multi&&!cc.gr&&inlK(cc.k)&&wires.filter(w=>w.a[0]===cc.id||w.b[0]===cc.id).length===2;lpT=setTimeout(()=>{lpT=0;if(drag&&drag.t==='c'&&drag.cc===cc&&!drag.dup){if(!(det&&detach(cc)))startDup(cc)}},450)}
+  const ms=membersOf(cc);if(ms.length>1){drag.ms=ms;drag.o=ms.map(m=>[m,m.x,m.y]);const ids=new Set(ms.map(m=>m.id));drag.iw=wires.filter(w=>ids.has(w.a[0])&&ids.has(w.b[0])&&w.p&&w.p.length).map(w=>[w,w.p.map(p=>p.slice())])}}
+ else{sel=null;pend=null;drag={t:'p',empty:true,sx:e.clientX,sy:e.clientY,vx:vb.x,vy:vb.y}}
  draw();e.preventDefault()});
-addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(pinch){doPinch();return}if(!drag)return;const q=pt(e);
- if(drag.t==='c'){drag.mv=1;drag.cc.x=Math.round((q[0]-drag.ox)/10)*10;drag.cc.y=Math.round((q[1]-drag.oy)/10)*10}
+addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(pinch){doPinch();return}if(!drag)return;if(lpT&&Math.hypot(e.clientX-drag.cx0,e.clientY-drag.cy0)>8){clearTimeout(lpT);lpT=0}const q=pt(e);
+ if(drag.t==='c'&&drag.dup){dup.dx=Math.round((q[0]-drag.ox)/10)*10-drag.cc.x;dup.dy=Math.round((q[1]-drag.oy)/10)*10-drag.cc.y}
+ else if(drag.t==='c'){drag.mv=1;drag.cc.x=Math.round((q[0]-drag.ox)/10)*10;drag.cc.y=Math.round((q[1]-drag.oy)/10)*10;if(drag.ms){const o0=drag.o.find(a=>a[0]===drag.cc),dx=drag.cc.x-o0[1],dy=drag.cc.y-o0[2];drag.o.forEach(([m,x,y])=>{m.x=x+dx;m.y=y+dy});drag.iw.forEach(([w,P])=>{w.p=P.map(p=>[p[0]+dx,p[1]+dy])});hlW=null}
+ else{const[ax,ay]=alignSnap(drag.cc);if(ax!=null)drag.cc.x+=ax;if(ay!=null)drag.cc.y+=ay;{const cc=drag.cc,g=S[cc.k].g,h=(inlK(cc.k)&&!wires.some(w=>w.a[0]===cc.id||w.b[0]===cc.id))?findSeg(cc.x+g[1]/2,cc.y+g[2]/2,cc):null;hlW=h?h.w.id:null}}}
  else if(drag.t==='h'){drag.W.p[drag.i]=[Math.round(q[0]/10)*10,Math.round(q[1]/10)*10]}
  else if(drag.t==='w'){drag.cur=q;drag.moved=Math.hypot(q[0]-drag.from[0],q[1]-drag.from[1])}
- else{const k=vb.w/svg.getBoundingClientRect().width;vb.x=drag.vx-(e.clientX-drag.sx)*k;vb.y=drag.vy-(e.clientY-drag.sy)*k;setVB()}
+ else{if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6)drag.mv=1;const k=vb.w/svg.getBoundingClientRect().width;vb.x=drag.vx-(e.clientX-drag.sx)*k;vb.y=drag.vy-(e.clientY-drag.sy)*k;setVB()}
  if(drag.t!=='p')draw()});
-addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}if(!drag)return;
+addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);clearTimeout(lpT);lpT=0;if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}if(!drag)return;
  if(drag.t==='w'){const t=document.elementFromPoint(e.clientX,e.clientY),p=t&&t.closest&&t.closest('[data-p]');
   if(p&&pend){const b=[+p.dataset.c,+p.dataset.p];if(b[0]!==pend[0]||b[1]!==pend[1]){link(pend,b);pend=null}}
   else if(drag.moved>12)pend=null}
- if(drag.t==='c'&&drag.mv){const c=drag.cc;wires.filter(w=>w.a[0]===c.id||w.b[0]===c.id).forEach(route)}
+ if(drag.t==='c'&&drag.dup)finishDup();
+ else if(drag.t==='c'){const c=drag.cc,moved=c.x!==drag.x0||c.y!==drag.y0;
+  if(drag.tog&&!moved){const on=!msel.has(c.id);grpOf(c).forEach(m=>on?msel.add(m.id):msel.delete(m.id))}
+  else if(drag.mv&&moved){if(drag.ms){const ids=new Set(drag.ms.map(m=>m.id));wires.filter(w=>ids.has(w.a[0])!==ids.has(w.b[0])).forEach(route)}else if(!trySplice(c))wires.filter(w=>w.a[0]===c.id||w.b[0]===c.id).forEach(route)}}
+ hlW=null;
+ if(drag.t==='p'&&drag.empty&&!drag.mv){if(mode==='r')lastv=null;const nw=Date.now();tapN=nw-tapT<500?tapN+1:1;tapT=nw;if(tapN>=3){tapN=0;fitAll();toast('Görünüm sığdırıldı')}}
  drag=null;draw()});
-addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;drag=null;draw()});
-$('bd').onclick=()=>{if(!sel)return;if(sel.t==='c'){comps=comps.filter(c=>c.id!==sel.id);wires=wires.filter(w=>w.a[0]!==sel.id&&w.b[0]!==sel.id)}else wires=wires.filter(w=>w.id!==sel.id);sel=null;pend=null;draw()};
-$('bc').onclick=()=>{comps=[];wires=[];sel=pend=null;draw()};
-$('br').onclick=()=>{if(sel&&sel.t==='c'){const c=comps.find(x=>x.id===sel.id);c.r=((c.r||0)+90)%360;wires.filter(w=>w.a[0]===c.id||w.b[0]===c.id).forEach(route);draw()}};
-$('bw').onclick=()=>{if(sel&&sel.t==='w'){wires.find(x=>x.id===sel.id).p=[];draw()}};
+addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);clearTimeout(lpT);lpT=0;dup=null;pinch=null;drag=null;draw()});
+let bcT=0;$('bc').onclick=()=>{const b=$('bc');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='❓ Emin misin? Tekrar dokun';bcT=setTimeout(()=>{delete b.dataset.arm;b.textContent='🗑 Devreyi temizle'},3000);return}
+ clearTimeout(bcT);delete b.dataset.arm;b.textContent='🗑 Devreyi temizle';comps=[];wires=[];sel=pend=null;msel.clear();closeDr();draw()};
 const zc=f=>{const b=svg.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,f)};$('bz1').onclick=()=>zc(.75);$('bz2').onclick=()=>zc(1.33);$('bf').onclick=fitAll;
 const ix=t=>S.findIndex(s=>s.tr===t);
-$('bx').onclick=()=>{comps=[];wires=[];nid=1;pend=sel=null;
+$('bx').onclick=()=>{pjWrite();curP=pjNew('Örnek devre');LS.s('pnomatik.aktif',curP);pjLast='';closeDr();comps=[];wires=[];nid=1;pend=sel=null;msel.clear();
  const sr=add(ix('Ana hava (basınç kaynağı)'),-120,-10),a=add(ix('FRL ünitesi (filtre-regülatör-yağlayıcı)'),20,20),v=add(ix('5/2, solenoid, yaylı'),20,160),y=add(ix('Çift etkili silindir'),300,160);
- link([sr.id,0],[a.id,0]);link([a.id,1],[v.id,0]);link([v.id,3],[y.id,0]);link([v.id,1],[y.id,1]);sel=null;draw()};
-const ser=()=>JSON.stringify({comps:comps.map(c=>({n:S[c.k].tr,x:c.x,y:c.y,r:c.r||0,kf:c.kf,bar:c.bar,set:c.set,id:c.id})),wires});
+ link([sr.id,0],[a.id,0]);link([a.id,1],[v.id,0]);link([v.id,3],[y.id,0]);link([v.id,1],[y.id,1]);sel=null;pjName();draw();fitAll()};
+const ser=()=>JSON.stringify({comps:comps.map(c=>({n:S[c.k].tr,x:c.x,y:c.y,r:c.r||0,kf:c.kf,bar:c.bar,set:c.set,id:c.id,gr:c.gr})),wires});
 $('be').onclick=()=>{$('ta').value=ser();$('io').hidden=false};
 $('cls').onclick=()=>$('io').hidden=true;
-const loadD=d=>{comps=d.comps.map(c=>({id:c.id,k:ix(c.n),x:c.x,y:c.y,r:c.r||0,kf:c.kf,bar:c.bar,set:c.set})).filter(c=>c.k>=0);comps.forEach(c=>{const v=S[c.k].v;if(v)c.ep=v.nm});wires=d.wires;nid=1+Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id));sel=pend=null};
+const loadD=d=>{comps=d.comps.map(c=>({id:c.id,k:ix(c.n),x:c.x,y:c.y,r:c.r||0,kf:c.kf,bar:c.bar,set:c.set,gr:c.gr})).filter(c=>c.k>=0);comps.forEach(c=>{const v=S[c.k].v;if(v)c.ep=v.nm});wires=d.wires;nid=1+Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id));sel=pend=null;msel.clear()};
 $('imp').onclick=()=>{try{loadD(JSON.parse($('ta').value));$('io').hidden=true;draw()}catch(_){$('ta').value='Geçersiz veri'}};
-
-try{const sv=localStorage.getItem('pnomatik.devre');if(sv){loadD(JSON.parse(sv));draw()}}catch(_){}
-$('hint').onclick=()=>$('hint').classList.toggle('x');
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-const OPN={push:'Buton',lever:'Kol',pedal:'Pedal',roller:'Makara',sol:'Solenoid',pilot:'Pilot',psol:'Pilot solenoid',manual:'Manuel'};
+const OPN={push:'Buton',estop:'Acil durdurma',lever:'Kol',pedal:'Pedal',roller:'Makara',sol:'Solenoid',pilot:'Pilot',psol:'Pilot solenoid',manual:'Manuel'};
 const vacts=(v,s)=>(s==='l'?v.L:v.R).filter(o=>o!=='spring'),vspr=v=>[...v.L,...v.R].includes('spring'),two=v=>vacts(v,'l').length&&vacts(v,'r').length;
 function vpos(c){const v=S[c.k].v,nb=v.pos.length,st=c.st||{};
  if(vspr(v))return st.l&&!st.r?0:st.r&&!st.l?nb-1:v.nm;
@@ -292,7 +473,7 @@ function trg(){const B=$('trg'),tg=tags(),it=[];let sl=null,msg='';
   if(v&&mode==='r'){const nb=v.pos.length,sp=vspr(v),bi=!sp&&two(v),p=vpos(c);
    ['l','r'].forEach(s=>{const a=vacts(v,s);if(!a.length)return;
     const on=sp?!!(c.st&&c.st[s]):bi?p===(s==='l'?0:nb-1):!!(c.st&&c.st.l);
-    it.push({c:c.id,s,on,lb:tg[c.id]+(two(v)?(s==='l'?' ◀ ':' ▶ '):' ')+OPN[a[a.length-1]]+(sp?(latch?' (mandal)':' (basılı tut)'):bi?' (darbe)':' (mandal)')})})}
+    it.push({c:c.id,s,on,lb:tg[c.id]+(two(v)?(s==='l'?' ◀ ':' ▶ '):' ')+OPN[a[a.length-1]]+(a.includes('estop')?(on?' 🔴 KİLİTLİ · serbest bırak (çevir)':' (bas: kilitlenir)'):sp?(latch?' (mandal)':' (basılı tut)'):bi?' (darbe)':' (mandal)')})})}
   else if(t==='src')sl={c:c.id,tg:tg[c.id],lb:'basınç',v:c.bar??6,mn:0,mx:10,st:.5,u:' bar'};
   else if(t==='reg'||t==='rel')sl={c:c.id,tg:tg[c.id],lb:t==='rel'?'açma basıncı':'çıkış basıncı',v:dset(c),mn:0,mx:10,st:.5,u:' bar'};
   else if(t==='thr'||t==='tc')sl={c:c.id,tg:tg[c.id],lb:'açıklık',v:Math.round((c.kf??.35)*100),mn:5,mx:100,st:5,u:'%'};
@@ -384,7 +565,7 @@ function route(w){
   if(fx&&K[0]===L[0]&&Math.abs(e0[0]-L[0])<14){const x=e0[0]-fx*16;K[0]=x;L[0]=x}
   else if(fy&&K[1]===L[1]&&Math.abs(e0[1]-L[1])<14){const y=e0[1]-fy*16;K[1]=y;L[1]=y}}
  w.p=bends}
-$('bs').onclick=()=>{(sel&&sel.t==='w'?wires.filter(w=>w.id===sel.id):wires).forEach(route);draw()};
+$('bs').onclick=()=>{(sel&&sel.t==='w'?wires.filter(w=>w.id===sel.id):wires).forEach(w=>{tryAlign(w);route(w)});toast('Hortumlar otomatik yönlendirildi');draw()};
 const vsh=c=>{const v=S[c.k].v;return S[c.k].g[0].replace('<g class="vs">',`<g class="vs" transform="translate(${c.vx??(v.nm-vpos(c))*40},0)">`)};
 const ptrs=new Map();let pinch=null;
 const mid2=()=>{const a=[...ptrs.values()];return[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2,Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1]};
@@ -393,10 +574,9 @@ function doPinch(){if(ptrs.size<2)return;const m=mid2(),b=svg.getBoundingClientR
 function zoomAt(cx,cy,f){const b=svg.getBoundingClientRect(),F=pt({clientX:cx,clientY:cy}),nw=Math.min(6000,Math.max(120,vb.w*f)),k=nw/vb.w;vb.w=nw;vb.h*=k;vb.x=F[0]-(cx-b.left)/b.width*vb.w;vb.y=F[1]-(cy-b.top)/b.height*vb.h;setVB()}
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?.88:1.14)},{passive:false});
 function fitAll(){if(!comps.length)return;const bs=comps.map(cb),x0=Math.min(...bs.map(b=>b[0]))-30,y0=Math.min(...bs.map(b=>b[1]))-30,x1=Math.max(...bs.map(b=>b[2]))+30,y1=Math.max(...bs.map(b=>b[3]))+30,r=svg.getBoundingClientRect(),k=r.height/r.width,w=Math.max(x1-x0,(y1-y0)/k,120);vb.w=w;vb.h=w*k;vb.x=(x0+x1)/2-w/2;vb.y=(y0+y1)/2-vb.h/2;setVB()}
-const H1='Aşağıdan sembole dokun: ekle. Sürükle: taşı. Porta dokun, sonra diğer porta dokun: bağla. Hatta dokun: noktalarını sürükleyerek güzergahı değiştir. Sembole dokun + Döndür: 90° çevir. Valflere hava vermek için Kaynak / diğer sekmesinden Ana hava ekle, valfin 1 portuna bağla; ona dokunup basıncını ayarla.';
-const H2='Bir valfe dokun: kumandası altta çıkar (ya da doğrudan valfin kumanda elemanına bas). Yaylı valfler elini çekince geri döner, mandallı olanlar konumunda kalır. Turuncu hat: basınçlı, kesikli turuncu: sıkışmış basınç, gri: egzoz. Valfler ancak ana havaya (basınç kaynağı sembolü) bağlıysa hava alır; kaynağa dokunup basıncını ayarlayabilirsin.';
 function press(c,s,pid){const v=S[c.k].v;if(!v)return;lastv=c;c.st=c.st||{l:false,r:false};
- if(vspr(v)){if(latch)c.st[s]=!c.st[s];else{c.st[s]=true;held.set(pid,[c,s])}}
+ if((s==='l'?v.L:v.R).includes('estop'))c.st[s]=!c.st[s];
+ else if(vspr(v)){if(latch)c.st[s]=!c.st[s];else{c.st[s]=true;held.set(pid,[c,s])}}
  else if(two(v))c.mem=s==='l'?0:v.pos.length-1;
  else c.st.l=!c.st.l;
  draw()}
@@ -406,13 +586,59 @@ const opr=c=>{const v=S[c.k].v,lw=v.L.reduce((a,k)=>a+W[k],0),rw=v.R.reduce((a,k
  [['l',8,lw],['r',8+lw+nb*40,rw]].forEach(([s,x,w])=>{if(!w||!vacts(v,s).length)return;const on=vspr(v)&&!!(c.st&&c.st[s]);h+=`<rect class="opr${on?' on':''}" x="${x-2}" y="26" width="${w+4}" height="36" data-c="${c.id}" data-s="${s}" data-op="1"/>`});
  return `<g transform="translate(${sx},0)">${h}</g>`};
 function setMode(m){mode=m;document.body.classList.toggle('run',m==='r');$('md').setAttribute('aria-pressed',m==='d');$('mr').setAttribute('aria-pressed',m==='r');
- sel=null;pend=null;drag=null;lastv=null;resetSim();$('hint').textContent=m==='d'?H1:H2;draw();setTimeout(fit,0)}
+ sel=null;pend=null;drag=null;lastv=null;resetSim();draw();setTimeout(fit,0)}
 $('md').onclick=()=>setMode('d');$('mr').onclick=()=>setMode('r');
 $('bq').onclick=()=>{resetSim();draw()};
-$('bl').onclick=()=>{latch=!latch;held.clear();comps.forEach(c=>{if(c.st)c.st={l:false,r:false}});$('bl').textContent='Mandal modu: '+(latch?'açık':'kapalı');draw()};
-$('hint').textContent=H1;
-const dsc=t=>t.split(' ').map(x=>{const m=x.match(/^(\d)(?:>(\d)|x)$/);return m[2]?`${m[1]}→${m[2]}`:`${m[1]} kapalı`}).join(', ');
-function info(c){const el=$('info');let h='';
+const THM=[['nane','Turkuaz','#009b9b'],['mavi','Teknik mavi','#0b3a66'],['gunes','Gün batımı','#d6336c'],['neon','Neon','#0d0221']];let thi=0;
+const setTh=i=>{thi=(i+THM.length)%THM.length;document.documentElement.setAttribute('data-theme',THM[thi][0]);$('bth').textContent='🎨 '+THM[thi][1];try{localStorage.setItem('pnomatik.tema',thi)}catch(_){}try{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THM[thi][2]}catch(_){}};
+$('bth').onclick=()=>setTh(thi+1);try{setTh(+(localStorage.getItem('pnomatik.tema')||0))}catch(_){setTh(0)}
+$('bl').onclick=()=>{latch=!latch;held.clear();comps.forEach(c=>{if(c.st)c.st={l:false,r:false}});$('bl').setAttribute('aria-pressed',latch);toast(latch?'Mandal modu açık: tetikler basılı kalır':'Mandal modu kapalı: yaylı valf bırakınca döner');draw()};
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const H1=`<b>Tasarım modu</b><ul><li>Alttaki paletten bir sembolü <b>yukarı, şemaya sürükle</b>. Hortumun üstüne bırakırsan seri bağlanır.</li><li>Porta dokun, sonra diğer porta dokun: <b>hortum bağlanır</b>. Hortuma dokunup noktalarını sürükleyerek güzergahı değiştir; ✕ ile sil.</li><li>Sembole dokununca köşelerinde <b>✕ (sil)</b> ve <b>⟳ (90° döndür)</b> çıkar. Seçiliyken ⓘ'ye basarsan o sembolün bilgisi gelir.</li><li>Bir elemana <b>uzun basıp sürüklersen</b> çoğaltma modu açılır: bıraktığın yere bir kopyası gelir (çoklu seçim ve grup da kopyalanır). Hortuma seri takılı elemanda uzun basıp çekmek onu hattan çıkarır, hortum yeniden birleşir. Boş alana <b>3 kez dokunursan</b> görünüm sığdırılır.</li><li>Sol kenar: <b>Çoklu seçim</b>, <b>Grupla</b>, <b>Çöz</b>, <b>Rota</b> (otomatik güzergah). Sağ kenar: yakınlaştır, uzaklaştır, sığdır.</li><li>Valflere hava vermek için <b>Kaynak / diğer</b> sekmesinden Ana hava ekle, valfin 1 portuna bağla.</li><li>☰ menüden projelerine, örnek devreye ve dışa aktarmaya ulaşırsın. Devren otomatik kaydedilir.</li></ul>`;
+const H2=`<b>Uygulama modu</b><ul><li>Bir valfe dokun: <b>kumanda butonları valfin hemen altında</b> çıkar (ya da valfin kumanda elemanına doğrudan bas).</li><li>Yaylı valfler elini çekince geri döner, mandallılar konumunda kalır. Sol kenardaki <b>Mandal</b> açıksa tetikler basılı kalır; <b>Başa al</b> simülasyonu sıfırlar.</li><li>Ana hava, regülatör, emniyet valfi ve kısma elemanlarına dokununca ayar çubuğu çıkar.</li><li>Turuncu hat basınçlı, kesikli turuncu sıkışmış basınç, gri egzozdur. Valfler ancak Ana havaya bağlıysa hava alır.</li><li>Bir elemanı seçip ⓘ'ye basarsan bilgisi gelir.</li></ul>`;
+const INFO={
+'Yarım dönel aktüatör':'Pistonun doğrusal hareketini sınırlı (90°–180°) dönme hareketine çevirir. Kapak, damper, döner tabla indeksleme gibi işlerde kullanılır. Tork basınç ve kanat/piston alanıyla belirlenir.',
+'Pnömatik motor':'Basınçlı havayı sürekli dönme hareketine çevirir. Hız yük ve debiyle değişir, tork basınçla artar. Kıvılcım çıkarmadığı için patlayıcı ortamlarda tercih edilir; hızı kısma valfiyle ayarlanır.',
+'Filtre, manuel tahliyeli':'Havadaki partikül ve yoğuşma suyunu tutar. Biriken suyu alttaki vanadan elle boşaltırsın. Hat başında, regülatörden önce kullanılır; filtre inceliği (5–40 µm) uygulamaya göre seçilir.',
+'Filtre, otomatik tahliyeli':'Filtre ile aynı işi yapar; biriken su seviye yükselince kendiliğinden boşaltılır. Sık bakım yapılamayan hatlarda tercih edilir.',
+'Yağlayıcı':'Havaya ince yağ sisi karıştırarak hareketli parçaları yağlar. Günümüzde ömür boyu yağlı valf ve silindirlerin çoğu yağsız çalışır; bir kez yağlı çalıştırılan hat sonradan yağsız işletilmemelidir.',
+'Regülatör (ayarlı, tahliyeli)':'Çıkış basıncını ayar değerinde sabit tutar; giriş basıncı dalgalansa da çıkış sabit kalır. Tahliyeli tipte çıkış basıncı ayarın üstüne çıkarsa fazlalık atmosfere boşalır. Çıkış basıncı her zaman girişten düşüktür.',
+'Basınç regülatörü, tahliyeli (hat tipi)':'Hat içine takılan regülatör: bulunduğu hattın basıncını ayarlar (örneğin sıkma hattı 3 bar, ana hat 6 bar). Kuvveti sınırlamak veya hassas parçaları korumak için kullanılır.',
+'Basınç regülatörü + manometre (hat tipi)':'Hat tipi regülatörün manometreli hali: ayarlanan çıkış basıncını göstergeden okuyabilirsin.',
+'FRL ünitesi (filtre-regülatör-yağlayıcı)':'Filtre, regülatör ve yağlayıcı bir arada: hava hazırlama ünitesi. Tesisatın girişine konur; ayarı hattın çalışma basıncını belirler (varsayılan 6 bar).',
+'Pilot kumandalı çekvalf':'Normalde havayı tek yöne geçirir, ters yönü kilitler; pilot sinyali gelince ters yönde de açılır. Dikey yükü hava kesilse bile tutmak için silindir portuna yakın kullanılır.',
+'Çekvalf (yaysız)':'Havayı yalnızca okun yönünde geçirir, ters akışı keser. Basınç düşünce hattı basınçlı tutmak veya geri akışı önlemek için kullanılır.',
+'Kısma valfi (ayarlı)':'Her iki yönde akışı kısar; ayar çubuğuyla açıklık değişir. Silindir hızını ayarlamak için kullanılır. Yalnız tek yönü kısmak için tek yönlü hız kontrol daha doğrudur.',
+'Tek yönlü hız kontrol':'Bir yönde havayı kısar, diğer yönde serbest geçirir (paralel çekvalf). Silindir hızını ayarlamanın en yaygın yolu; çift etkili silindirde çıkış (egzoz) kısma genelde daha stabil hareket verir.',
+'Hızlı egzoz valfi':'Silindirin dönüş havasını uzun hatta yollamadan hemen susturucudan atmosfere verir; böylece silindir daha hızlı geri döner. Silindir portuna yakın monte edilir.',
+'Çift yönlü valf (OR)':'İki girişten herhangi birinde sinyal varsa çıkış verir (VEYA). Aynı işi iki ayrı butondan başlatmak için kullanılır.',
+'İki basınç valfi (AND)':'Çıkış için iki girişte de sinyal olmalıdır (VE). İki elle kumanda ve emniyet kilitlerinde kullanılır.',
+'Emniyet valfi (ayarlı)':'Hat basıncı ayar değerini aşarsa fazlalığı atmosfere boşaltır, böylece basıncı sınırlar (varsayılan 7 bar). Ayar, sistemin en yüksek çalışma basıncının biraz üstüne yapılır.',
+'Kompresör':'Basınçlı hava üretir. Bu simülasyonda hava kaynağı olarak Ana hava (basınç kaynağı) sembolü kullanılır.',
+'Hava tankı':'Basınçlı havayı depolar; debi dalgalanmalarını yumuşatır, ani tüketimlerde basınç düşmesini azaltır ve kompresörün çalışma sıklığını düşürür.',
+'Manometre':'Bağlandığı noktanın basıncını gösterir.',
+'T rakor':'Bir hattı ikiye ayırır (veya iki hattı birleştirir). Hortuma sürükleyip bırakırsan seri takılır, dik kolu hattan dal çıkarır.',
+'Çapraz (4 yollu) rakor':'Dört yönlü bağlantı: bir hattan iki dal çıkarır veya dört hattı birleştirir.',
+'Manifold (4 çıkışlı)':'Tek besleme girişinden birden çok çıkış dağıtır; ortak havayı birkaç tüketiciye paylaştırır.',
+'Ana hava (basınç kaynağı)':'Sistemin hava girişidir. Uygulama modunda dokunup basıncını 0–10 bar arasında ayarlayabilirsin; valflerin 1 portuna bağlanır.',
+'Susturucu':'Egzoz havasının gürültüsünü azaltır, egzoz portuna takılır. Tıkanırsa egzoz yavaşlar ve silindir hızı düşer.'};
+function infoG(c){const t=S[c.k].tr,tg=tags()[c.id]||'',ab=AUX[t];let live='';
+ if(ab==='src')live=`Şu an: <b>${c.bar??6} bar</b>`;else if(ab==='reg'||ab==='rel')live=`Ayar: <b>${dset(c)} bar</b>`;else if(ab==='thr'||ab==='tc')live=`Açıklık: <b>%${Math.round((c.kf??.35)*100)}</b>`;
+ return `<b>${tg?tg+' · ':''}${esc(t)}</b><br><span style="color:var(--mut)">${esc(S[c.k].en)}</span><br>${INFO[t]||''}${live?'<br>'+live:''}`}
+function info(){const el=$('info');let h='',c=null;
+ if(mode==='d'){if(sel&&sel.t==='c')c=comps.find(x=>x.id===sel.id);
+  else if(sel&&sel.t==='g'){const ms=comps.filter(x=>x.gr===sel.id),tg=tags();h=`<b>Grup · ${ms.length} eleman</b><br>${ms.map(m=>esc((tg[m.id]?tg[m.id]+' ':'')+S[m.k].tr)).join(', ')}<br>Birlikte taşınır, döner ve silinir. Soldaki Çöz düğmesi grubu ayırır.`}
+  else if(sel&&sel.t==='w'){const w=wires.find(x=>x.id===sel.id),A=w&&comps.find(x=>x.id===w.a[0]),B=w&&comps.find(x=>x.id===w.b[0]);if(A&&B){const tg=tags(),pn=(q,i)=>esc((tg[q.id]||S[q.k].tr)+' · port '+(S[q.k].g[3][i]?S[q.k].g[3][i][2]:''));h=`<b>Hortum</b> ${pn(A,w.a[1])} → ${pn(B,w.b[1])}<br>Noktalarını sürükleyerek güzergahı değiştir. Soldaki Rota otomatik yönlendirir; ✕ ile silersin.`}}}
+ else c=lastv&&comps.includes(lastv)?lastv:null;
+ if(c)h=infoC(c)||infoG(c);
+ if(!h)h=mode==='d'?H1:H2;
+ h='<button id="ix" class="ib" aria-label="Kapat">✕</button>'+h;
+ if(info.h!==h){info.h=h;el.innerHTML=h}}
+let infoOn=false;
+function setInfo(on){infoOn=on;const el=$('info');el.classList.toggle('open',on);$('bi').setAttribute('aria-pressed',on);if(on)el.style.top=(document.querySelector('header').getBoundingClientRect().bottom+6)+'px'}
+$('bi').onclick=()=>setInfo(!infoOn);$('info').addEventListener('click',e=>{if(e.target.closest('#ix'))setInfo(false)});
+ const dsc=t=>t.split(' ').map(x=>{const m=x.match(/^(\d)(?:>(\d)|x)$/);return m[2]?`${m[1]}→${m[2]}`:`${m[1]} kapalı`}).join(', ');
+function infoC(c){let h='';
  if(c&&S[c.k].cy)h=cinfo(c);else if(c&&S[c.k].v){const v=S[c.k].v,nb=v.pos.length,sp=vspr(v),tg=tags()[c.id],cur=vpos(c),cen=nb===3?v.pos[1]:'',
   cn=nb===3?(cen.includes('>')?(cen.includes('1>')?'basınçlı orta':'egzoz (açık) orta'):'kapalı orta'):'',
   nc=nb===2&&+v.n[0]<4?(v.pos[v.nm].includes('1>')?'NO (normalde açık)':'NC (normalde kapalı)'):'',
@@ -423,7 +649,7 @@ function info(c){const el=$('info');let h='';
   ct=cn==='kapalı orta'?'Orta konumda çalışma portları kapalı: hava sıkışır, silindir durur, tahliye olmaz. Tahliye ancak valf bir yana geçince olur.':cn==='basınçlı orta'?'Orta konumda çalışma portları basınçlı: çift etkili silindir fark alanla uzar.':cn?'Orta konumda çalışma portları egzoza açık: silindir serbest kalır.':'',
   pn=nb===2?(cur===v.nm?'normal':'kumandalı'):['sol','orta','sağ'][cur];
   h=`<b>${tg} · ${v.n[0]}/${nb}</b> ${ty}${nc?' · '+nc:''}${cn?' · '+cn:''} · ${ops}<br>${fl}<br>Şu an: <b>${pn}</b>. ${how} ${ct}`}
- if(info.h!==h){info.h=h;el.innerHTML=h;el.className=h?'on':''}}
+ return h}
 const FR=.3,RA=.85,VMAX=.5;
 function spread(k,val){const q=[k],seen=new Set([k]);while(q.length){const n=q.pop();TM.set(n,val);(ADJ.get(n)||[]).forEach(([m])=>{if(!seen.has(m)&&!NS.has(m)){seen.add(m);q.push(m)}})}}
 function cylStep(c,dt){
@@ -448,14 +674,43 @@ function cylStep(c,dt){
  return ch}
 const dur=q=>({P:'beslemede',E:'egzozda',T:'sıkışmış',X:''}[q]),gb=p=>(p-1).toFixed(1);
 function cinfo(c){const y=S[c.k].cy,hA=y.dbl||y.rl||y.sp==='in'||y.ext,hB=y.dbl||y.rl||y.sp==='out',x=c.t??(y.sp==='out'?1:0);
- return `<b>${tags()[c.id]}</b> piston %${Math.round(x*100)} uzamış`+(hA?` · A odası: ${dur(c.qa||'E')}, ${gb(c.pA??1)} bar`:'')+(hB?` · B odası: ${dur(c.qb||'E')}, ${gb(c.pB??1)} bar`:'')+'<br>Sıkışan hava sıkıştırılamaz sayılır: bir odası kapalıysa piston kilitlenir.'}
+ return `<b>${tags()[c.id]}</b> ${y.gr?'tutucu çeneleri %'+Math.round(x*100)+' kapalı':'piston %'+Math.round(x*100)+' uzamış'}`+(hA?` · A odası: ${dur(c.qa||'E')}, ${gb(c.pA??1)} bar`:'')+(hB?` · B odası: ${dur(c.qb||'E')}, ${gb(c.pB??1)} bar`:'')+'<br>Sıkışan hava sıkıştırılamaz sayılır: bir odası kapalıysa piston kilitlenir.'+(y.gr?' A portu çeneleri kapatır, B portu açar.':'')}
 const tabs=$('tabs');
 let vf='';const vc=s=>s.v.n[0]+'/'+s.v.pos.length;
 function pal(k){[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  $('sub').innerHTML=k==='valve'?['',...new Set(S.filter(s=>s.v).map(vc))].sort().map(x=>`<button data-f="${x}" aria-pressed="${vf===x}">${x||'Tümü'}</button>`).join(''):'';
  $('th').innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>s.c===k&&(k!=='valve'||!vf||vc(s)===vf)).sort((a,b)=>k==='valve'?vc(a[0]).localeCompare(vc(b[0])):0).map(([s,i])=>`<button class="th" data-i="${i}"><svg viewBox="0 0 ${s.g[1]} ${s.g[2]}">${s.g[0]}</svg><span>${s.tr}</span></button>`).join('')}
 $('sub').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vf=b.dataset.f;pal('valve')}});
-$('th').addEventListener('click',e=>{const b=e.target.closest('.th');if(b)add(+b.dataset.i)});
+
 CAT.forEach(([k,n])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=n;b.onclick=()=>pal(k);tabs.appendChild(b)});
+const mem={},LS={g(k){try{return localStorage.getItem(k)}catch(_){return mem[k]??null}},s(k,v){try{localStorage.setItem(k,v)}catch(_){mem[k]=v}},d(k){try{localStorage.removeItem(k)}catch(_){delete mem[k]}}};
+const EMPTY='{"comps":[],"wires":[]}';let PJ=[],curP=null,pjLast='',pjT=0;
+const pjIdx=()=>LS.s('pnomatik.projeler',JSON.stringify(PJ));
+function pjNew(name){const id='p'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);PJ.unshift({id,name:name||('Devre '+(PJ.length+1)),t:Date.now(),n:0});LS.s('pnomatik.p.'+id,EMPTY);pjIdx();return id}
+function pjWrite(){if(!curP)return;const p=PJ.find(x=>x.id===curP);if(!p)return;const d=ser();if(d===pjLast)return;pjLast=d;LS.s('pnomatik.p.'+curP,d);p.t=Date.now();p.n=comps.length;pjIdx()}
+function autosave(){if(pjT||typeof ser!=='function')return;pjT=setTimeout(()=>{pjT=0;try{pjWrite()}catch(_){}},700)}
+const pjName=()=>{const p=PJ.find(x=>x.id===curP);$('pn').textContent=p?p.name:'Devre'};
+function pjOpen(id){pjWrite();curP=id;LS.s('pnomatik.aktif',id);let d;try{d=JSON.parse(LS.g('pnomatik.p.'+id)||EMPTY)}catch(_){d=JSON.parse(EMPTY)}
+ multi=false;$('bm').setAttribute('aria-pressed',false);lastv=null;loadD(d);resetSim();pjLast=ser();pjName();if(mode!=='d')setMode('d');draw();if(comps.length)fitAll();else{vb={x:-20,y:-20,w:640,h:640};fit()}}
+function pjDel(id){PJ=PJ.filter(p=>p.id!==id);LS.d('pnomatik.p.'+id);if(id===curP){curP=null;if(!PJ.length)pjNew();pjIdx();pjOpen(PJ[0].id)}else pjIdx();renderPj()}
+function pjDup(id){pjWrite();const p=PJ.find(x=>x.id===id);if(!p)return;const nid2=pjNew(p.name+' (kopya)');LS.s('pnomatik.p.'+nid2,LS.g('pnomatik.p.'+id)||EMPTY);PJ[0].n=p.n;pjIdx();renderPj()}
+const fmt=t=>new Date(t).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function renderPj(){$('plist').innerHTML=PJ.slice().sort((a,b)=>b.t-a.t).map(p=>`<div class="pi${p.id===curP?' cur':''}" data-id="${p.id}"><div class="nm" data-a="open"><b>${esc(p.name)}</b><small>${p.n} eleman · ${fmt(p.t)}</small></div><button data-a="ren" aria-label="Adı değiştir">✎</button><button data-a="dup" aria-label="Kopyala">⎘</button><button data-a="del" aria-label="Sil">🗑</button></div>`).join('')}
+function openDr(){pjWrite();renderPj();$('dr').hidden=false}
+function closeDr(){$('dr').hidden=true}
+$('bmenu').onclick=openDr;$('pn').onclick=openDr;$('dx').onclick=closeDr;$('drb').onclick=closeDr;
+$('pnew').onclick=()=>{pjWrite();const id=pjNew();closeDr();pjOpen(id);toast('Yeni proje açıldı')};
+$('plist').addEventListener('click',e=>{const row=e.target.closest('.pi'),b=e.target.closest('[data-a]');if(!row||!b)return;const id=row.dataset.id,a=b.dataset.a,p=PJ.find(x=>x.id===id);
+ if(a==='open'){if(id!==curP)pjOpen(id);closeDr()}
+ else if(a==='dup')pjDup(id);
+ else if(a==='del'){if(b.dataset.arm){pjDel(id)}else{b.dataset.arm=1;b.textContent='Sil?';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='🗑'}},2500)}}
+ else if(a==='ren'){const nm=row.querySelector('.nm');nm.removeAttribute('data-a');nm.innerHTML=`<input value="${esc(p.name)}" maxlength="40">`;const inp=nm.firstChild;inp.focus();inp.select();
+  const done=()=>{const v=inp.value.trim();if(v)p.name=v;pjIdx();pjName();renderPj()};inp.addEventListener('blur',done);inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')inp.blur()})}});
+addEventListener('pagehide',()=>{try{pjWrite()}catch(_){}});document.addEventListener('visibilitychange',()=>{if(document.hidden){try{pjWrite()}catch(_){}}});
+{let o=LS.g('pnomatik.projeler');try{PJ=JSON.parse(o||'[]')}catch(_){PJ=[]}
+ if(!PJ.length){const id=pjNew('Devre 1'),old=LS.g('pnomatik.devre');if(old)LS.s('pnomatik.p.'+id,old)}
+ curP=LS.g('pnomatik.aktif');if(!PJ.find(p=>p.id===curP))curP=PJ[0].id;
+ try{loadD(JSON.parse(LS.g('pnomatik.p.'+curP)||EMPTY))}catch(_){}pjLast=ser();pjName()}
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 addEventListener('resize',fit);pal('valve');fit();draw();
 </script></body></html>
