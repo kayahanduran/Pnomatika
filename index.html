@@ -103,20 +103,21 @@ body.run #lb .dm,body:not(.run) #lb .rm{display:none}
 #prow{display:flex;gap:6px;align-items:center}#prow[hidden]{display:none}#ps{flex:1;min-width:0;-webkit-appearance:none;appearance:none}#ps::-webkit-search-cancel-button{-webkit-appearance:none;display:none}#psx{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;padding:0}#phb{padding:6px 10px;margin-left:auto}body.phd #pal{display:none}#psh{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;padding:10px 22px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.25)}body.phd #psh{display:block}body.phd:not(.run) #psh[hidden]{display:block}body.run #psh{display:none!important}
 #pbar{flex:0 0 auto;height:26px;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--mut);font-size:12px;padding:0;width:100%}body.run #pbar{display:none}#pkb{flex:0 0 auto;height:34px;padding:0 10px;border-radius:17px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12px}#pal{border-top:0}
 .lg{display:flex;flex-wrap:wrap;gap:6px}.lg button{flex:1 1 30%;min-height:38px;padding:4px 8px}.lg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-#sw{position:fixed;inset:0;z-index:70}#sw[hidden]{display:none}#swb{position:absolute;inset:0;background:rgba(0,0,0,.45)}#swp{position:absolute;left:0;right:0;bottom:0;max-height:62vh;display:flex;flex-direction:column;background:var(--card);border-radius:16px 16px 0 0;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 30px rgba(0,0,0,.35)}#swp .swh{display:flex;justify-content:space-between;align-items:center}#swp p{margin:2px 0 8px;color:var(--mut);font-size:12px}#swg{display:flex;flex-wrap:wrap;gap:8px;overflow-y:auto;align-content:flex-start;touch-action:pan-y}#swg .th{flex:0 0 calc(33.333% - 6px);touch-action:pan-y}#swg .th.cur{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}#swg .th svg{height:56px}html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#sw{position:fixed;inset:0;z-index:70}#sw[hidden]{display:none}#swb{position:absolute;inset:0;background:rgba(0,0,0,.45)}#swp{position:absolute;left:0;right:0;bottom:0;max-height:62vh;display:flex;flex-direction:column;background:var(--card);border-radius:16px 16px 0 0;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 30px rgba(0,0,0,.35)}#swp .swh{display:flex;justify-content:space-between;align-items:center}#swp p{margin:2px 0 8px;color:var(--mut);font-size:12px}#swg{display:flex;flex-wrap:wrap;gap:8px;overflow-y:auto;align-content:flex-start;touch-action:pan-y}#swg .th{flex:0 0 calc(33.333% - 6px);touch-action:pan-y}#swg .th.cur{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}#swg .th svg{height:56px}#io{z-index:90}#io>div{max-height:92vh;overflow:auto}#xpv{display:block;width:100%;max-height:36vh;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}#io .xr{display:flex;flex-direction:column;gap:8px;margin:8px 0}#io .xr button{min-height:44px}#xd{margin-top:6px}#xd summary{cursor:pointer;color:var(--mut);padding:6px 0}#xd textarea{margin-top:6px}#vd{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}#vd[hidden]{display:none}#vd>div{background:var(--card);border-radius:12px;padding:12px;width:100%;max-width:480px;max-height:92vh;overflow:auto}#vv{display:block;width:100%;max-height:50vh;background:#fff;border-radius:8px}#vd .xr{display:flex;flex-direction:column;margin:8px 0}#vd .xr button{min-height:44px}#brec[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 button{min-height:36px}#ta,input{-webkit-user-select:text;user-select:text}
 @media (pointer:coarse){button{min-height:40px}#trg input[type=range]{height:32px}}
 </style></head><body>
 <header><div class="top"><button id="bmenu" class="ib" aria-label="Menü">☰</button><b id="pn">Devre</b><div class="seg"><button id="md" aria-pressed="true">Tasarım</button><button id="mr" aria-pressed="false">Uygulama</button></div><button id="bi" class="ib" aria-label="Bilgi" aria-pressed="false">ⓘ</button></div></header>
 <div id="info"></div><svg id="cv"></svg>
-<div id="lb"><button id="bm" class="dm" aria-pressed="false" aria-label="Çoklu seçim"><i>☑</i><span>Çoklu</span></button><button id="bk" class="dm" aria-pressed="false" aria-label="Alan seçimi"><i>⬚</i><span>Alan</span></button><button id="bg" class="dm" disabled aria-label="Gruplandır"><i>▣</i><span>Grupla</span></button><button id="bu" class="dm" disabled aria-label="Grubu çöz"><i>▢</i><span>Çöz</span></button><button id="bs" class="dm" aria-label="Akıllı güzergah"><i>⤳</i><span>Rota</span></button><button id="bl" class="rm" aria-pressed="false" aria-label="Mandal modu"><i>◉</i><span>Mandal</span></button><button id="bh" class="rm" aria-pressed="false" aria-label="Tüm valflere hava"><i>≋</i><span>Hava yok</span></button><button id="bq" class="rm" aria-label="Başa al"><i>↺</i><span>Başa al</span></button></div>
+<div id="lb"><button id="bm" class="dm" aria-pressed="false" aria-label="Çoklu seçim"><i>☑</i><span>Çoklu</span></button><button id="bk" class="dm" aria-pressed="false" aria-label="Alan seçimi"><i>⬚</i><span>Alan</span></button><button id="bg" class="dm" disabled aria-label="Gruplandır"><i>▣</i><span>Grupla</span></button><button id="bu" class="dm" disabled aria-label="Grubu çöz"><i>▢</i><span>Çöz</span></button><button id="bs" class="dm" aria-label="Akıllı güzergah"><i>⤳</i><span>Rota</span></button><button id="bl" class="rm" aria-pressed="false" aria-label="Mandal modu"><i>◉</i><span>Mandal</span></button><button id="bh" class="rm" aria-pressed="false" aria-label="Tüm valflere hava"><i>≋</i><span>Hava yok</span></button><button id="brec" class="rm" aria-pressed="false" aria-label="Videoya kaydet"><i>●</i><span>Kaydet</span></button><button id="bq" class="rm" aria-label="Başa al"><i>↺</i><span>Başa al</span></button></div>
 <div id="dr" hidden><div id="drb"></div><aside id="drp"><div class="dh"><b>Pnomatika</b><button id="dx" class="ib" aria-label="Kapat">✕</button></div>
 <h4>Projelerim</h4><button id="pnew" class="wide p">＋ Yeni proje</button><div id="plist"></div>
 <h4>Araçlar</h4><button id="bx" class="wide">Örnek devre (yeni projede aç)</button><button id="bc" class="wide">Devreyi temizle</button><button id="be" class="wide">Dışa / içe aktar</button><button id="bth" class="wide">Tema</button><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Fotoğraftan şema</h4><button id="bph" class="wide p">Fotoğraf çek / seç</button><button id="bai" class="wide">Bağlantı ayarı</button><button id="bsh" class="wide">Ayar linkini kopyala (arkadaşa gönder)</button><input type="file" id="fph" accept="image/*" hidden></aside></div><div id="ar" hidden><div><b id="art"></b><pre id="arb"></pre><button id="aro" class="p">Tamam</button></div></div>
 <div id="sw" hidden><div id="swb"></div><div id="swp"><div class="swh"><b>Değiştir</b><button id="swx" type="button" class="ib" aria-label="Kapat">✕</button></div><p>Aynı türden bir eleman seç; bağlantılar korunur</p><div id="swg"></div></div></div>
 <div id="trg"></div><button id="pbar" type="button" aria-label="Paleti gizle veya göster">Paleti gizle</button><section id="pal"><div id="prow" hidden><input id="ps" type="search" placeholder="Ara: 5/2, silindir, filtre, DSBC…" enterkeyhint="search" aria-label="Eleman ara"><button id="pkb" type="button" aria-label="Klavyeyi gizle">Klavyeyi gizle</button><button id="psx" type="button" aria-label="Aramayı temizle ve kapat">✕</button></div><nav id="tabs"><button id="psb" aria-label="Ara">Ara</button><button id="pxb" aria-pressed="false" aria-label="Paleti büyüt / küçült">Geniş</button></nav><div id="sub"></div><div id="sub2"></div><div id="th"></div></section>
-<div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button></div><div id="toast"></div><div id="io" hidden><div><textarea id="ta"></textarea><p style="margin:8px 0 0;display:flex;gap:8px"><button id="imp" class="p">İçe aktar</button><button id="cls">Kapat</button></p></div></div>
+<div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button></div><div id="toast"></div><div id="vd" hidden><div><video id="vv" controls playsinline muted loop></video><p class="xr"><button id="vsh" class="p">Videoyu paylaş / kaydet</button></p><button id="vcl">Kapat</button></div></div>
+<div id="io" hidden><div><img id="xpv" alt=""><p id="xst" style="margin:6px 0;color:var(--mut)"></p><p class="xr"><button id="xpng" class="p" disabled>Resim olarak paylaş / kaydet</button><button id="xpdf" class="p" disabled>PDF olarak paylaş / kaydet</button></p><details id="xd"><summary>Devre verisi (yedek / içe aktar)</summary><textarea id="ta"></textarea><p style="margin:8px 0 0"><button id="imp">İçe aktar</button></p></details><p style="margin:10px 0 0"><button id="cls">Kapat</button></p></div></div>
 <script id="i18n" type="text/plain">
 <!--I18N_BEGIN-->
 Tasarım ‖ Design ‖ Entwurf ‖ Progetto ‖ Diseño
@@ -713,6 +714,19 @@ Değiştir ‖ Replace ‖ Ersetzen ‖ Sostituisci ‖ Reemplazar
 Aynı türden bir eleman seç; bağlantılar korunur ‖ Pick an element of the same kind; connections are kept ‖ Wähle ein Element derselben Art; die Anschlüsse bleiben erhalten ‖ Scegli un elemento dello stesso tipo; i collegamenti vengono mantenuti ‖ Elige un elemento del mismo tipo; se mantienen las conexiones
 Değiştirildi ‖ Replaced ‖ Ersetzt ‖ Sostituito ‖ Reemplazado
 Değiştirildi · {} bağlantı eşleşmedi ‖ Replaced · {} connection(s) had no matching port ‖ Ersetzt · {} Verbindung(en) ohne passenden Anschluss ‖ Sostituito · {} collegamento/i senza via corrispondente ‖ Reemplazado · {} conexión(es) sin vía equivalente
+Resim olarak paylaş / kaydet ‖ Share / save as image ‖ Als Bild teilen / speichern ‖ Condividi / salva come immagine ‖ Compartir / guardar como imagen
+PDF olarak paylaş / kaydet ‖ Share / save as PDF ‖ Als PDF teilen / speichern ‖ Condividi / salva come PDF ‖ Compartir / guardar como PDF
+Devre verisi (yedek / içe aktar) ‖ Circuit data (backup / import) ‖ Schaltungsdaten (Sicherung / Import) ‖ Dati del circuito (backup / importazione) ‖ Datos del circuito (copia / importar)
+Önce devre çiz ‖ Draw a circuit first ‖ Zeichne zuerst eine Schaltung ‖ Disegna prima un circuito ‖ Dibuja primero un circuito
+Hazırlanıyor… ‖ Preparing… ‖ Wird vorbereitet… ‖ Preparazione… ‖ Preparando…
+Önizleme hazırlanamadı ‖ Preview could not be prepared ‖ Vorschau konnte nicht erstellt werden ‖ Impossibile preparare l'anteprima ‖ No se pudo preparar la vista previa
+Kaydet ‖ Record ‖ Aufnehmen ‖ Registra ‖ Grabar
+Durdur ‖ Stop ‖ Stopp ‖ Ferma ‖ Parar
+Videoya kaydet ‖ Record video ‖ Video aufnehmen ‖ Registra video ‖ Grabar vídeo
+Videoyu paylaş / kaydet ‖ Share / save video ‖ Video teilen / speichern ‖ Condividi / salva il video ‖ Compartir / guardar el vídeo
+Bu tarayıcı video kaydını desteklemiyor ‖ This browser does not support video recording ‖ Dieser Browser unterstützt keine Videoaufnahme ‖ Questo browser non supporta la registrazione video ‖ Este navegador no admite la grabación de vídeo
+Kayıt başladı: valfleri çalıştır, bitince Durdur ‖ Recording started: operate the valves, press Stop when done ‖ Aufnahme gestartet: Ventile betätigen, danach Stopp drücken ‖ Registrazione avviata: aziona le valvole, poi premi Ferma ‖ Grabación iniciada: acciona las válvulas y pulsa Parar al terminar
+Kayıt boş çıktı, tekrar dene ‖ The recording came out empty, try again ‖ Die Aufnahme ist leer, versuche es erneut ‖ La registrazione è vuota, riprova ‖ La grabación salió vacía, inténtalo de nuevo
 <!--I18N_END-->
 </script>
 <script>
@@ -1157,7 +1171,68 @@ $('bx').onclick=()=>{pjWrite();curP=pjNew(T('Örnek devre'));LS.s('pnomatik.akti
  const sr=add(ix('Ana hava (basınç kaynağı)'),-120,-10),a=add(ix('FRL ünitesi (filtre-regülatör-yağlayıcı)'),20,20),v=add(ix('5/2, solenoid, yaylı'),20,160),y=add(ix('Çift etkili silindir'),300,160);
  link([sr.id,0],[a.id,0]);link([a.id,1],[v.id,0]);link([v.id,3],[y.id,0]);link([v.id,1],[y.id,1]);sel=null;pjName();draw();fitAll()};
 const ser=()=>JSON.stringify({comps:comps.map(c=>({n:S[c.k].tr,x:c.x,y:c.y,r:c.r||0,kf:c.kf,bar:c.bar,set:c.set,id:c.id,gr:c.gr,fe:c.fe})),wires});
-$('be').onclick=()=>{$('ta').value=ser();$('io').hidden=false};
+$('be').onclick=()=>{$('ta').value=ser();$('xd').open=false;$('io').hidden=false;closeDr();expPrep()};
+let XP=null;
+function exSvg(fx){if(!comps.length)return null;const tg=tags(),m=34,hd=44;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ comps.forEach(c=>{const b=cb(c);x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]-12);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])});
+ let wd='';wires.forEach(w=>{const A=comps.find(c=>c.id===w.a[0]),B=comps.find(c=>c.id===w.b[0]);if(!A||!B)return;const d=wpath(A,w.a[1],B,w.b[1],w.p);LP.forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])});
+  wd+=`<path d="${d}" class="wire ${mode==='r'?(NS.get(w.a[0]+':'+w.a[1])||(TM.get(w.a[0]+':'+w.a[1])==='p'?'TP':'T')):'T'}"/>`});
+ let cd='';comps.forEach(c=>{const g=S[c.k].g;cd+=`<g transform="translate(${c.x},${c.y}) rotate(${c.r||0} ${g[1]/2} ${g[2]/2})">${S[c.k].cy?cyl(S[c.k].cy,c.t)[0]:S[c.k].v?vsh(c):g[0]}</g>`;
+  if(tg[c.id])cd+=`<text class="tg" x="${c.x+2}" y="${c.y-3}">${tg[c.id]}${AUX[S[c.k].tr]==='src'?' · '+(c.bar??6)+' bar':(AUX[S[c.k].tr]==='reg'||AUX[S[c.k].tr]==='rel')?' · '+dset(c)+' bar':''}</text>`});
+ {const gs=new Set(comps.filter(c=>c.gr).map(c=>c.gr));gs.forEach(g=>{const b=gbox(comps.filter(c=>c.gr===g));cd+=`<rect class="grp" x="${b[0]-4}" y="${b[1]-4}" width="${b[2]-b[0]+8}" height="${b[3]-b[1]+8}" rx="8"/>`})}
+ let W=Math.max(x1-x0+2*m,360),H=y1-y0+2*m+hd,vx=(x0+x1)/2-W/2,vy=y0-m-hd;if(fx){W=fx.W;H=fx.H;vx=fx.vx;vy=fx.vy}const p=PJ.find(q=>q.id===curP),nm=(p&&p.name)||'Devre';
+ const css='line,rect,circle,path,polyline,polygon{stroke:#14181f;stroke-width:1.5;fill:none}.f{fill:#14181f}.t{fill:#14181f;stroke:none;font:8px sans-serif}.wire{stroke:#1f6f8b;stroke-width:2}.wire.P,.wire.TP{stroke:#e8590c}.wire.TP{stroke-dasharray:6 4}.wire.E{stroke:#667085}.tg{fill:#1f6f8b;stroke:none;font:600 11px sans-serif}.grp{stroke:#1f6f8b;stroke-dasharray:7 4;stroke-width:1.5;fill:none}.ttl{fill:#14181f;stroke:none;font:700 17px sans-serif}.sub{fill:#667085;stroke:none;font:11px sans-serif}';
+ const esx=t=>String(t).replace(/[&<>]/g,q=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[q]));
+ return{W,H,vx,vy,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${vx} ${vy} ${W} ${H}"><style>${css}</style><rect x="${vx}" y="${vy}" width="${W}" height="${H}" style="fill:#fff;stroke:none"/><text class="ttl" x="${vx+16}" y="${vy+28}">${esx(nm)}</text><text class="sub" x="${vx+W-16}" y="${vy+28}" text-anchor="end">Pnomatika · ${esx(fmt(Date.now()))}</text><line x1="${vx+16}" y1="${vy+38}" x2="${vx+W-16}" y2="${vy+38}" style="stroke:#dcdcd4;stroke-width:1"/>${wd}${cd}</svg>`,name:nm}}
+const blobOf=(cv,t,q)=>new Promise(r=>cv.toBlob(r,t,q));
+function mkPdf(jb,iw,ih){const te=new TextEncoder(),land=iw>ih,PW=land?842:595,PH=land?595:842,mg=28,sc=Math.min((PW-2*mg)/iw,(PH-2*mg)/ih),w=iw*sc,h=ih*sc,x=(PW-w)/2,y=PH-mg-h,ct=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im0 Do Q`,parts=[],off=[];let pos=0;
+ const put=u=>{parts.push(u);pos+=u.length},ps=t=>put(te.encode(t)),ob=(n,f)=>{off[n]=pos;ps(n+' 0 obj\n');f();ps('\nendobj\n')};
+ ps('%PDF-1.4\n');
+ ob(1,()=>ps('<< /Type /Catalog /Pages 2 0 R >>'));ob(2,()=>ps('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+ ob(3,()=>ps(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+ ob(4,()=>{ps(`<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jb.length} >>\nstream\n`);put(jb);ps('\nendstream')});
+ ob(5,()=>ps(`<< /Length ${ct.length} >>\nstream\n${ct}\nendstream`));
+ const xr=pos;ps('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<6;i++)ps(String(off[i]).padStart(10,'0')+' 00000 n \n');
+ ps(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+async function expPrep(){XP=null;$('xpng').disabled=$('xpdf').disabled=true;$('xpv').removeAttribute('src');$('xpv').style.display='none';
+ const e=exSvg();if(!e){$('xst').textContent='Önce devre çiz';return}
+ $('xst').textContent='Hazırlanıyor…';
+ try{const sc=Math.max(1,Math.min(4,2000/e.W,4000/e.H)),cw=Math.round(e.W*sc),ch=Math.round(e.H*sc),u=URL.createObjectURL(new Blob([e.svg],{type:'image/svg+xml'})),im=new Image();
+  await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
+  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(im,0,0,cw,ch);URL.revokeObjectURL(u);
+  const png=await blobOf(cv,'image/png'),jpg=await blobOf(cv,'image/jpeg',.92),jb=new Uint8Array(await jpg.arrayBuffer());
+  const nm=(e.name||'devre').replace(/[^\wÀ-ɏĞğİıŞş -]+/g,'').trim().replace(/\s+/g,'_')||'devre';
+  XP={png,pdf:mkPdf(jb,cw,ch),nm};if(XP.url)URL.revokeObjectURL(XP.url);XP.url=URL.createObjectURL(png);
+  $('xpv').src=XP.url;$('xpv').style.display='block';$('xst').textContent='';$('xpng').disabled=$('xpdf').disabled=false}
+ catch(_){$('xst').textContent='Önizleme hazırlanamadı'}}
+let DLC=null;try{window.claude&&claude.use&&claude.use('downloads').then(d=>{DLC=d},()=>{})}catch(_){}
+async function xShare(blob,name,type){if(DLC){try{await DLC.save({filename:name,data:blob});return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}const f=new File([blob],name,{type});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+let REC=null,VID=null;
+function setRecUi(on){$('brec').setAttribute('aria-pressed',on);$('brec').querySelector('span').textContent=on?'Durdur':'Kaydet'}
+function recStop(){if(!REC)return;const r=REC;REC=null;clearInterval(r.t);clearTimeout(r.to);try{r.mr.stop()}catch(_){}setRecUi(false)}
+function recShow(b,ext,nm){if(!b.size){toast('Kayıt boş çıktı, tekrar dene');return}
+ if(VID)URL.revokeObjectURL(VID.url);const n=(nm||'devre').replace(/[^\wÀ-ɏĞğİıŞş -]+/g,'').trim().replace(/\s+/g,'_')||'devre';
+ VID={b,ext,n,url:URL.createObjectURL(b)};$('vv').src=VID.url;$('vd').hidden=false;try{$('vv').play()}catch(_){}}
+async function recStart(){if(!window.MediaRecorder){toast('Bu tarayıcı video kaydını desteklemiyor');return}
+ const e0=exSvg();if(!e0){toast('Önce devre çiz');return}
+ const sc=Math.min(2,1280/e0.W),cw=Math.round(e0.W*sc/2)*2,ch=Math.round(e0.H*sc/2)*2,cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);
+ if(!cv.captureStream){toast('Bu tarayıcı video kaydını desteklemiyor');return}
+ const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));let mr;
+ try{mr=new MediaRecorder(cv.captureStream(15),mt?{mimeType:mt,videoBitsPerSecond:4e6}:{})}catch(_){toast('Bu tarayıcı video kaydını desteklemiyor');return}
+ const parts=[],ty=mr.mimeType||mt||'video/webm',ext=/mp4/.test(ty)?'mp4':'webm';
+ mr.ondataavailable=ev=>{if(ev.data&&ev.data.size)parts.push(ev.data)};mr.onstop=()=>recShow(new Blob(parts,{type:ty}),ext,e0.name);
+ const fx={W:e0.W,H:e0.H,vx:e0.vx,vy:e0.vy};let busy=false;
+ const frame=()=>{if(busy||!REC)return;const e=exSvg(fx);if(!e)return;busy=true;const im=new Image(),u=URL.createObjectURL(new Blob([e.svg],{type:'image/svg+xml'}));
+  im.onload=()=>{g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(im,0,0,cw,ch);URL.revokeObjectURL(u);busy=false};im.onerror=()=>{URL.revokeObjectURL(u);busy=false};im.src=u};
+ REC={mr,t:setInterval(frame,66),to:setTimeout(recStop,120000)};frame();mr.start(500);setRecUi(true);toast('Kayıt başladı: valfleri çalıştır, bitince Durdur')}
+$('brec').onclick=()=>{if(REC)recStop();else recStart()};
+$('vcl').onclick=()=>{$('vv').pause();$('vd').hidden=true};
+$('vsh').onclick=()=>{if(VID)xShare(VID.b,VID.n+'.'+VID.ext,'video/'+VID.ext)};
+$('xpng').onclick=()=>{if(XP)xShare(XP.png,XP.nm+'.png','image/png')};
+$('xpdf').onclick=()=>{if(XP)xShare(XP.pdf,XP.nm+'.pdf','application/pdf')};
 $('cls').onclick=()=>$('io').hidden=true;
 const loadD=d=>{comps=d.comps.map(c=>({id:c.id,k:ix(c.n),x:c.x,y:c.y,r:c.r||0,kf:c.kf,bar:c.bar,set:c.set,gr:c.gr,fe:c.fe})).filter(c=>c.k>=0);comps.forEach(c=>{const v=S[c.k].v;if(v)c.ep=v.nm});wires=d.wires;nid=1+Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id));sel=pend=null;msel.clear()};
 $('imp').onclick=()=>{try{loadD(JSON.parse($('ta').value));$('io').hidden=true;draw()}catch(_){$('ta').value='Geçersiz veri'}};
@@ -1290,7 +1365,7 @@ function resetSim(){held.clear();TM.clear();comps.forEach(c=>{c.st={l:false,r:fa
 const opr=c=>{const v=S[c.k].v,lw=v.L.reduce((a,k)=>a+W[k],0),rw=v.R.reduce((a,k)=>a+W[k],0),nb=v.pos.length,sx=c.vx??(v.nm-vpos(c))*40;let h='';
  [['l',8,lw],['r',8+lw+nb*40,rw]].forEach(([s,x,w])=>{if(!w||!vacts(v,s).length)return;const on=vspr(v)&&!!(c.st&&c.st[s]);h+=`<rect class="opr${on?' on':''}" x="${x-2}" y="26" width="${w+4}" height="36" data-c="${c.id}" data-s="${s}" data-op="1"/>`});
  return `<g transform="translate(${sx},0)">${h}</g>`};
-function setMode(m){mode=m;document.body.classList.toggle('run',m==='r');$('md').setAttribute('aria-pressed',m==='d');$('mr').setAttribute('aria-pressed',m==='r');
+function setMode(m){if(REC&&m!=='r')recStop();mode=m;document.body.classList.toggle('run',m==='r');$('md').setAttribute('aria-pressed',m==='d');$('mr').setAttribute('aria-pressed',m==='r');
  sel=null;pend=null;drag=null;lastv=null;resetSim();draw();setTimeout(fit,0)}
 $('md').onclick=()=>setMode('d');$('mr').onclick=()=>setMode('r');
 $('bq').onclick=()=>{resetSim();draw()};
