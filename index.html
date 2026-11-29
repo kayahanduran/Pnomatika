@@ -1212,22 +1212,49 @@ async function xShare(blob,name,type){if(DLC){try{await DLC.save({filename:name,
 
 let REC=null,VID=null;
 function setRecUi(on){$('brec').setAttribute('aria-pressed',on);$('brec').querySelector('span').textContent=on?'Durdur':'Kaydet'}
-function recStop(){if(!REC)return;const r=REC;REC=null;clearInterval(r.t);clearTimeout(r.to);try{r.mr.stop()}catch(_){}setRecUi(false)}
+function recStop(){if(!REC)return;const r=REC;REC=null;clearInterval(r.t);cancelAnimationFrame(r.raf);clearTimeout(r.to);try{r.mr.stop()}catch(_){}setRecUi(false)}
 function recShow(b,ext,nm){if(!b.size){toast('Kayıt boş çıktı, tekrar dene');return}
  if(VID)URL.revokeObjectURL(VID.url);const n=(nm||'devre').replace(/[^\wÀ-ɏĞğİıŞş -]+/g,'').trim().replace(/\s+/g,'_')||'devre';
  VID={b,ext,n,url:URL.createObjectURL(b)};$('vv').src=VID.url;$('vd').hidden=false;try{$('vv').play()}catch(_){}}
+const RC=new Map();
+function rcNode(m){let n=RC.get(m);if(!n){if(RC.size>600)RC.clear();n=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+m+'</svg>','image/svg+xml').documentElement;RC.set(m,n)}return n}
+function rcTr(g,t){if(!t)return;const re=/(\w+)\(([^)]*)\)/g;let m;while((m=re.exec(t))){const v=m[2].split(/[\s,]+/).filter(Boolean).map(Number);
+ if(m[1]==='translate')g.translate(v[0],v[1]||0);else if(m[1]==='scale')g.scale(v[0],v[1]??v[0]);else if(m[1]==='rotate'){const a=v[0]*Math.PI/180;if(v.length>2){g.translate(v[1],v[2]);g.rotate(a);g.translate(-v[1],-v[2])}else g.rotate(a)}}}
+function rcEl(g,n){const tg=n.tagName,INK='#14181f';
+ if(tg==='g'){g.save();rcTr(g,n.getAttribute('transform'));for(const c of n.children)rcEl(g,c);g.restore();return}
+ g.save();g.strokeStyle=INK;g.fillStyle=INK;g.lineWidth=1.5;g.lineCap='butt';
+ const st=n.getAttribute('style')||'',sw=st.match(/stroke-width:\s*([\d.]+)/);if(sw)g.lineWidth=+sw[1];if(/stroke-linecap:\s*round/.test(st))g.lineCap='round';
+ const da=n.getAttribute('stroke-dasharray');if(da)g.setLineDash(da.split(/[\s,]+/).map(Number));
+ const f=n.getAttribute('class')==='f',N=k=>+n.getAttribute(k)||0;
+ if(tg==='line'){g.beginPath();g.moveTo(N('x1'),N('y1'));g.lineTo(N('x2'),N('y2'));g.stroke()}
+ else if(tg==='rect'){const rx=N('rx'),x=N('x'),y=N('y'),w=N('width'),h=N('height');g.beginPath();if(rx&&g.roundRect)g.roundRect(x,y,w,h,rx);else g.rect(x,y,w,h);if(f)g.fill();g.stroke()}
+ else if(tg==='circle'){g.beginPath();g.arc(N('cx'),N('cy'),N('r'),0,6.2832);if(f)g.fill();g.stroke()}
+ else if(tg==='polygon'||tg==='polyline'){const p=(n.getAttribute('points')||'').split(/[\s,]+/).filter(Boolean).map(Number);g.beginPath();for(let i=0;i+1<p.length;i+=2)i?g.lineTo(p[i],p[i+1]):g.moveTo(p[i],p[i+1]);if(tg==='polygon')g.closePath();if(f)g.fill();g.stroke()}
+ else if(tg==='path'){const P=new Path2D(n.getAttribute('d')||'');if(f)g.fill(P);g.stroke(P)}
+ else if(tg==='text'){g.font='8px sans-serif';g.textAlign=n.getAttribute('text-anchor')==='middle'?'center':'left';g.fillText(n.textContent,N('x'),N('y'))}
+ g.restore()}
+function rcFrame(g,R){const{fx,sc,nm,dt}=R,tg=tags();g.setTransform(sc,0,0,sc,-fx.vx*sc,-fx.vy*sc);g.setLineDash([]);
+ g.fillStyle='#fff';g.fillRect(fx.vx,fx.vy,fx.W,fx.H);g.textAlign='left';g.fillStyle='#14181f';g.font='700 17px sans-serif';g.fillText(nm,fx.vx+16,fx.vy+28);
+ g.textAlign='right';g.fillStyle='#667085';g.font='11px sans-serif';g.fillText('Pnomatika · '+dt,fx.vx+fx.W-16,fx.vy+28);g.textAlign='left';
+ g.strokeStyle='#dcdcd4';g.lineWidth=1;g.beginPath();g.moveTo(fx.vx+16,fx.vy+38);g.lineTo(fx.vx+fx.W-16,fx.vy+38);g.stroke();
+ g.lineJoin='round';wires.forEach(w=>{const d=R.wd.get(w.id);if(!d)return;const k=NS.get(w.a[0]+':'+w.a[1])||(TM.get(w.a[0]+':'+w.a[1])==='p'?'TP':'T');
+  g.strokeStyle=k==='P'||k==='TP'?'#e8590c':k==='E'?'#667085':'#1f6f8b';g.lineWidth=2;g.setLineDash(k==='TP'?[6,4]:[]);g.stroke(d)});g.setLineDash([]);g.lineJoin='miter';
+ comps.forEach(c=>{const o=S[c.k],q=o.g;g.save();g.translate(c.x,c.y);rcTr(g,`rotate(${c.r||0} ${q[1]/2} ${q[2]/2})`);
+  const root=rcNode(o.cy?cyl(o.cy,c.t)[0]:o.v?vsh(c):q[0]);for(const e of root.children)rcEl(g,e);g.restore();
+  if(tg[c.id]){g.fillStyle='#1f6f8b';g.font='600 11px sans-serif';g.fillText(tg[c.id]+(AUX[o.tr]==='src'?' · '+(c.bar??6)+' bar':(AUX[o.tr]==='reg'||AUX[o.tr]==='rel')?' · '+dset(c)+' bar':''),c.x+2,c.y-3)}});
+ const gs=new Set(comps.filter(c=>c.gr).map(c=>c.gr));gs.forEach(id=>{const b=gbox(comps.filter(c=>c.gr===id));g.strokeStyle='#1f6f8b';g.lineWidth=1.5;g.setLineDash([7,4]);g.beginPath();g.roundRect?g.roundRect(b[0]-4,b[1]-4,b[2]-b[0]+8,b[3]-b[1]+8,8):g.rect(b[0]-4,b[1]-4,b[2]-b[0]+8,b[3]-b[1]+8);g.stroke();g.setLineDash([])})}
 async function recStart(){if(!window.MediaRecorder){toast('Bu tarayıcı video kaydını desteklemiyor');return}
  const e0=exSvg();if(!e0){toast('Önce devre çiz');return}
- const sc=Math.min(2,1280/e0.W),cw=Math.round(e0.W*sc/2)*2,ch=Math.round(e0.H*sc/2)*2,cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);
+ const sc=Math.min(3,1920/e0.W),cw=Math.round(e0.W*sc/2)*2,ch=Math.round(e0.H*sc/2)*2,cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);
  if(!cv.captureStream){toast('Bu tarayıcı video kaydını desteklemiyor');return}
  const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));let mr;
- try{mr=new MediaRecorder(cv.captureStream(15),mt?{mimeType:mt,videoBitsPerSecond:4e6}:{})}catch(_){toast('Bu tarayıcı video kaydını desteklemiyor');return}
+ try{mr=new MediaRecorder(cv.captureStream(30),mt?{mimeType:mt,videoBitsPerSecond:10e6}:{videoBitsPerSecond:10e6})}catch(_){toast('Bu tarayıcı video kaydını desteklemiyor');return}
  const parts=[],ty=mr.mimeType||mt||'video/webm',ext=/mp4/.test(ty)?'mp4':'webm';
  mr.ondataavailable=ev=>{if(ev.data&&ev.data.size)parts.push(ev.data)};mr.onstop=()=>recShow(new Blob(parts,{type:ty}),ext,e0.name);
- const fx={W:e0.W,H:e0.H,vx:e0.vx,vy:e0.vy};let busy=false;
- const frame=()=>{if(busy||!REC)return;const e=exSvg(fx);if(!e)return;busy=true;const im=new Image(),u=URL.createObjectURL(new Blob([e.svg],{type:'image/svg+xml'}));
-  im.onload=()=>{g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(im,0,0,cw,ch);URL.revokeObjectURL(u);busy=false};im.onerror=()=>{URL.revokeObjectURL(u);busy=false};im.src=u};
- REC={mr,t:setInterval(frame,66),to:setTimeout(recStop,120000)};frame();mr.start(500);setRecUi(true);toast('Kayıt başladı: valfleri çalıştır, bitince Durdur')}
+ const wd=new Map();wires.forEach(w=>{const A=comps.find(c=>c.id===w.a[0]),B=comps.find(c=>c.id===w.b[0]);if(A&&B)wd.set(w.id,new Path2D(wpath(A,w.a[1],B,w.b[1],w.p)))});
+ const R={fx:{W:e0.W,H:e0.H,vx:e0.vx,vy:e0.vy},sc,nm:e0.name,dt:fmt(Date.now()),wd,raf:0,last:0};
+ const loop=t=>{if(REC!==R)return;R.raf=requestAnimationFrame(loop);if(t-R.last<30)return;R.last=t;rcFrame(g,R)};
+ REC=R;R.mr=mr;R.to=setTimeout(recStop,120000);R.t=0;rcFrame(g,R);mr.start(500);R.raf=requestAnimationFrame(loop);setRecUi(true);toast('Kayıt başladı: valfleri çalıştır, bitince Durdur')}
 $('brec').onclick=()=>{if(REC)recStop();else recStart()};
 $('vcl').onclick=()=>{$('vv').pause();$('vd').hidden=true};
 $('vsh').onclick=()=>{if(VID)xShare(VID.b,VID.n+'.'+VID.ext,'video/'+VID.ext)};
