@@ -84,6 +84,7 @@ svg rect.msb{fill:var(--acc);fill-opacity:.15;stroke:var(--acc);stroke-width:2.5
 .ib{width:36px;height:36px;min-height:0!important;padding:0!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
 #bi[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 #info{position:fixed;left:8px;top:64px;z-index:30;display:none;width:min(92vw,440px);max-height:50vh;overflow:auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 46px 12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:13px;line-height:1.5}
+#dm{margin:2px 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 6px 2px}#dm svg{display:block;width:100%;height:150px;overflow:visible}.dcap{font-size:12px;line-height:1.35;text-align:center;color:var(--mut);min-height:2.7em;padding:3px 8px 5px}
 #info.open{display:block}#info ul{margin:6px 0 0;padding-left:18px}#info li{margin:3px 0}#info .ib{position:absolute;right:6px;top:6px}
 #lb{position:fixed;left:calc(8px + env(safe-area-inset-left,0px));top:130px;z-index:15;display:flex;flex-direction:column;gap:6px}
 #lb button{width:52px;height:50px;min-height:0;padding:2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;line-height:1.1;opacity:.93;box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -789,6 +790,79 @@ Regülatör ayarını yükselt ya da hattaki kısma elemanlarını ve gereksiz r
 Ana havayı doğrudan egzoza (3/5 portu, susturucu) götüren hortumu ya da valf bağlantısını düzelt: 1 portu yalnız çalışma portlarına geçmeli ‖ Fix the hose or valve connection that takes supply air straight to exhaust (port 3/5, silencer): port 1 should only feed the working ports ‖ Korrigiere den Schlauch oder Ventilanschluss, der Druckluft direkt zur Abluft (Anschluss 3/5, Schalldämpfer) führt: Anschluss 1 darf nur die Arbeitsanschlüsse speisen ‖ Correggi il tubo o il collegamento della valvola che porta l'aria di alimentazione direttamente allo scarico (via 3/5, silenziatore): la via 1 deve alimentare solo le vie di lavoro ‖ Corrige la manguera o conexión de válvula que lleva el aire de alimentación directo al escape (vía 3/5, silenciador): la vía 1 solo debe alimentar las vías de trabajo
 İptal ‖ Cancel ‖ Abbrechen ‖ Annulla ‖ Cancelar
 Körleme iptal edildi ‖ Plugging cancelled ‖ Verschließen abgebrochen ‖ Tappatura annullata ‖ Taponado cancelado
+Makara (boşta dönüşlü) ‖ Roller (idle return) ‖ Rolle (Leerrücklauf) ‖ Rullo (ritorno a vuoto) ‖ Rodillo (retorno en vacío)
+Oransal solenoid ‖ Proportional solenoid ‖ Proportionalmagnet ‖ Solenoide proporzionale ‖ Solenoide proporcional
+Kumanda ‖ Actuation ‖ Betätigung ‖ Azionamento ‖ Accionamiento
+Kumanda yok: yay valfi normal konumda tutar ‖ No actuation: the spring holds the valve in its normal position ‖ Keine Betätigung: Die Feder hält das Ventil in der Grundstellung ‖ Nessun azionamento: la molla mantiene la valvola in posizione normale ‖ Sin accionamiento: el muelle mantiene la válvula en su posición normal
+Kumanda yok: valf normal konumda ‖ No actuation: valve in its normal position ‖ Keine Betätigung: Ventil in Grundstellung ‖ Nessun azionamento: valvola in posizione normale ‖ Sin accionamiento: válvula en posición normal
+Kumanda edildi: {} ‖ Actuated: {} ‖ Betätigt: {} ‖ Azionata: {} ‖ Accionada: {}
+Valf kumanda edildi ‖ Valve actuated ‖ Ventil betätigt ‖ Valvola azionata ‖ Válvula accionada
+Kumanda yok: yaylar valfi ortada tutar ‖ No actuation: the springs hold the valve in the centre ‖ Keine Betätigung: Die Federn halten das Ventil in der Mitte ‖ Nessun azionamento: le molle mantengono la valvola al centro ‖ Sin accionamiento: los muelles mantienen la válvula en el centro
+Sol kumanda edildi: {} ‖ Left side actuated: {} ‖ Linke Seite betätigt: {} ‖ Lato sinistro azionato: {} ‖ Lado izquierdo accionado: {}
+Sağ kumanda edildi: {} ‖ Right side actuated: {} ‖ Rechte Seite betätigt: {} ‖ Lato destro azionato: {} ‖ Lado derecho accionado: {}
+Valf sol konuma geçti ‖ The valve shifted to the left position ‖ Das Ventil ist in die linke Stellung gewechselt ‖ La valvola è passata alla posizione sinistra ‖ La válvula pasó a la posición izquierda
+Valf sağ konuma geçti ‖ The valve shifted to the right position ‖ Das Ventil ist in die rechte Stellung gewechselt ‖ La valvola è passata alla posizione destra ‖ La válvula pasó a la posición derecha
+A portuna hava verilir: piston ileri çıkar ‖ Air to port A: the piston extends ‖ Luft auf Anschluss A: Der Kolben fährt aus ‖ Aria alla via A: lo stantuffo esce ‖ Aire a la vía A: el émbolo sale
+Hava kesildi: konum korunur ‖ Air cut off: the position is held ‖ Luft abgeschaltet: Die Position bleibt erhalten ‖ Aria interrotta: la posizione viene mantenuta ‖ Aire cortado: se mantiene la posición
+B portuna hava verilir: piston geri döner ‖ Air to port B: the piston retracts ‖ Luft auf Anschluss B: Der Kolben fährt ein ‖ Aria alla via B: lo stantuffo rientra ‖ Aire a la vía B: el émbolo retrocede
+Hava kesilir: yay pistonu geri iter ‖ Air cut off: the spring pushes the piston back ‖ Luft abgeschaltet: Die Feder drückt den Kolben zurück ‖ Aria interrotta: la molla riporta indietro lo stantuffo ‖ Aire cortado: el muelle empuja el émbolo hacia atrás
+Hava verilir: piston geri çekilir ‖ Air applied: the piston is pulled back ‖ Luft anliegend: Der Kolben wird zurückgezogen ‖ Aria applicata: lo stantuffo viene ritirato ‖ Aire aplicado: el émbolo se retrae
+Hava kesilir: yay pistonu dışarı iter ‖ Air cut off: the spring pushes the piston out ‖ Luft abgeschaltet: Die Feder drückt den Kolben heraus ‖ Aria interrotta: la molla spinge fuori lo stantuffo ‖ Aire cortado: el muelle empuja el émbolo hacia fuera
+Hava verilir: körük şişer ve iter ‖ Air applied: the bellows inflates and pushes ‖ Luft anliegend: Der Balg bläht sich auf und drückt ‖ Aria applicata: il soffietto si gonfia e spinge ‖ Aire aplicado: el fuelle se infla y empuja
+Hava kesilir: körük söner ‖ Air cut off: the bellows deflates ‖ Luft abgeschaltet: Der Balg fällt zusammen ‖ Aria interrotta: il soffietto si sgonfia ‖ Aire cortado: el fuelle se desinfla
+Hava verilir: kas şişer, boyu kısalır ve çeker ‖ Air applied: the muscle swells, shortens and pulls ‖ Luft anliegend: Der Muskel dehnt sich radial, verkürzt sich und zieht ‖ Aria applicata: il muscolo si gonfia, si accorcia e tira ‖ Aire aplicado: el músculo se hincha, se acorta y tira
+Hava kesilir: kas eski boyuna döner ‖ Air cut off: the muscle returns to its original length ‖ Luft abgeschaltet: Der Muskel kehrt in seine Ausgangslänge zurück ‖ Aria interrotta: il muscolo torna alla lunghezza originale ‖ Aire cortado: el músculo vuelve a su longitud original
+A portuna hava verilir: çeneler hareket eder ‖ Air to port A: the jaws move ‖ Luft auf Anschluss A: Die Backen bewegen sich ‖ Aria alla via A: le ganasce si muovono ‖ Aire a la vía A: las garras se mueven
+B portuna hava verilir: çeneler ters yönde hareket eder ‖ Air to port B: the jaws move the other way ‖ Luft auf Anschluss B: Die Backen bewegen sich in Gegenrichtung ‖ Aria alla via B: le ganasce si muovono in senso opposto ‖ Aire a la vía B: las garras se mueven en sentido contrario
+Hava verilir: çeneler hareket eder ‖ Air applied: the jaws move ‖ Luft anliegend: Die Backen bewegen sich ‖ Aria applicata: le ganasce si muovono ‖ Aire aplicado: las garras se mueven
+Hava kesilir: yay çeneleri eski konuma getirir ‖ Air cut off: the spring returns the jaws ‖ Luft abgeschaltet: Die Feder bringt die Backen zurück ‖ Aria interrotta: la molla riporta le ganasce ‖ Aire cortado: el muelle devuelve las garras
+A portuna hava: kanat saat yönünün tersine döner ‖ Air to port A: the vane turns anticlockwise ‖ Luft auf Anschluss A: Der Flügel dreht gegen den Uhrzeigersinn ‖ Aria alla via A: la paletta ruota in senso antiorario ‖ Aire a la vía A: la paleta gira en sentido antihorario
+B portuna hava: kanat geri döner ‖ Air to port B: the vane turns back ‖ Luft auf Anschluss B: Der Flügel dreht zurück ‖ Aria alla via B: la paletta torna indietro ‖ Aire a la vía B: la paleta gira de vuelta
+Basınçlı hava kanatlara çarparak rotoru sürekli döndürür; hız yükle ve debiyle değişir ‖ Compressed air hits the vanes and keeps the rotor turning; speed depends on load and flow ‖ Druckluft trifft auf die Lamellen und dreht den Rotor ständig; die Drehzahl hängt von Last und Volumenstrom ab ‖ L'aria compressa colpisce le palette e fa girare il rotore in continuo; la velocità dipende da carico e portata ‖ El aire comprimido golpea las paletas y hace girar el rotor sin parar; la velocidad depende de la carga y del caudal
+Kir ve su damlacıkları süzülür, kâse dolar; temiz hava devam eder ‖ Dirt and water droplets are filtered out and the bowl fills; clean air carries on ‖ Schmutz und Wassertropfen werden abgeschieden, der Behälter füllt sich; saubere Luft strömt weiter ‖ Sporco e gocce d'acqua vengono filtrati e la tazza si riempie; l'aria pulita prosegue ‖ Se filtran la suciedad y las gotas de agua y el vaso se llena; el aire limpio continúa
+Boşaltma: biriken su alt vanadan atılır ‖ Draining: the collected water is discharged through the bottom valve ‖ Ablassen: Das gesammelte Wasser wird über das untere Ventil abgelassen ‖ Scarico: l'acqua raccolta viene espulsa dalla valvola inferiore ‖ Purga: el agua acumulada se evacua por la válvula inferior
+Hava daralan boğazda hızlanır, yağı emer ve ince yağ sisi olarak hatta taşır ‖ Air speeds up in the narrowing throat, draws up oil and carries it into the line as a fine mist ‖ Die Luft wird in der Engstelle schneller, saugt Öl an und trägt es als feinen Nebel in die Leitung ‖ L'aria accelera nella strozzatura, aspira l'olio e lo porta nella linea come nebbia sottile ‖ El aire se acelera en la garganta, aspira aceite y lo lleva a la línea como una fina niebla
+Çıkış ayar değerinde sabit kalır; giriş basıncı dalgalansa da değişmez ‖ The outlet stays at the set value, even if the inlet pressure fluctuates ‖ Der Ausgangsdruck bleibt auf dem Einstellwert, auch wenn der Eingangsdruck schwankt ‖ L'uscita resta al valore impostato anche se la pressione in ingresso oscilla ‖ La salida se mantiene en el valor ajustado aunque la presión de entrada varíe
+Filtre: kir ve su ayrılır ‖ Filter: dirt and water are separated ‖ Filter: Schmutz und Wasser werden abgeschieden ‖ Filtro: sporco e acqua vengono separati ‖ Filtro: se separan la suciedad y el agua
+Regülatör: basınç ayar değerine düşer ‖ Regulator: pressure drops to the set value ‖ Regler: Der Druck sinkt auf den Einstellwert ‖ Regolatore: la pressione scende al valore impostato ‖ Regulador: la presión baja al valor ajustado
+Yağlayıcı: havaya ince yağ sisi karışır ‖ Lubricator: a fine oil mist is added to the air ‖ Öler: Der Luft wird ein feiner Ölnebel beigemischt ‖ Lubrificatore: nell'aria viene aggiunta una sottile nebbia d'olio ‖ Lubricador: se añade al aire una fina niebla de aceite
+Ok yönünde: hava topu iter, serbestçe geçer ‖ Along the arrow: air pushes the ball and flows freely ‖ In Pfeilrichtung: Die Luft hebt die Kugel an und strömt frei durch ‖ Nel senso della freccia: l'aria spinge la sfera e passa liberamente ‖ En el sentido de la flecha: el aire empuja la bola y pasa libremente
+Ters yönde: basınç topu yuvaya bastırır, hava geçmez ‖ Reverse direction: pressure presses the ball onto its seat, no air passes ‖ Gegenrichtung: Der Druck presst die Kugel auf den Sitz, keine Luft strömt durch ‖ Senso inverso: la pressione schiaccia la sfera sulla sede, l'aria non passa ‖ Sentido inverso: la presión aprieta la bola contra su asiento y no pasa aire
+Pilot (Z) basınç gelince top yuvadan kalkar: ters yönde de geçer ‖ When pilot pressure (Z) arrives the ball lifts off its seat: flow in reverse is allowed too ‖ Mit Steuerdruck (Z) hebt die Kugel vom Sitz ab: Auch die Gegenrichtung ist frei ‖ Quando arriva la pressione pilota (Z) la sfera si solleva dalla sede: passa anche nel senso inverso ‖ Con presión de pilotaje (Z) la bola se levanta de su asiento: también pasa en sentido inverso
+Açıklık azaldıkça geçen hava azalır: silindir yavaşlar ‖ The smaller the opening, the less air passes: the cylinder slows down ‖ Je kleiner die Öffnung, desto weniger Luft strömt durch: Der Zylinder wird langsamer ‖ Più l'apertura si riduce, meno aria passa: il cilindro rallenta ‖ Cuanto menor es la apertura, menos aire pasa: el cilindro se ralentiza
+1→2: çekvalf kapalı, hava yalnız kısmadan geçer (yavaş) ‖ 1→2: the check valve is closed, air passes only through the throttle (slow) ‖ 1→2: Das Rückschlagventil ist geschlossen, die Luft strömt nur durch die Drossel (langsam) ‖ 1→2: la valvola di ritegno è chiusa, l'aria passa solo dalla strozzatura (lento) ‖ 1→2: la antirretorno está cerrada, el aire pasa solo por el estrangulador (lento)
+2→1: çekvalf açılır, hava serbest geçer (hızlı) ‖ 2→1: the check valve opens, air flows freely (fast) ‖ 2→1: Das Rückschlagventil öffnet, die Luft strömt frei (schnell) ‖ 2→1: la valvola di ritegno si apre, l'aria passa liberamente (veloce) ‖ 2→1: la antirretorno se abre, el aire pasa libremente (rápido)
+1→2: disk egzozu kapatır, hava silindire gider ‖ 1→2: the disc closes the exhaust and air goes to the cylinder ‖ 1→2: Die Scheibe verschließt die Abluft, die Luft geht zum Zylinder ‖ 1→2: il disco chiude lo scarico e l'aria va al cilindro ‖ 1→2: el disco cierra el escape y el aire va al cilindro
+Silindir havası 2→3: disk girişi kapatır, hava hemen atmosfere boşalır ‖ Cylinder air 2→3: the disc closes the inlet and the air is vented straight to atmosphere ‖ Zylinderluft 2→3: Die Scheibe verschließt den Eingang, die Luft entweicht sofort ins Freie ‖ Aria del cilindro 2→3: il disco chiude l'ingresso e l'aria scarica subito in atmosfera ‖ Aire del cilindro 2→3: el disco cierra la entrada y el aire se descarga directamente a la atmósfera
+Soldan sinyal: top sağ girişi kapatır, çıkış var ‖ Signal from the left: the ball closes the right inlet, output present ‖ Signal von links: Die Kugel verschließt den rechten Eingang, Ausgang liegt an ‖ Segnale da sinistra: la sfera chiude l'ingresso destro, uscita presente ‖ Señal desde la izquierda: la bola cierra la entrada derecha, hay salida
+Sağdan sinyal: top sol girişi kapatır, çıkış var ‖ Signal from the right: the ball closes the left inlet, output present ‖ Signal von rechts: Die Kugel verschließt den linken Eingang, Ausgang liegt an ‖ Segnale da destra: la sfera chiude l'ingresso sinistro, uscita presente ‖ Señal desde la derecha: la bola cierra la entrada izquierda, hay salida
+İki girişte de sinyal: çıkış var ‖ Signal at both inlets: output present ‖ Signal an beiden Eingängen: Ausgang liegt an ‖ Segnale a entrambi gli ingressi: uscita presente ‖ Señal en ambas entradas: hay salida
+Yalnız soldan sinyal: çıkış yok ‖ Signal from the left only: no output ‖ Nur Signal von links: kein Ausgang ‖ Solo segnale da sinistra: nessuna uscita ‖ Solo señal desde la izquierda: no hay salida
+Yalnız sağdan sinyal: çıkış yok ‖ Signal from the right only: no output ‖ Nur Signal von rechts: kein Ausgang ‖ Solo segnale da destra: nessuna uscita ‖ Solo señal desde la derecha: no hay salida
+İki girişte birden sinyal: çıkış var ‖ Signal at both inlets together: output present ‖ Signal an beiden Eingängen gleichzeitig: Ausgang liegt an ‖ Segnale a entrambi gli ingressi insieme: uscita presente ‖ Señal en ambas entradas a la vez: hay salida
+Basınç ayar değerinin altında: valf yayla kapalı ‖ Pressure below the set value: the valve is held closed by the spring ‖ Druck unter dem Einstellwert: Das Ventil wird von der Feder geschlossen gehalten ‖ Pressione sotto il valore impostato: la valvola è chiusa dalla molla ‖ Presión por debajo del valor ajustado: la válvula está cerrada por el muelle
+Basınç ayar değerini aştı: valf açılır, fazla hava atmosfere kaçar ‖ Pressure exceeded the set value: the valve opens and the excess air escapes to atmosphere ‖ Der Druck hat den Einstellwert überschritten: Das Ventil öffnet, die überschüssige Luft entweicht ‖ La pressione ha superato il valore impostato: la valvola si apre e l'aria in eccesso esce in atmosfera ‖ La presión superó el valor ajustado: la válvula se abre y el aire sobrante escapa a la atmósfera
+Piston iner: giriş kapağı açılır, hava silindire dolar ‖ Piston moves down: the inlet flap opens and air fills the cylinder ‖ Kolben fährt nach unten: Die Einlassklappe öffnet, Luft füllt den Zylinder ‖ Il pistone scende: la valvola di aspirazione si apre e l'aria riempie il cilindro ‖ El pistón baja: se abre la válvula de admisión y el aire llena el cilindro
+Piston çıkar: hava sıkışır, çıkış kapağı açılır ve basınçlı hava gider ‖ Piston moves up: the air is compressed, the outlet flap opens and compressed air leaves ‖ Kolben fährt nach oben: Die Luft wird verdichtet, die Auslassklappe öffnet und Druckluft strömt ab ‖ Il pistone sale: l'aria viene compressa, la valvola di scarico si apre e l'aria compressa esce ‖ El pistón sube: el aire se comprime, se abre la válvula de salida y sale aire comprimido
+Kompresör doldurur: basınç yükselir, hava depolanır ‖ The compressor fills the tank: pressure rises and air is stored ‖ Der Kompressor füllt den Behälter: Der Druck steigt, Luft wird gespeichert ‖ Il compressore riempie il serbatoio: la pressione sale e l'aria viene accumulata ‖ El compresor llena el depósito: sube la presión y se almacena aire
+Tüketim sürer: tank hattı besler, basınç düşüşü yumuşar ‖ Consumption continues: the tank feeds the line and softens the pressure drop ‖ Der Verbrauch läuft weiter: Der Behälter speist die Leitung und dämpft den Druckabfall ‖ Il consumo continua: il serbatoio alimenta la linea e attenua il calo di pressione ‖ El consumo continúa: el depósito alimenta la línea y suaviza la caída de presión
+Bağlandığı noktanın basıncını gösterir: ibre basınçla döner ‖ Shows the pressure at the point it is connected to: the needle turns with pressure ‖ Zeigt den Druck an der Anschlussstelle an: Der Zeiger dreht sich mit dem Druck ‖ Indica la pressione nel punto a cui è collegato: l'indice ruota con la pressione ‖ Muestra la presión del punto al que está conectado: la aguja gira con la presión
+Giriş havası bağlantı noktasında dallara bölünür ve tüm çıkışlara paylaşılır ‖ Inlet air splits into branches at the fitting and is shared among all outlets ‖ Die Eingangsluft teilt sich am Anschlussstück in Zweige und wird auf alle Ausgänge verteilt ‖ L'aria in ingresso si divide in rami nel raccordo e viene distribuita a tutte le uscite ‖ El aire de entrada se divide en ramales en el racor y se reparte entre todas las salidas
+Kaynak hatta ayarlı basınçta hava verir (uygulama modunda dokunup ayarlanır) ‖ The source supplies air to the line at the set pressure (tap it in run mode to adjust) ‖ Die Quelle liefert Luft mit dem eingestellten Druck an die Leitung (im Anwendungsmodus antippen zum Einstellen) ‖ La sorgente fornisce aria alla linea alla pressione impostata (in modalità applicazione toccala per regolare) ‖ La fuente suministra aire a la línea a la presión ajustada (en modo aplicación púlsala para ajustarla)
+Hava gözenekli gövdeden yayılarak çıkar: hız düşer, gürültü azalır ‖ Air spreads out through the porous body: speed drops and noise is reduced ‖ Die Luft strömt verteilt durch den porösen Körper: Die Geschwindigkeit sinkt, der Lärm wird geringer ‖ L'aria esce diffondendosi attraverso il corpo poroso: la velocità cala e il rumore si riduce ‖ El aire sale repartido por el cuerpo poroso: baja la velocidad y se reduce el ruido
+Basınç ayar değerinin altında: kontak açık ‖ Pressure below the set value: the contact is open ‖ Druck unter dem Einstellwert: Der Kontakt ist offen ‖ Pressione sotto il valore impostato: il contatto è aperto ‖ Presión por debajo del valor ajustado: el contacto está abierto
+Basınç ayar değerine ulaştı: kontak kapanır, lamba yanar ‖ Pressure reached the set value: the contact closes and the lamp lights ‖ Der Druck hat den Einstellwert erreicht: Der Kontakt schließt, die Lampe leuchtet ‖ La pressione ha raggiunto il valore impostato: il contatto si chiude e la lampada si accende ‖ La presión alcanzó el valor ajustado: el contacto se cierra y se enciende la lámpara
+Pilot sinyal kısmadan geçip haznede yavaşça birikir ‖ The pilot signal passes the throttle and slowly builds up in the reservoir ‖ Das Steuersignal passiert die Drossel und baut sich langsam im Behälter auf ‖ Il segnale pilota passa dalla strozzatura e si accumula lentamente nel serbatoio ‖ La señal de pilotaje pasa por el estrangulador y se acumula lentamente en el depósito
+Hazne dolunca pilot valfi çevirir: çıkış gecikmeyle açıldı ‖ When the reservoir is full the pilot shifts the valve: the output opened after a delay ‖ Ist der Behälter voll, schaltet der Steuerdruck das Ventil: Der Ausgang öffnet verzögert ‖ Quando il serbatoio è pieno il pilota commuta la valvola: l'uscita si è aperta con ritardo ‖ Cuando el depósito se llena, el pilotaje conmuta la válvula: la salida se abrió con retardo
+Sinyal kesildi: hazne boşalır, valf yayla döner ‖ Signal removed: the reservoir empties and the spring returns the valve ‖ Signal weg: Der Behälter entleert sich, die Feder stellt das Ventil zurück ‖ Segnale rimosso: il serbatoio si svuota e la molla riporta la valvola ‖ Señal retirada: el depósito se vacía y el muelle devuelve la válvula
+Basınç ayar değerinin altında: valf kapalı, çıkış beklemede ‖ Pressure below the set value: the valve is closed and the output waits ‖ Druck unter dem Einstellwert: Das Ventil ist geschlossen, der Ausgang wartet ‖ Pressione sotto il valore impostato: la valvola è chiusa e l'uscita attende ‖ Presión por debajo del valor ajustado: la válvula está cerrada y la salida espera
+Basınç ayar değerine ulaştı: valf açılır, sıradaki işleme hava geçer ‖ Pressure reached the set value: the valve opens and air goes on to the next step ‖ Der Druck hat den Einstellwert erreicht: Das Ventil öffnet, die Luft geht zum nächsten Schritt ‖ La pressione ha raggiunto il valore impostato: la valvola si apre e l'aria passa alla fase successiva ‖ La presión alcanzó el valor ajustado: la válvula se abre y el aire pasa al siguiente paso
+Hava daralan boğazda hızlanır, yan porttan hava emer: 2 portunda vakum oluşur ‖ Air speeds up in the narrowing throat and draws air in from the side port: vacuum forms at port 2 ‖ Die Luft wird in der Engstelle schneller und saugt am Seitenanschluss Luft an: An Anschluss 2 entsteht Vakuum ‖ L'aria accelera nella strozzatura e aspira aria dalla via laterale: sulla via 2 si crea il vuoto ‖ El aire se acelera en la garganta y aspira aire por la vía lateral: en la vía 2 se forma vacío
+Vantuz parçaya iner ‖ The suction cup lowers onto the part ‖ Der Sauger senkt sich auf das Teil ‖ La ventosa scende sul pezzo ‖ La ventosa baja sobre la pieza
+Vakum açılır: iç basınç düşer ‖ Vacuum on: the pressure inside drops ‖ Vakuum ein: Der Innendruck sinkt ‖ Vuoto attivato: la pressione interna scende ‖ Vacío activado: baja la presión interior
+Dış hava basıncı parçayı vantuza bastırır: parça kalkar ‖ Outside air pressure presses the part against the cup: the part is lifted ‖ Der Außenluftdruck presst das Teil an den Sauger: Das Teil wird angehoben ‖ La pressione dell'aria esterna preme il pezzo contro la ventosa: il pezzo viene sollevato ‖ La presión del aire exterior aprieta la pieza contra la ventosa: la pieza se levanta
+Vakum kesilir: parça bırakılır ‖ Vacuum off: the part is released ‖ Vakuum aus: Das Teil wird losgelassen ‖ Vuoto disattivato: il pezzo viene rilasciato ‖ Vacío desactivado: se suelta la pieza
+Parça bırakıldı ‖ The part has been released ‖ Das Teil wurde abgelegt ‖ Il pezzo è stato rilasciato ‖ La pieza se ha soltado
 <!--I18N_END-->
 </script>
 <script>
@@ -1590,6 +1664,226 @@ function feInfo(it){return `<br><br><b>${it.b==='aventics'?'AVENTICS':BN[it.b]}:
 function infoG(c){const t=S[c.k].tr,tg=tags()[c.id]||'',ab=AUX[t];let live='';
  if(ab==='src')live=`Şu an: <b>${c.bar??6} bar</b>`;else if(ab==='reg'||ab==='rel')live=`Ayar: <b>${dset(c)} bar</b>`;else if(ab==='thr'||ab==='tc')live=`Açıklık: <b>%${Math.round((c.kf??.35)*100)}</b>`;
  return `<b>${tg?tg+' · ':''}${esc(t)}</b><br><span style="color:var(--mut)">${esc(LG==='tr'?S[c.k].en:LG==='en'?'':S[c.k].en)}</span><br>${INFO[t]||''}${live?'<br>'+live:''}`}
+/* ===== Eleman çalışma animasyonu (ⓘ paneli) ===== */
+const OC='#f08a24',XC='#7f9bb0',YC='#d9a400',BC='#9a6b3a',DRC='#d64545';
+const dcl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),deo=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,dlp=(a,b,u)=>a+(b-a)*u,dfx=x=>(+x).toFixed(1);
+const PS=(P,u)=>{const L=[];let tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);tot+=d}let q=dcl(u)*tot;for(let i=0;i<L.length;i++){if(q<=L[i]||i===L.length-1){const k=L[i]?dcl(q/L[i]):0;return[dlp(P[i][0],P[i+1][0],k),dlp(P[i][1],P[i+1][1],k)]}q-=L[i]}return P[0]};
+const FL=(P,t,o={})=>{const{col=OC,n=6,sp=.5,w=3,rev=0,a=0,b=1,op=1,rad=2.6,pipe=1}=o;let s='';
+ if(pipe)s+=`<polyline points="${P.map(p=>p.join(',')).join(' ')}" style="stroke:${col};stroke-width:${w};opacity:${.22*op};stroke-linecap:round;stroke-linejoin:round"/>`;
+ for(let i=0;i<n;i++){let u=(t*sp+i/n)%1;if(rev)u=1-u;const q=PS(P,dlp(a,b,u));s+=`<circle cx="${dfx(q[0])}" cy="${dfx(q[1])}" r="${rad}" style="fill:${col};stroke:none;opacity:${op}"/>`}return s};
+const PIP=(P,w=14)=>{const q=P.map(p=>p.join(',')).join(' '),st='fill:none;stroke-linejoin:round';return`<polyline points="${q}" style="${st};stroke:var(--ink);stroke-width:${w+3};opacity:.5"/><polyline points="${q}" style="${st};stroke:var(--card);stroke-width:${w}"/>`};
+const TT=(x,y,s,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--ink);stroke:none;font:600 10px system-ui,sans-serif;${o}">${s}</text>`;
+const BL=(x,y,R=8)=>`<circle cx="${x}" cy="${y}" r="${R}" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.8"/>`;
+const FLL=(x,y,w,h,col,op)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${col};stroke:none;opacity:${op}"/>`;
+const BX=(x,y,w,h,fill='var(--card)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${fill};stroke:var(--ink);stroke-width:1.8"/>`;
+const SOL=(x,y,w,h,col='var(--ink)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${col};stroke:none"/>`;
+const LN=(a,b,c,d,w=1.8,col='var(--ink)')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" style="stroke:${col};stroke-width:${w};stroke-linecap:round"/>`;
+const ZZ=(x1,y1,y2,n=6,A=6,col='var(--ink)')=>{let p=`${x1},${y1}`;for(let i=1;i<=n;i++)p+=` ${x1+(i%2?A:-A)},${dlp(y1,y2,i/(n+1))}`;p+=` ${x1},${y2}`;return`<polyline points="${p}" style="fill:none;stroke:${col};stroke-width:1.6"/>`};
+const ZH=(y,x1,x2,n=6,A=6)=>{let p=`${x1},${y}`;for(let i=1;i<=n;i++)p+=` ${dlp(x1,x2,i/(n+1))},${y+(i%2?A:-A)}`;p+=` ${x2},${y}`;return`<polyline points="${p}" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>`};
+const PHs=(t,D)=>{const T=D.reduce((a,b)=>a+b,0);let q=t%T;for(let i=0;i<D.length;i++){if(q<D[i])return[i,q,D[i]];q-=D[i]}return[0,0,D[0]]};
+const ARW=(x1,y,x2,col,op=1)=>{const d=Math.sign(x2-x1)||1;return`<g style="opacity:${op}"><line x1="${x1}" y1="${y}" x2="${x2-d*5}" y2="${y}" style="stroke:${col};stroke-width:3;stroke-linecap:round"/><polygon points="${x2},${y} ${x2-d*8},${y-5} ${x2-d*8},${y+5}" style="fill:${col};stroke:none"/></g>`};
+function dmValve(c){const o=S[c.k],v=o.v,nb=v.pos.length,M=PM[+v.n[0]],lw=v.L.reduce((a,k)=>a+W[k],0),x0=8+lw,Wd=o.g[1];
+ const st=nb===2?[v.nm,1-v.nm]:[1,0,1,2],H=2.4,TR=.7,per=H+TR;
+ return{vb:`-40 0 ${Wd+80} 92`,f:t=>{const T=per*st.length,q=t%T,i=Math.floor(q/per),ph=q-i*per,cur=st[i],prev=st[(i+st.length-1)%st.length],u=ph<TR?deo(ph/TR):1,pf=dlp(prev,cur,u);
+  let s=o.g[0].replace('<g class="vs">',`<g class="vs" transform="translate(${(v.nm-pf)*40},0)">`);
+  const X=x0+v.nm*40,on=u>=1?dcl((ph-TR)/.3):0;let fl='';
+  if(on>0)v.pos[cur].split(' ').forEach(tk=>{const m=tk.match(/^(\d)(?:>(\d)|x)$/),a=M[m[1]],ya=a[1]===0?12:76,ya2=a[1]===0?24:64;
+   if(m[2]){const b=M[m[2]],yb=b[1]===0?12:76,yb2=b[1]===0?24:64,col=m[1]==='1'?OC:XC;fl+=FL([[X+a[0],ya],[X+a[0],ya2],[X+b[0],yb2],[X+b[0],yb]],t,{col,n:5,sp:.55,w:3.5,op:on})}
+   else{const col=m[1]==='1'?OC:XC;fl+=FL([[X+a[0],ya],[X+a[0],ya2]],t,{col,n:2,sp:.4,w:3.5,op:on*.9,pipe:1})+`<line x1="${X+a[0]-5}" y1="${ya2}" x2="${X+a[0]+5}" y2="${ya2}" style="stroke:${col};stroke-width:3;opacity:${on}"/>`}});
+  let ar='',cap;const sd=cur===0&&v.nm!==0?'l':cur===nb-1&&v.nm!==nb-1?'r':'';
+  const opn=s=>{const a=(s==='l'?v.L:v.R).filter(k=>k!=='spring');return a.length?(OPN[a[a.length-1]]||({idle:'Makara (boşta dönüşlü)',prop:'Oransal solenoid'}[a[a.length-1]])||'Kumanda'):''};
+  if(sd&&u>=1){const pu=.55+.45*Math.sin(t*7);ar=sd==='l'?ARW(2,46,x0-3,OC,pu):ARW(Wd-2,46,x0+nb*40+3,OC,pu)}
+  if(nb===2)cap=cur===v.nm?(vspr(v)?'Kumanda yok: yay valfi normal konumda tutar':'Kumanda yok: valf normal konumda'):(opn(sd)?'Kumanda edildi: '+opn(sd):'Valf kumanda edildi');
+  else cap=cur===1?'Kumanda yok: yaylar valfi ortada tutar':opn(sd)?(cur===0?'Sol kumanda edildi: ':'Sağ kumanda edildi: ')+opn(sd):(cur===0?'Valf sol konuma geçti':'Valf sağ konuma geçti');
+  return{s:s+fl+ar,cap}}}}
+function dmCyl(c){const o=S[c.k],y=o.cy,g=o.g,PPs=g[3],hA=PPs.some(p=>p[2]==='A'),hB=PPs.some(p=>p[2]==='B'),hK=PPs.some(p=>p[2]==='K'),k=y.gr?1:y.bl?2:y.ms?3:0,w=g[1];
+ const A1=['A portuna hava verilir: piston ileri çıkar','A portuna hava verilir: çeneler hareket eder','Hava verilir: körük şişer ve iter','Hava verilir: kas şişer, boyu kısalır ve çeker'][k];
+ const B1=['B portuna hava verilir: piston geri döner','B portuna hava verilir: çeneler ters yönde hareket eder','',''][k];
+ const R1=['Hava kesilir: yay pistonu geri iter','Hava kesilir: yay çeneleri eski konuma getirir','Hava kesilir: körük söner','Hava kesilir: kas eski boyuna döner'][k];
+ const O1=['Hava verilir: piston geri çekilir','Hava verilir: çeneler hareket eder','',''][k],R2=['Hava kesilir: yay pistonu dışarı iter','Hava kesilir: yay çeneleri eski konuma getirir','',''][k];
+ const ph=hA&&hB?[{a:'A',t:1,cap:A1},{a:'',t:1,cap:'Hava kesildi: konum korunur'},{a:'B',t:0,cap:B1},{a:'',t:0,cap:'Hava kesildi: konum korunur'}]:hA?[{a:'A',t:1,cap:A1},{a:'',t:0,cap:R1}]:hB?[{a:'B',t:0,cap:O1},{a:'',t:1,cap:R2}]:[{a:'',t:1,cap:''},{a:'',t:0,cap:''}];
+ return{vb:`0 -16 ${w} 110`,f:t=>{const n=ph.length,[i,q]=PHs(t,ph.map(()=>2.3)),p=ph[i],pv=ph[(i+n-1)%n],mv=deo(dcl(q/1.4)),tp=dlp(pv.t,p.t,mv),moving=q<1.4&&Math.abs(pv.t-p.t)>.01;
+  let s=cyl(y,tp)[0],px=40+50*tp;
+  if(k===0){if(p.a==='A')s+=FLL(31,27,px-2-31,32,OC,.3);if(p.a==='B')s+=FLL(px+2,27,99-px-2,32,OC,.3);
+   if(moving&&hA&&hB)s+=FLL(p.a==='A'?px+2:31,27,p.a==='A'?99-px-2:px-2-31,32,XC,.18)}
+  PPs.forEach(pt=>{const[x,yy,L]=pt;const dn=yy>40;
+   if(L==='K'){if(p.a!==''||moving)s+=FL(dn?[[x,yy+18],[x,yy-14]]:[[x,yy-16],[x,yy+14]],t,{n:3,sp:.5,w:3})}
+   else if(L===p.a)s+=FL([[x,yy-16],[x,yy+14]],t,{n:3,sp:.6,w:3.5});
+   else if(moving&&hA&&hB&&p.a!=='')s+=FL([[x,yy+14],[x,yy-16]],t,{col:XC,n:3,sp:.6,w:3.5,op:.9})});
+  return{s,cap:p.cap}}}}
+const DM={};
+const D_=(names,fn,vb)=>names.forEach(n=>DM[n]={fn,vb:vb||'0 0 200 110'});
+function chkD(t,pil){const D=pil?[2.6,2.6,3.2]:[3,3],[i,q]=PHs(t,D),mv=deo(dcl(q/.5)),tg=pil?[124,108,124]:[124,108],pv=(i+D.length-1)%D.length,bx=dlp(tg[pv],tg[i],mv);
+ let s=PIP([[0,55],[200,55]],30)+SOL(96,40,8,10)+SOL(96,60,8,10),cap;
+ const open=i===0||i===2;
+ if(!open)s+=FLL(112,41,88,28,OC,.2)+FL([[200,55],[116,55]],t,{n:4,sp:.45,a:0,b:1,w:0,pipe:0});
+ else s+=FLL(0,41,96,28,OC,.2)+FL([[0,55],[98,55],[110,45],[140,45],[152,55],[200,55]],t,{n:pil&&i===2?0:7,sp:.5,w:0,pipe:0});
+ if(pil&&i===2)s=s.replace(FLL(0,41,96,28,OC,.2),FLL(112,41,88,28,OC,.2))+FL([[200,55],[152,55],[140,45],[110,45],[98,55],[0,55]],t,{n:7,sp:.5,w:0,pipe:0});
+ s+=BL(bx,55,8);
+ if(pil){const lift=i===2?deo(dcl(q/.5)):0;s+=BX(88,92,40,14)+LN(108,92,108,76-lift*6,4)+(i===2?FL([[108,112],[108,100]],t,{n:2,sp:.7,w:0,pipe:0}):'')+TT(108,88,'Z','font-size:9px;fill:var(--mut)')}
+ s+=TT(8,34,'1')+TT(192,34,'2');
+ cap=pil?['Ok yönünde: hava topu iter, serbestçe geçer','Ters yönde: basınç topu yuvaya bastırır, hava geçmez','Pilot (Z) basınç gelince top yuvadan kalkar: ters yönde de geçer'][i]:['Ok yönünde: hava topu iter, serbestçe geçer','Ters yönde: basınç topu yuvaya bastırır, hava geçmez'][i];
+ return{s,cap}}
+D_(['Çekvalf (yaysız)'],t=>chkD(t,0));D_(['Pilot kumandalı çekvalf'],t=>chkD(t,1),'0 0 200 116');
+function thrD(t,c){const o=.5+.45*Math.sin(t*1.05),tip=dlp(57,43,o),mid=(tip+58)/2;
+ let s=FLL(0,41,92,28,OC,.22)+FLL(108,41,92,28,OC,.22*(.35+.65*o))+PIP([[0,55],[200,55]],30)+SOL(88,58,24,12)
+  +`<polygon points="92,34 108,34 100,${tip}" style="fill:var(--ink);stroke:none;opacity:.85"/>`+LN(100,34,100,18,3)+BX(92,12,16,7);
+ s=s.replace(PIP([[0,55],[200,55]],30),PIP([[0,55],[200,55]],30));
+ s+=FL([[0,50],[84,50],[100,mid],[116,50],[200,50]],t,{n:Math.round(3+8*o),sp:.2+.45*o,w:0,pipe:0})+TT(8,34,'1')+TT(192,34,'2')+TT(100,8,Math.round(o*100)+'%','fill:var(--acc)');
+ return{s,cap:'Açıklık azaldıkça geçen hava azalır: silindir yavaşlar'}}
+D_(['Kısma valfi (ayarlı)'],thrD);
+function tcD(t,c){const D=[3.2,3.2],[i,q]=PHs(t,D),mv=deo(dcl(q/.5)),fw=i===0,bx=dlp(fw?80:100,fw?100:80,mv);
+ let s=PIP([[0,78],[200,78]],16)+PIP([[40,78],[40,28],[160,28],[160,78]],14)+SOL(88,84,24,6)+`<polygon points="92,62 108,62 100,76" style="fill:var(--ink);stroke:none;opacity:.85"/>`+SOL(106,22,5,6)+SOL(106,34,5,6)+BL(bx,28,7);
+ if(fw)s+=FL([[0,78],[88,78],[100,76],[112,78],[200,78]],t,{n:3,sp:.28,w:5,col:OC})+FLL(32,20,70,16,OC,.2);
+ else s+=FL([[200,78],[112,78],[100,76],[88,78],[0,78]],t,{n:3,sp:.28,w:5})+FL([[160,78],[160,28],[40,28],[40,78]],t,{n:8,sp:.5,w:5});
+ s+=TT(8,64,'1')+TT(192,64,'2');
+ return{s,cap:fw?'1→2: çekvalf kapalı, hava yalnız kısmadan geçer (yavaş)':'2→1: çekvalf açılır, hava serbest geçer (hızlı)'}}
+D_(['Tek yönlü hız kontrol'],tcD);
+function qeD(t){const D=[3.2,3.2],[i,q]=PHs(t,D),mv=deo(dcl(q/.5)),fill=i===0,py=dlp(fill?36:74,fill?74:36,mv);
+ let s=PIP([[100,0],[100,30]],14)+PIP([[100,80],[100,110]],14)+PIP([[130,55],[200,55]],14)+BX(70,30,60,50);
+ s+=SOL(90,py,20,4)+TT(100,10,'1','fill:var(--mut)')+TT(190,45,'2')+TT(112,104,'3');
+ if(fill)s+=FLL(71,31,58,18,OC,.2)+FL([[100,0],[100,40],[120,55],[200,55]],t,{n:6,sp:.5,w:5})+`<line x1="92" y1="86" x2="108" y2="86" style="stroke:${DRC};stroke-width:3"/>`;
+ else s+=FLL(71,31,58,48,OC,.14)+FL([[200,55],[130,55],[112,64],[100,72],[100,110]],t,{n:6,sp:1.05,w:5,col:XC})+`<line x1="92" y1="8" x2="108" y2="8" style="stroke:${DRC};stroke-width:3"/>`;
+ return{s,cap:fill?'1→2: disk egzozu kapatır, hava silindire gider':'Silindir havası 2→3: disk girişi kapatır, hava hemen atmosfere boşalır'}}
+D_(['Hızlı egzoz valfi'],qeD);
+function orD(t){const D=[2.8,2.8,2.8],[i,q]=PHs(t,D),mv=deo(dcl(q/.5)),tg=[118,82,100],pv=(i+2)%3,bx=dlp(tg[pv],tg[i],mv),L=i!==1,R=i!==0;
+ let s=PIP([[0,70],[70,70]],14)+PIP([[130,70],[200,70]],14)+PIP([[100,50],[100,8]],14)+BX(70,50,60,40)+BL(bx,70,9);
+ if(L)s+=FL([[0,70],[96,70],[100,60],[100,8]],t,{n:5,sp:.5,w:5});
+ if(R)s+=FL([[200,70],[104,70],[100,60],[100,8]],t,{n:5,sp:.5,w:5});
+ s+=TT(10,56,'1')+TT(190,56,'1')+TT(112,12,'2');
+ return{s,cap:['Soldan sinyal: top sağ girişi kapatır, çıkış var','Sağdan sinyal: top sol girişi kapatır, çıkış var','İki girişte de sinyal: çıkış var'][i]}}
+D_(['Çift yönlü valf (OR)'],orD);
+function andD(t){const D=[2.8,2.8,3],[i,q]=PHs(t,D),L=i!==1,R=i!==0,both=i===2,g=both?deo(dcl(q/.5)):0;
+ let s=PIP([[0,70],[70,70]],14)+PIP([[130,70],[200,70]],14)+PIP([[100,50],[100,8]],14)+BX(70,50,60,40);
+ s+=`<g transform="rotate(${-g*80} 90 52)"><rect x="90" y="49" width="20" height="4" style="fill:var(--ink);stroke:none"/></g>`;
+ if(L)s+=FL([[0,70],[100,70]],t,{n:4,sp:.5,w:5})+FLL(71,51,29,38,OC,.18);
+ if(R)s+=FL([[200,70],[100,70]],t,{n:4,sp:.5,w:5})+FLL(100,51,29,38,OC,.18);
+ if(both)s+=FL([[100,70],[100,8]],t,{n:5,sp:.5,w:5,op:g});
+ s+=TT(10,56,'1')+TT(190,56,'1')+TT(112,12,'2');
+ return{s,cap:['Yalnız soldan sinyal: çıkış yok','Yalnız sağdan sinyal: çıkış yok','İki girişte birden sinyal: çıkış var'][i]}}
+D_(['İki basınç valfi (AND)'],andD);
+function regD(t,c){const s0=dlp(2,6,.5+.5*Math.sin(t*.8)),pin=8+1.5*Math.sin(t*2.1+1),g=dlp(2,9,(s0-2)/4),ky=dlp(4,16,(s0-2)/4);
+ let s=PIP([[0,82],[60,82]],14)+PIP([[140,82],[200,82]],14)+BX(60,44,80,52)+BX(74,2,52,38,'var(--bg)')+BX(86,ky,28,7,'var(--card)')+ZZ(100,ky+7,50,7,7)+`<path d="M62 52 H138" style="stroke:var(--ink);stroke-width:2.6"/>`+LN(100,52,100,70+(9-g)*.4,3)+SOL(90,70+(9-g)*.4,20,5);
+ s+=FLL(2,76,56,12,OC,.22*pin/9)+FLL(142,76,56,12,OC,.22*s0/9)+FL([[0,82],[100,82]],t,{n:Math.round(pin),sp:.5,w:0,pipe:0})+FL([[100,82],[200,82]],t,{n:Math.round(s0*1.2),sp:.35,w:0,pipe:0,op:.9});
+ s+=TT(30,70,dfx(pin)+' bar')+TT(170,70,dfx(s0)+' bar','fill:var(--acc)')+TT(100,108,'');
+ return{s,cap:'Çıkış ayar değerinde sabit kalır; giriş basıncı dalgalansa da değişmez'}}
+D_(['Regülatör (ayarlı, tahliyeli)','Basınç regülatörü, tahliyeli (hat tipi)','Basınç regülatörü + manometre (hat tipi)'],regD);
+function relD(t,c){const set=dset(c)||7,P=10,T=10,q=t%T,p=q<7?P*q/7:q<8.6?P:P*(1-(q-8.6)/1.4),lift=dcl((p-set)/(P-set))*12,open=p>set;
+ let s=PIP([[100,110],[100,90]],14)+PIP([[120,60],[200,60]],14)+BX(80,30,40,60)+ZZ(100,44,78-lift,6,8)+BX(86,16,28,8)+SOL(86,78-lift,28,6);
+ s+=FLL(88,92,24,18,OC,.1+.2*p/P)+FL([[100,110],[100,92]],t,{n:3,sp:.5,w:0,pipe:0,op:.5+.5*p/P});
+ if(open)s+=FL([[112,76-lift],[200,60]],t,{n:5,sp:.9,w:5,col:XC,op:dcl((p-set)/1.5)});
+ s+=TT(150,40,'p = '+dfx(p)+' bar',p>set?`fill:${DRC}`:'fill:var(--ink)')+TT(150,26,'⚙ '+dfx(set)+' bar','fill:var(--mut);font-weight:400');
+ return{s,cap:open?'Basınç ayar değerini aştı: valf açılır, fazla hava atmosfere kaçar':'Basınç ayar değerinin altında: valf yayla kapalı'}}
+D_(['Emniyet valfi (ayarlı)'],relD);
+function silD(t){let s=PIP([[0,55],[70,55]],10)+`<path d="M70 25 H150 V85 H70 Z" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>`;
+ for(let x=82;x<146;x+=9)s+=LN(x,30,x,80,1,'var(--line)');
+ s+=FL([[0,55],[70,55],[100,55]],t,{n:9,sp:.85,w:0,pipe:0});
+ for(let i=0;i<14;i++){const a=(i/13-.5)*1.7,u=(t*.45+i*.37)%1,r=u*48;s+=`<circle cx="${dfx(150+Math.cos(a)*r)}" cy="${dfx(55+Math.sin(a)*r)}" r="2.3" style="fill:${XC};stroke:none;opacity:${1-u}"/>`}
+ return{s,cap:'Hava gözenekli gövdeden yayılarak çıkar: hız düşer, gürültü azalır'}}
+D_(['Susturucu'],silD);
+function filD(t){const q=t%10,lev=q<7?q/7*.6:q<8?.6:.6*(1-(q-8)/2),dr=q>=7.5;
+ let s=PIP([[0,36],[60,36]],12)+PIP([[140,36],[200,36]],12)+BX(60,16,80,50)+`<rect x="90" y="20" width="20" height="42" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 2"/>`+BX(74,66,52,40)+FLL(75,dlp(105,67,lev),50,dlp(0,38,lev),'#4a90d9',.55);
+ s+=FL([[0,36],[88,36]],t,{n:6,sp:.4,w:0,pipe:0});
+ for(let i=0;i<5;i++){const u=(t*.4+i/5)%1,x=dlp(2,86,u);s+=`<circle cx="${dfx(x)}" cy="${dfx(36+(i%2?-5:5))}" r="1.9" style="fill:${BC};stroke:none"/>`}
+ for(let i=0;i<3;i++){const u=(t*.5+i/3)%1;s+=`<circle cx="${dfx(80+i*10)}" cy="${dfx(36+u*56)}" r="2" style="fill:#4a90d9;stroke:none;opacity:${u<.9?1:0}"/>`}
+ s+=FL([[112,36],[200,36]],t,{n:5,sp:.4,w:0,pipe:0});
+ if(dr)s+=FL([[100,106],[100,112]],t,{n:2,sp:1,w:0,pipe:0,col:'#4a90d9'});
+ return{s,cap:dr?'Boşaltma: biriken su alt vanadan atılır':'Kir ve su damlacıkları süzülür, kâse dolar; temiz hava devam eder'}}
+D_(['Filtre, manuel tahliyeli','Filtre, otomatik tahliyeli'],filD);
+function lubD(t){const lev=.7-((t%12)/12)*.15;
+ let s=PIP([[0,40],[200,40]],18)+`<polygon points="70,31 100,37 130,31 130,49 100,43 70,49" style="fill:var(--card);stroke:none"/>`+BX(78,62,44,42)+FLL(79,dlp(103,63,lev),42,dlp(0,40,lev),YC,.5)+PIP([[100,62],[100,40]],5);
+ s+=FL([[0,40],[200,40]],t,{n:8,sp:.45,w:0,pipe:0});
+ for(let i=0;i<4;i++){const u=(t*.5+i/4)%1,p=PS([[100,64],[100,43]],u);s+=`<circle cx="${dfx(p[0])}" cy="${dfx(p[1])}" r="2" style="fill:${YC};stroke:none"/>`}
+ for(let i=0;i<7;i++){const u=(t*.45+i/7)%1;s+=`<circle cx="${dfx(104+u*96)}" cy="${dfx(40+(i%3-1)*3)}" r="1.8" style="fill:${YC};stroke:none;opacity:.9"/>`}
+ return{s,cap:'Hava daralan boğazda hızlanır, yağı emer ve ince yağ sisi olarak hatta taşır'}}
+D_(['Yağlayıcı'],lubD);
+function frlD(t){const st=Math.floor((t%9)/3);let s=PIP([[0,55],[210,55]],14);
+ [[4,64,'F'],[74,64,'R'],[144,64,'L']].forEach(([x,w,L],i)=>{s+=BX(x,28,w,52,i===st?'rgba(240,138,36,.18)':'var(--card)')+TT(x+w/2,24,L,'fill:var(--acc)')});
+ s+=LN(18,35,52,73,1,'var(--line)')+ZZ(106,32,52,5,5)+`<polygon points="172,46 182,46 177,58" style="fill:${YC};stroke:none"/>`;
+ for(let i=0;i<16;i++){const u=(t*.3+i/16)%1,x=u*210;let col=OC,y=55+((i*7)%5-2);
+  if(x<68){if(i%3===0)col=BC}else if(x>138&&i%2===0)col=YC;
+  const r=x<138&&x>68?2:2.6;s+=`<circle cx="${dfx(x)}" cy="${y}" r="${r}" style="fill:${col};stroke:none"/>`}
+ s+=TT(37,98,'7 bar','font-weight:400;fill:var(--mut)')+TT(105,98,'→ 6 bar','fill:var(--acc)');
+ return{s,cap:['Filtre: kir ve su ayrılır','Regülatör: basınç ayar değerine düşer','Yağlayıcı: havaya ince yağ sisi karışır'][st]}}
+D_(['FRL ünitesi (filtre-regülatör-yağlayıcı)'],frlD,'0 0 210 110');
+function srcD(t,c){const P=c.bar??6,q=t%6,pr=P*deo(dcl(q/2));
+ let s=`<circle cx="44" cy="55" r="24" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/><polygon points="36,43 36,67 58,55" style="fill:var(--ink);stroke:none;opacity:.75"/>`+PIP([[68,55],[200,55]],10);
+ s+=FL([[68,55],[200,55]],t,{n:Math.max(1,Math.round(pr*1.6)),sp:.4,w:0,pipe:0})+FLL(70,50,130,10,OC,.05+.2*pr/10)+TT(140,36,dfx(pr)+' bar','fill:var(--acc);font-size:12px');
+ return{s,cap:'Kaynak hatta ayarlı basınçta hava verir (uygulama modunda dokunup ayarlanır)'}}
+D_(['Ana hava (basınç kaynağı)'],srcD);
+function tankD(t){const q=t%8,fill=q<4,p=fill?5+3*deo(q/4):8-3*deo((q-4)/4);
+ let s=PIP([[0,40],[56,40]],10)+PIP([[144,72],[200,72]],10)+`<rect x="50" y="24" width="100" height="64" rx="26" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+FLL(54,30,92,52,OC,.07+.2*(p-4)/5);
+ for(let i=0;i<30;i++){const px=62+((i*37)%76)+Math.sin(t*3+i)*3,py=36+((i*23)%40)+Math.cos(t*2.6+i*1.7)*3;if(i<Math.round(p*3.2))s+=`<circle cx="${dfx(px)}" cy="${dfx(py)}" r="1.6" style="fill:${OC};stroke:none;opacity:.8"/>`}
+ s+=(fill?FL([[0,40],[56,40]],t,{n:5,sp:.5,w:0,pipe:0}):'')+(!fill?FL([[144,72],[200,72]],t,{n:4,sp:.45,w:0,pipe:0}):'')+TT(100,104,dfx(p)+' bar','fill:var(--acc);font-size:12px');
+ return{s,cap:fill?'Kompresör doldurur: basınç yükselir, hava depolanır':'Tüketim sürer: tank hattı besler, basınç düşüşü yumuşar'}}
+D_(['Hava tankı'],tankD);
+function gaugeD(t){const q=t%8,p=q<3?8*deo(q/3):q<5?8:q<7?8-5*deo((q-5)/2):3,a=(-135+p/10*270)*Math.PI/180;
+ let s=PIP([[100,112],[100,96]],10)+`<circle cx="100" cy="55" r="40" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
+ for(let i=0;i<=10;i++){const b=(-135+i*27)*Math.PI/180,r1=i%5?34:30;s+=LN(100+Math.sin(b)*r1,55-Math.cos(b)*r1,100+Math.sin(b)*37,55-Math.cos(b)*37,i%5?1:1.8)}
+ for(const i of [0,5,10]){const b=(-135+i*27)*Math.PI/180;s+=TT(100+Math.sin(b)*22,55-Math.cos(b)*22+3,i,'font-size:8px;font-weight:400')}
+ s+=LN(100,55,100+Math.sin(a)*32,55-Math.cos(a)*32,2.4,DRC)+`<circle cx="100" cy="55" r="3.5" style="fill:var(--ink);stroke:none"/>`+TT(162,58,dfx(p)+' bar','fill:var(--acc);font-size:12px')+FL([[100,112],[100,96]],t,{n:2,sp:.6,w:0,pipe:0});
+ return{s,cap:'Bağlandığı noktanın basıncını gösterir: ibre basınçla döner'}}
+D_(['Manometre'],gaugeD);
+function compD(t){const th=t*2.6,pin=[100+10*Math.cos(th),100+10*Math.sin(th)],py=pin[1]-60,down=Math.cos(th)>0;
+ let s=BX(78,8,44,62)+SOL(80,py,40,6)+LN(100,py+6,pin[0],pin[1],3)+`<circle cx="100" cy="100" r="11" style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 3"/><circle cx="${dfx(pin[0])}" cy="${dfx(pin[1])}" r="3" style="fill:var(--ink);stroke:none"/>`
+  +PIP([[0,20],[78,20]],8)+PIP([[122,20],[200,20]],8)+FLL(79,9,42,py-9,OC,.1+.1*(1-down));
+ s+=down?FL([[0,20],[100,20],[100,36]],t,{n:5,sp:.7,w:0,pipe:0,col:XC}):FL([[100,40],[100,20],[200,20]],t,{n:5,sp:.7,w:0,pipe:0});
+ s+=`<rect x="76" y="${down?15:24}" width="4" height="10" style="fill:var(--ink);stroke:none" transform="rotate(${down?-35:0} 76 ${down?20:24})"/><rect x="120" y="${down?24:15}" width="4" height="10" style="fill:var(--ink);stroke:none" transform="rotate(${down?0:35} 124 ${down?24:20})"/>`;
+ return{s,cap:down?'Piston iner: giriş kapağı açılır, hava silindire dolar':'Piston çıkar: hava sıkışır, çıkış kapağı açılır ve basınçlı hava gider'}}
+D_(['Kompresör'],compD);
+function jnD(t,c){const o=S[c.k],g=o.g,P=g[3],manif=o.tr.startsWith('Manifold'),cx=manif?60:g[1]/2,cy=manif?30:g[2]/2;
+ let s=g[0];const a=P[0];let fl='';
+ P.slice(1).forEach(p=>{const pts=manif?[[a[0],a[1]],[a[0],cy],[p[0],cy],[p[0],p[1]]]:[[a[0],a[1]],[cx,cy],[p[0],p[1]]];fl+=FL(pts,t,{n:4,sp:.4,w:2.5,rad:1.8})});
+ return{s:s+FL([[a[0],a[1]],[cx,cy]],t,{n:4,sp:.4,w:2.5,rad:1.8})+fl,cap:'Giriş havası bağlantı noktasında dallara bölünür ve tüm çıkışlara paylaşılır'}}
+['T rakor','Çapraz (4 yollu) rakor','Manifold (4 çıkışlı)'].forEach(n=>DM[n]={fn:jnD,vb:null});
+function swD(t){const q=t%9,p=q<5?8*deo(q/5):q<6.5?8:8*(1-deo((q-6.5)/2.5)),on=p>=5,lift=dcl(p/8)*14;
+ let s=PIP([[0,78],[70,78]],12)+BX(70,50,60,46)+SOL(76,dlp(68,56,lift/14),48,5)+LN(100,dlp(68,56,lift/14),100,dlp(46,36,lift/14),3)+ZZ(100,dlp(68,56,lift/14)-2,52,0)+FLL(71,dlp(74,62,lift/14),58,22,OC,.1+.2*p/8);
+ s+=FL([[0,78],[70,78]],t,{n:4,sp:.5,w:0,pipe:0,op:p>.3?1:0})+`<line x1="60" y1="24" x2="92" y2="24" style="stroke:var(--ink);stroke-width:2"/><line x1="${on?108:100}" y1="${on?24:12}" x2="92" y2="24" style="stroke:var(--ink);stroke-width:2.4"/><line x1="108" y1="24" x2="150" y2="24" style="stroke:var(--ink);stroke-width:2"/><circle cx="170" cy="24" r="10" style="fill:${on?'#ffe14d':'var(--bg)'};stroke:var(--ink);stroke-width:1.8"/>`+(on?`<circle cx="170" cy="24" r="16" style="fill:#ffe14d;stroke:none;opacity:.3"/>`:'')+TT(100,104,dfx(p)+' bar / ⚙ 5 bar','fill:var(--acc);font-size:9px');
+ return{s,cap:on?'Basınç ayar değerine ulaştı: kontak kapanır, lamba yanar':'Basınç ayar değerinin altında: kontak açık'}}
+D_(['Basınç anahtarı'],swD);
+function tdD(t){const q=t%10,sig=q<7,lv=sig?dcl((q-.5)/4.5):1-dcl((q-7)/1.2)*1,open=lv>.8&&sig;
+ let s=PIP([[0,78],[40,78]],10)+`<polygon points="40,70 52,70 46,82" style="fill:var(--ink);stroke:none;opacity:.8"/>`+PIP([[56,78],[70,78]],10)+BX(60,36,44,58)+FLL(61,dlp(93,37,lv),42,dlp(0,56,lv),OC,.35)+BX(130,52,40,34)+SOL(dlp(134,154,open?1:0),54,12,30)+PIP([[150,52],[150,8],[200,8]],10);
+ s+=(sig?FL([[0,78],[56,78],[70,78]],t,{n:4,sp:.28,w:0,pipe:0}):'')+(open?FL([[150,52],[150,8],[200,8]],t,{n:5,sp:.5,w:0,pipe:0}):'')+PIP([[104,78],[130,78]],8)+(lv>.8?FL([[104,78],[130,78]],t,{n:3,sp:.4,w:0,pipe:0}):'')+TT(100,108,Math.round(lv*100)+'%','fill:var(--acc)');
+ return{s,cap:open?'Hazne dolunca pilot valfi çevirir: çıkış gecikmeyle açıldı':sig?'Pilot sinyal kısmadan geçip haznede yavaşça birikir':'Sinyal kesildi: hazne boşalır, valf yayla döner'}}
+D_(['Zaman gecikme valfi'],tdD);
+function sqD(t){const q=t%9,p=q<5?8*deo(q/5):q<6?8:8*(1-deo((q-6)/3)),set=5,open=p>set,lift=open?dcl((p-set)/3)*10:0;
+ let s=PIP([[0,70],[70,70]],14)+PIP([[130,70],[200,70]],14)+BX(70,36,60,58)+SOL(86,dlp(74,64,lift/10),28,6)+ZZ(100,38,dlp(74,64,lift/10),5,7)+FLL(71,60,58,34,OC,.08+.2*p/8);
+ s+=FL([[0,70],[100,70]],t,{n:Math.max(1,Math.round(p)),sp:.5,w:0,pipe:0})+(open?FL([[100,70],[200,70]],t,{n:5,sp:.5,w:0,pipe:0,op:dcl((p-set)/1)}):'')+TT(100,104,dfx(p)+' bar / ⚙ '+set+' bar','fill:var(--acc);font-size:9px');
+ return{s,cap:open?'Basınç ayar değerine ulaştı: valf açılır, sıradaki işleme hava geçer':'Basınç ayar değerinin altında: valf kapalı, çıkış beklemede'}}
+D_(['Basınç sıralama valfi'],sqD);
+function ejD(t){let s=`<polygon points="0,42 70,42 100,50 130,42 200,42 200,70 130,70 100,62 70,70 0,70" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>`+PIP([[100,50],[100,4]],10)
+ +FL([[0,56],[200,56]],t,{n:9,sp:.9,w:0,pipe:0});
+ for(let i=0;i<4;i++){const u=(t*.7+i/4)%1,p=PS([[100,2],[100,52]],u);s+=`<circle cx="${dfx(p[0])}" cy="${dfx(p[1])}" r="2" style="fill:${XC};stroke:none"/>`}
+ s+=TT(10,36,'1')+TT(190,36,'3')+TT(112,12,'2');
+ return{s,cap:'Hava daralan boğazda hızlanır, yan porttan hava emer: 2 portunda vakum oluşur'}}
+D_(['Vakum jeneratörü (ejektör)'],ejD);
+function cupD(t){const q=t%10,cy=q<2?dlp(34,64,deo(q/2)):q<3?64:q<5?dlp(64,34,deo((q-3)/2)):q<6?34:q<7?34:q<7.6?dlp(34,64,deo((q-7)/.6)):64,vac=q>=2&&q<7,hold=q>=3&&q<7,oy=hold?cy+16:78;
+ let s=BX(60,86,80,14,'var(--bg)')+BX(80,oy,40,Math.min(16,98-oy>0?16:16))+PIP([[100,0],[100,cy-4]],8)+`<path d="M78 ${cy+14} Q100 ${cy-18} 122 ${cy+14} Z" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
+ if(vac)s+=FL([[100,cy-4],[100,0]],t,{n:3,sp:.6,w:0,pipe:0,col:XC})
+ return{s,cap:q<2?'Vantuz parçaya iner':q<3?'Vakum açılır: iç basınç düşer':hold?'Dış hava basıncı parçayı vantuza bastırır: parça kalkar':q<7.6?'Vakum kesilir: parça bırakılır':'Parça bırakıldı'}}
+D_(['Vantuz'],cupD);
+function semiD(t){const th=170-160*(.5+.5*Math.sin(t*1.1)),a=th*Math.PI/180,cx=100,cy=84,R=72,dirP=Math.cos(t*1.1)>0;
+ let s=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy} Z" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
+ const sec=(a1,a2,col,op)=>`<path d="M${cx} ${cy} L${cx+R*Math.cos(a1)} ${cy-R*Math.sin(a1)} A${R} ${R} 0 0 ${a2>a1?0:1} ${cx+R*Math.cos(a2)} ${cy-R*Math.sin(a2)} Z" style="fill:${col};opacity:${op};stroke:none"/>`;
+ s+=sec(a,Math.PI-.05,OC,dirP?.3:.0)+sec(.05,a,OC,dirP?0:.3);
+ s+=LN(cx,cy,cx+(R-2)*Math.cos(a),cy-(R-2)*Math.sin(a),6)+`<circle cx="${cx}" cy="${cy}" r="8" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/>`+FL(dirP?[[40,0],[40,40]]:[[160,0],[160,40]],t,{n:3,sp:.6,w:3})+FL(dirP?[[160,40],[160,0]]:[[40,40],[40,0]],t,{n:3,sp:.6,w:3,col:XC})+TT(40,12,'A')+TT(160,12,'B');
+ return{s,cap:dirP?'A portuna hava: kanat saat yönünün tersine döner':'B portuna hava: kanat geri döner'}}
+D_(['Yarım dönel aktüatör'],semiD);
+function motD(t){const rot=t*2.2,H=[100,55],R=[100,65],Rr=40;let s=`<circle cx="${H[0]}" cy="${H[1]}" r="${Rr}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
+ for(let i=0;i<4;i++){const f=rot+i*Math.PI/2,dx=Math.cos(f),dy=Math.sin(f),b=(R[0]-H[0])*dx+(R[1]-H[1])*dy,cc=(R[0]-H[0])**2+(R[1]-H[1])**2-Rr*Rr,d=-b+Math.sqrt(b*b-cc);s+=LN(R[0]+dx*12,R[1]+dy*12,R[0]+dx*d,R[1]+dy*d,3)}
+ s+=`<circle cx="${R[0]}" cy="${R[1]}" r="13" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/><circle cx="${R[0]}" cy="${R[1]}" r="3" style="fill:var(--ink);stroke:none"/>`+FL([[0,20],[70,20],[78,34]],t,{n:3,sp:.6,w:3})+FL([[122,76],[132,92],[200,92]],t,{n:3,sp:.6,w:3,col:XC})+TT(14,12,'1')+TT(190,86,'3');
+ return{s,cap:'Basınçlı hava kanatlara çarparak rotoru sürekli döndürür; hız yükle ve debiyle değişir'}}
+D_(['Pnömatik motor'],motD);
+function demoOf(c){const o=S[c.k];if(!o)return null;if(o.v)return dmValve(c);if(o.cy)return dmCyl(c);
+ let d=DM[o.tr]||(o.tr.indexOf('FRL')===0?DM['FRL ünitesi (filtre-regülatör-yağlayıcı)']:null);if(!d)return null;
+ let vb=d.vb;if(!vb&&o.g){const g=o.g;vb=`-10 -10 ${g[1]+20} ${g[2]+20}`}return{vb,f:t=>d.fn(t,c)}}
+var demoRaf=0,demoCur=null,demoD=null,demoT0=0,demoLast=0,demoCap='';
+function demoFrame(ts){demoRaf=0;const el=document.getElementById('dm');if(!infoOn||!demoCur||!el||!comps.includes(demoCur)&&mode==='d'){return}
+ if(ts-demoLast>=30){demoLast=ts;const o=demoD.f((ts-demoT0)/1000);el.firstChild.innerHTML=o.s;if(o.cap!==demoCap){demoCap=o.cap;el.lastChild.textContent=o.cap}}
+ demoRaf=requestAnimationFrame(demoFrame)}
+function demoStart(c){demoCur=c;demoD=c?demoOf(c):null;demoCap='';const el=document.getElementById('dm');if(!el||!demoD){if(el)el.hidden=true;return}
+ el.firstChild.setAttribute('viewBox',demoD.vb);demoT0=performance.now();if(!demoRaf)demoRaf=requestAnimationFrame(demoFrame)}
+
 function info(){const el=$('info');let h='',c=null;
  if(mode==='d'){if(sel&&sel.t==='c')c=comps.find(x=>x.id===sel.id);
   else if(sel&&sel.t==='g'){const ms=comps.filter(x=>x.gr===sel.id),tg=tags();h=`<b>Grup · ${ms.length} eleman</b><br>${ms.map(m=>esc((tg[m.id]?tg[m.id]+' ':'')+T(S[m.k].tr))).join(', ')}<br>Birlikte taşınır, döner ve silinir. Soldaki Çöz düğmesi grubu ayırır.`}
@@ -1597,10 +1891,10 @@ function info(){const el=$('info');let h='',c=null;
  else c=lastv&&comps.includes(lastv)?lastv:null;
  if(c){h=infoC(c)||infoG(c);if(c.fe!=null&&FEI[c.fe])h+=feInfo(FEI[c.fe])}
  if(!h)h=helpT(mode);
- h='<button id="ix" class="ib" aria-label="Kapat">✕</button>'+h;
- if(info.h!==h){info.h=h;el.innerHTML=h}}
+ const dc=c&&demoOf(c);h='<button id="ix" class="ib" aria-label="Kapat">✕</button>'+(dc?`<div id="dm" data-k="${c.id}"><svg viewBox="0 0 200 110" aria-hidden="true"></svg><div class="dcap"></div></div>`:'')+h;
+ if(info.h!==h){info.h=h;el.innerHTML=h;demoStart(dc?c:null)}else if(dc&&infoOn&&!demoRaf)demoStart(c)}
 let infoOn=false;
-function setInfo(on){infoOn=on;const el=$('info');el.classList.toggle('open',on);$('bi').setAttribute('aria-pressed',on);if(on)el.style.top=(document.querySelector('header').getBoundingClientRect().bottom+6)+'px'}
+function setInfo(on){infoOn=on;if(on&&demoCur&&!demoRaf)demoStart(demoCur);const el=$('info');el.classList.toggle('open',on);$('bi').setAttribute('aria-pressed',on);if(on)el.style.top=(document.querySelector('header').getBoundingClientRect().bottom+6)+'px'}
 $('bi').onclick=()=>setInfo(!infoOn);$('info').addEventListener('click',e=>{if(e.target.closest('#ix'))setInfo(false)});
  const dsc=t=>t.split(' ').map(x=>{const m=x.match(/^(\d)(?:>(\d)|x)$/);return m[2]?`${m[1]}→${m[2]}`:`${m[1]} kapalı`}).join(', ');
 function infoC(c){let h='';
