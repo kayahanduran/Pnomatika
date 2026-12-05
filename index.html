@@ -194,17 +194,99 @@ body.run #lb .dm,body:not(.run) #lb .rm{display:none}
 .akbo em{font-style:normal;font-size:22px;color:var(--acc);font-weight:700}.akbo.lk em{font-size:12px;color:var(--mut)}
 .aku.akex{border:2px solid #b07800}.aku.akex .akun{background:#b07800;border-color:#b07800;color:#fff}
 .aku.akex .aklv{grid-template-columns:1fr}
+/* ===== Egzersiz ===== */
+#egb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:8px 0 0;border-radius:14px;background:var(--card);border:2px solid var(--acc);color:var(--ink)}
+#egb .akbi{width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none}#egb .akbi svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#egb b{display:block;font-size:15px}#egb small{display:block;font-size:12px;color:var(--mut)}
+#eg{position:fixed;inset:0;z-index:85;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#eg button{font:inherit}
+.egfl{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}.egfl>div{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.egch{flex:none;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;white-space:nowrap}.egch.on{background:var(--acc);border-color:var(--acc);color:#fff}.egch:disabled{opacity:.45}
+.egcd{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;box-sizing:border-box;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 10px;color:var(--ink)}
+.egcd.dn{border-color:#168a3c}.egcd b{font-size:16px}.egcd small{color:var(--mut);font-size:13px;line-height:1.4}
+.egcm{display:flex;align-items:center;gap:8px;width:100%}.egk{padding:3px 9px;border-radius:999px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em}
+.egkn{font-size:12px;color:var(--mut);flex:1}.egz{color:#b07800;font-size:13px;letter-spacing:1px}.egz i{font-style:normal;opacity:.25}
+.egst{font-size:12px;font-weight:700;color:#168a3c}.egst:empty{display:none}
+.egdt p{margin:0 0 12px;font-size:15px;line-height:1.5}.egdt .akrk p{margin:6px 0 0}.egdt ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5}.egdt .akrk{display:block}
+.egpr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.egpr>*{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:12px;text-align:center;line-height:1.25;color:var(--ink)}
+.egpr .aks{width:100%;height:54px}
+#egt{position:fixed;left:8px;right:8px;top:calc(62px + env(safe-area-inset-top,0px));z-index:26;max-width:640px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:72vh;overflow-y:auto}
+#egt button{font:inherit}
+.egtr{display:flex;gap:8px;padding:8px;align-items:stretch}
+.egtg{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;background:none;padding:2px 4px;color:var(--ink)}
+.egtg .egk{font-size:10px;padding:2px 7px}.egtg b{font-size:14px}.egtg small{font-size:12px;color:var(--mut);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.egtg[aria-expanded="true"] small{display:none}
+.egck{flex:none;min-width:96px;border-radius:12px;font-weight:700;background:var(--acc);border-color:var(--acc);color:#fff}
+.egtb{padding:0 12px 12px;font-size:14px;line-height:1.5}.egtb p{margin:0 0 8px}.egtb ul{margin:0 0 8px;padding-left:18px}
+.egsub{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 6px}
+.egip{background:var(--bg);border-radius:10px;padding:8px 10px}
+.egac{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.egac button{flex:1 1 auto;min-height:44px;border-radius:12px;padding:0 12px}.egac .p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#egr{position:fixed;left:0;right:0;bottom:0;z-index:88;display:flex;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.egrs{pointer-events:auto;width:100%;max-width:560px;max-height:75vh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:18px;border-top:4px solid;box-shadow:0 -6px 28px rgba(0,0,0,.28);padding:12px 14px 14px;animation:aku .22s ease-out}
+.egrs.ok{border-color:#168a3c}.egrs.no{border-color:var(--bad)}
+.egrh{display:flex;align-items:center;justify-content:space-between}.egrh b{font-size:19px}
+.egrs ul{list-style:none;margin:8px 0;padding:0}.egrs li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.egrs li:first-child{border-top:0}
+.egrs li i{font-style:normal;font-weight:800;width:18px;flex:none}.egrs li.ok i{color:#168a3c}.egrs li.no i{color:var(--bad)}
+.egrs li small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.egnd{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}.egnd p{margin:2px 0 8px}.egnd p:last-child{margin-bottom:0}
+.egtip{margin:6px 0 0;font-size:13px;color:var(--mut);line-height:1.45}
+body.egon #info{top:162px!important}body.egon #lb,body.egon #zb{top:164px!important}
+.egq{font-size:16px;line-height:1.55}.egkr{margin:0 0 14px;padding-left:18px;font-size:13px;color:var(--mut);line-height:1.5}
+.egin{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;font-weight:600;font-size:14px}
+.egiw{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+.egin.ok .egiw{border-color:#168a3c}.egin.no .egiw{border-color:var(--bad)}
+.egiw input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:18px;padding:12px 0;color:var(--ink);outline:none}
+.egiw em{font-style:normal;color:var(--mut);font-size:14px}.egiw i{font-style:normal;font-weight:800;width:16px}.egin.ok i{color:#168a3c}.egin.no i{color:var(--bad)}
+.egsteps{margin:4px 0 10px;padding-left:20px;font-size:14px;line-height:1.6}
+#lmp{position:fixed;left:8px;right:8px;top:calc(62px + env(safe-area-inset-top,0px));z-index:27;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:14px}
+#lmp>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lmb{min-height:40px;padding:6px 12px;border-radius:10px;font:inherit;font-size:13px}.lmb.on{background:var(--acc);border-color:var(--acc);color:#fff}#lmp small{display:block;margin-top:6px;color:var(--mut)}
+body.egon #lmp{top:168px}
+.lmt{font-size:11px;font-weight:700;fill:#b45309}
+/* --- egzersiz arayüz düzeni v2 --- */
+#egt{display:flex;align-items:center;gap:8px;padding:6px;max-height:none;overflow:visible;top:calc(60px + env(safe-area-inset-top,0px))}
+#egt .egtg{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;gap:10px;min-height:46px;padding:2px 6px;border:0;background:none;text-align:left;color:var(--ink)}
+.egdot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.egtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.egtx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.egtx small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.egmore{flex:none;font-size:12px;font-weight:700;color:var(--acc);padding:5px 10px;border:1px solid var(--line);border-radius:999px}
+#egt .egck{flex:none;min-width:96px;min-height:46px;border-radius:12px;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#egs{position:fixed;inset:0;z-index:87;background:rgba(10,20,30,.28);display:flex;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px))}
+#egs[hidden]{display:none}
+.egrs.egsh{border-top:4px solid var(--acc);max-height:82vh}
+.egsh h3{margin:8px 0 6px;font-size:20px;line-height:1.25}.egsht{display:flex;align-items:center;gap:10px}
+.egsen{margin:0 0 10px;font-size:15px;line-height:1.5}
+.eghd{background:var(--bg);border-radius:12px;padding:10px 12px;margin:0 0 10px}.eghd b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.eghd p{margin:3px 0 0;font-size:15px;font-weight:600;line-height:1.45}
+.egkr{margin:0 0 6px;padding-left:18px;font-size:13px;color:var(--mut);line-height:1.5}
+.egag{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.egag button{min-height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:13px}.egag b{font-size:17px;line-height:1}
+.egbig{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:14px;background:var(--acc);border-color:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:16px}
+.egrh .egsc{margin-left:auto;margin-right:10px;font-weight:800;font-size:14px;color:var(--mut)}.egpbar{margin:8px 0 2px}
+.egtps .egch{display:inline-flex;align-items:center;gap:6px}.egch small{opacity:.75;font-size:11px}.egch.on .egdot{box-shadow:0 0 0 2px #fff}
+.egfl>div:last-child{flex-wrap:wrap;overflow:visible}
+.egsec{display:flex;align-items:center;gap:10px;margin:18px 2px 8px}.egsec>div{flex:1;min-width:0}.egsec b{display:block;font-size:15px}.egsec small{display:block;font-size:12px;color:var(--mut)}.egsec em{font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}
+#eg .egcd{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;margin:0 0 8px}
+.egct{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.egct b{font-size:15px}.egct small{font-size:13px;color:var(--mut);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.egmeta{font-size:11.5px;color:var(--mut)}.egip2{color:#b45309;font-weight:700}
+.egcr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.egok{min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#168a3c;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+#eg .egcd.dn{border-color:rgba(22,138,60,.45)}
+.egband{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:0 0 12px}.egband span:not(.egk){font-size:13px;color:var(--mut)}.egband em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#168a3c}
+.egcl{list-style:none;margin:0 0 12px;padding:0}.egcl li{position:relative;padding:6px 0 6px 24px;font-size:14px;line-height:1.4;border-top:1px solid var(--line)}.egcl li:first-child{border-top:0}.egcl li::before{content:'';position:absolute;left:4px;top:11px;width:10px;height:10px;border-radius:50%;border:2px solid var(--acc)}
+.egempty{color:var(--mut);text-align:center;margin:30px 0}.egfoot{color:var(--mut);font-size:12px;line-height:1.45;margin:16px 2px 0}
+body.egon #info{top:124px!important}body.egon #lb,body.egon #zb{top:126px!important}body.egon #lmp{top:122px}
+.egsh .egkr{list-style:disc;padding-left:18px;margin:0 0 4px}.egsh .egkr li{display:list-item;border:0;padding:2px 0;font-size:13px;color:var(--mut)}
+.egz{display:inline-flex;align-items:center;gap:5px;color:var(--ink);letter-spacing:0;font-size:12px;font-weight:700}.egz svg{width:30px;height:19px;display:block}.egz>span{color:var(--mut)}
+.egch .egz svg{width:24px;height:15px}.egch.on .egz,.egch.on .egz>span{color:#fff}
+.egdt .eghd{background:var(--card);border:1px solid var(--line)}
 </style></head><body>
 <header><div class="top"><button id="bmenu" class="ib" aria-label="Menü">☰</button><b id="pn">Devre</b><div class="seg"><button id="md" aria-pressed="true">Tasarım</button><button id="mr" aria-pressed="false">Uygulama</button></div><button id="bi" class="ib" aria-label="Bilgi" aria-pressed="false">ⓘ</button></div></header>
 <div id="info"></div><svg id="cv"></svg>
 <div id="lb"><button id="bm" class="dm" aria-pressed="false" aria-label="Çoklu seçim"><i>☑</i><span>Çoklu</span></button><button id="bk" class="dm" aria-pressed="false" aria-label="Alan seçimi"><i>⬚</i><span>Alan</span></button><button id="bg" class="dm" disabled aria-label="Gruplandır"><i>▣</i><span>Grupla</span></button><button id="bu" class="dm" disabled aria-label="Grubu çöz"><i>▢</i><span>Çöz</span></button><button id="bs" class="dm" aria-label="Akıllı güzergah"><i>⤳</i><span>Rota</span></button><button id="bsc" class="dm" disabled aria-label="Akıllı bağla"><i><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true" style="display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="4" cy="5" r="2.4"/><circle cx="16" cy="15" r="2.4"/><path d="M6.4 5H10V15h3.6"/></svg></i><span>Bağla</span></button><button id="bl" class="rm" aria-pressed="false" aria-label="Mandal modu"><i>◉</i><span>Mandal</span></button><button id="bh" class="rm" aria-pressed="false" aria-label="Tüm valflere hava"><i>≋</i><span>Hava yok</span></button><button id="brec" class="rm" aria-pressed="false" aria-label="Videoya kaydet"><i>●</i><span>Kaydet</span></button><button id="bq" class="rm" aria-label="Başa al"><i>↺</i><span>Başa al</span></button></div>
 <div id="dr" hidden><div id="drb"></div><aside id="drp"><div class="dh"><b>Pnomatika</b><button id="dx" class="ib" aria-label="Kapat">✕</button></div>
-<button id="akb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span><span><b>Akademi</b><small>Sembolleri oyunla öğren</small></span></button><details class="dsec" open><summary>Öğren</summary><div id="lsl"></div></details><h4>Projelerim</h4><button id="pnew" class="wide p">＋ Yeni proje</button><button id="fnew" class="wide">＋ Yeni klasör</button><div id="plist"></div>
+<button id="akb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span><span><b>Akademi</b><small>Sembolleri oyunla öğren</small></span></button><button id="egb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg></span><span><b>Egzersiz</b><small>Devrede çöz, simülatör kontrol etsin</small></span></button><details class="dsec" open><summary>Öğren</summary><div id="lsl"></div></details><h4>Projelerim</h4><button id="pnew" class="wide p">＋ Yeni proje</button><button id="fnew" class="wide">＋ Yeni klasör</button><div id="plist"></div>
 <details class="dsec"><summary>Araçlar</summary><div class="chips"><button id="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span>Örnek devre (yeni projede aç)</span></button><button id="be"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V6M4 10l4-4 4 4M16 4v14M12 14l4 4 4-4"/></svg><span>Dışa / içe aktar</span></button><button id="bc" class="dng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Devreyi temizle</span></button></div></details><div id="dft"><button id="bst" class="ib" type="button" aria-label="Ayarlar">⚙</button></div></aside></div><div id="ar" hidden><div><b id="art"></b><pre id="arb"></pre><button id="aro" class="p">Tamam</button></div></div>
 <div id="sw" hidden><div id="swb"></div><div id="swp"><div class="swh"><b>Değiştir</b><button id="swx" type="button" class="ib" aria-label="Kapat">✕</button></div><p>Aynı türden bir eleman seç; bağlantılar korunur</p><div id="swg"></div></div></div>
-<div id="st" hidden><div id="stb"></div><div id="stp"><div class="swh"><b>Ayarlar</b><button id="stx" type="button" class="ib" aria-label="Kapat">✕</button></div><h4>Tema</h4><div id="thg"></div><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Hakkında</h4><p class="sv">Pnomatika · v43</p></div></div>
+<div id="st" hidden><div id="stb"></div><div id="stp"><div class="swh"><b>Ayarlar</b><button id="stx" type="button" class="ib" aria-label="Kapat">✕</button></div><h4>Tema</h4><div id="thg"></div><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Hakkında</h4><p class="sv">Pnomatika · v44</p></div></div>
 <div id="trg"></div><button id="pbar" type="button" aria-label="Paleti gizle veya göster">Paleti gizle</button><section id="pal"><div id="prow" hidden><input id="ps" type="search" placeholder="Ara: 5/2, silindir, filtre, DSBC…" enterkeyhint="search" aria-label="Eleman ara"><button id="pkb" type="button" aria-label="Klavyeyi gizle">Klavyeyi gizle</button><button id="psx" type="button" aria-label="Aramayı temizle ve kapat">✕</button></div><nav id="tabs"><button id="psb" aria-label="Ara">Ara</button><button id="pxb" aria-pressed="false" aria-label="Paleti büyüt / küçült">Geniş</button></nav><div id="sub"></div><div id="sub2"></div><div id="th"></div></section>
-<div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button><button id="bchk" class="dm" aria-label="Devre kontrolü">✔</button><button id="bun" class="dm" aria-label="Geri al" disabled>↶</button><button id="bre" class="dm" aria-label="Yinele" disabled>↷</button></div><div id="toast"></div><div id="ak" hidden></div><div id="ck" hidden><div id="ckb"></div><div id="ckp"><div class="swh"><b>Devre kontrolü</b><button id="ckx" type="button" class="ib" aria-label="Kapat">✕</button></div><p id="cks"></p><div id="ckl"></div></div></div>
+<div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button><button id="bchk" class="dm" aria-label="Devre kontrolü">✔</button><button id="bun" class="dm" aria-label="Geri al" disabled>↶</button><button id="bre" class="dm" aria-label="Yinele" disabled>↷</button></div><div id="toast"></div><div id="ak" hidden></div><div id="eg" hidden></div><div id="egt" hidden></div><div id="egr" hidden></div><div id="egs" hidden></div><div id="lmp" hidden></div><div id="ck" hidden><div id="ckb"></div><div id="ckp"><div class="swh"><b>Devre kontrolü</b><button id="ckx" type="button" class="ib" aria-label="Kapat">✕</button></div><p id="cks"></p><div id="ckl"></div></div></div>
 <div id="vd" hidden><div><video id="vv" controls playsinline muted loop></video><p class="xr"><button id="vsh" class="p">Videoyu paylaş / kaydet</button></p><button id="vcl">Kapat</button></div></div>
 <div id="io" hidden><div><img id="xpv" alt=""><p id="xst" style="margin:6px 0;color:var(--mut)"></p><p class="xr"><button id="xpng" class="p" disabled>Resim olarak paylaş / kaydet</button><button id="xpdf" class="p" disabled>PDF olarak paylaş / kaydet</button></p><details id="xd"><summary>Devre verisi (yedek / içe aktar)</summary><textarea id="ta"></textarea><p style="margin:8px 0 0"><button id="imp">İçe aktar</button></p></details><p style="margin:10px 0 0"><button id="cls">Kapat</button></p></div></div>
 <script id="i18n" type="text/plain">
@@ -1053,7 +1135,8 @@ function valve(s){
  o+=`<g transform="translate(${x0},0) scale(-1,1)">${q}</g>`;
  q='';off=0;s.R.forEach(k=>{q+=`<g transform="translate(${off},0)">${OP[k]()}</g>`;off+=W[k]});
  o+=`<g transform="translate(${x0+nb*40},0)">${q}</g>`;
- return['<g class="vs">'+o+'</g>'+po,Wd,92,pts]}
+ const n4=+s.n[0]>=4;let pp='';if(s.L.includes('pilot')){const lb=n4?'14':'12';pts.push([2,44,lb,'pl']);pp+=l(2,44,8,44)+tx(5,38,lb)}if(s.R.includes('pilot')){const lb=n4?'12':'10';pts.push([Wd-2,44,lb,'pr']);pp+=l(Wd-8,44,Wd-2,44)+tx(Wd-5,38,lb)}
+ return['<g class="vs">'+o+'</g>'+po+pp,Wd,92,pts]}
 const P={nc22:['1>2','1x 2x'],no22:['1x 2x','1>2'],nc32:['1>2 3x','1x 2>3'],no32:['1x 2>3','1>2 3x'],v52:['1>4 2>3','1>2 4>5'],
 c53:['1>4 2>3','1x 2x 3x 4x 5x','1>2 4>5'],e53:['1>4 2>3','1x 2>3 4>5','1>2 4>5'],p53:['1>4 2>3','1>2 1>4 3x 5x','1>2 4>5'],c33:['1>2 3x','1x 2x 3x','1x 2>3'],v42:['1>4 2>3','1>2 4>3'],c43:['1>4 2>3','1x 2x 3x 4x','1>2 4>3'],e43:['1>4 2>3','1x 2>3 4>3','1>2 4>3'],p43:['1>4 2>3','1>2 1>4 3x','1>2 4>3']};
 const V=(n,pos,L,R,tr,en,nm=1)=>({c:'valve',tr,en,g:valve({n,pos,L,R,normal:nm}),v:{n,pos,L,R,nm}});
@@ -1580,7 +1663,7 @@ const ix=t=>S.findIndex(s=>s.tr===t);
 $('bx').onclick=()=>{pjWrite();curP=pjNew(T('Örnek devre'));LS.s('pnomatik.aktif',curP);pjLast='';closeDr();comps=[];wires=[];nid=1;pend=sel=null;msel.clear();
  const sr=add(ix('Ana hava (basınç kaynağı)'),-120,-10),a=add(ix('FRL ünitesi (filtre-regülatör-yağlayıcı)'),20,20),v=add(ix('5/2, solenoid, yaylı'),20,160),y=add(ix('Çift etkili silindir'),300,160);
  link([sr.id,0],[a.id,0]);link([a.id,1],[v.id,0]);link([v.id,3],[y.id,0]);link([v.id,1],[y.id,1]);sel=null;pjName();draw();fitAll()};
-const ser=()=>JSON.stringify({comps:comps.map(c=>({n:S[c.k].tr,x:c.x,y:c.y,r:c.r||0,m:c.m,kf:c.kf,bar:c.bar,set:c.set,rv:c.rv,pl:c.pl,id:c.id,gr:c.gr,fe:c.fe})),wires});
+const ser=()=>JSON.stringify({comps:comps.map(c=>({n:S[c.k].tr,x:c.x,y:c.y,r:c.r||0,m:c.m,kf:c.kf,bar:c.bar,set:c.set,rv:c.rv,pl:c.pl,id:c.id,gr:c.gr,fe:c.fe,lm:c.lm})),wires});
 $('be').onclick=()=>{$('ta').value=ser();$('xd').open=false;$('io').hidden=false;closeDr();expPrep()};
 let XP=null;
 function exSvg(fx){if(!comps.length)return null;const tg=tags(),m=34,hd=44;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
@@ -1671,11 +1754,11 @@ $('vsh').onclick=()=>{if(VID)xShare(VID.b,VID.n+'.'+VID.ext,'video/'+VID.ext)};
 $('xpng').onclick=()=>{if(XP)xShare(XP.png,XP.nm+'.png','image/png')};
 $('xpdf').onclick=()=>{if(XP)xShare(XP.pdf,XP.nm+'.pdf','application/pdf')};
 $('cls').onclick=()=>$('io').hidden=true;
-const loadD=d=>{comps=d.comps.map(c=>({id:c.id,k:ix(c.n),x:c.x,y:c.y,r:c.r||0,m:c.m,kf:c.kf,bar:c.bar,set:c.set,rv:c.rv,pl:c.pl,gr:c.gr,fe:c.fe})).filter(c=>c.k>=0);comps.forEach(c=>{const v=S[c.k].v;if(v)c.ep=v.nm});wires=d.wires;nid=1+Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id));sel=pend=null;msel.clear()};
+const loadD=d=>{comps=d.comps.map(c=>({id:c.id,k:ix(c.n),x:c.x,y:c.y,r:c.r||0,m:c.m,kf:c.kf,bar:c.bar,set:c.set,rv:c.rv,pl:c.pl,gr:c.gr,fe:c.fe,lm:c.lm})).filter(c=>c.k>=0);comps.forEach(c=>{const v=S[c.k].v;if(v)c.ep=v.nm});wires=d.wires;nid=1+Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id));sel=pend=null;msel.clear()};
 $('imp').onclick=()=>{try{loadD(JSON.parse($('ta').value));$('io').hidden=true;draw()}catch(_){$('ta').value='Geçersiz veri'}};
 const OPN={push:'Buton',estop:'Acil durdurma',lever:'Kol',pedal:'Pedal',roller:'Makara',sol:'Solenoid',pilot:'Pilot',psol:'Pilot solenoid',manual:'Manuel'};
 const vacts=(v,s)=>(s==='l'?v.L:v.R).filter(o=>o!=='spring'),vspr=v=>[...v.L,...v.R].includes('spring'),two=v=>vacts(v,'l').length&&vacts(v,'r').length;
-function vpos(c){const v=S[c.k].v,nb=v.pos.length,st=c.st||{};
+function vpos(c){const v=S[c.k].v,nb=v.pos.length,s0=c.st||{},pq=c.pst||{},st={l:s0.l||pq.l,r:s0.r||pq.r};
  if(vspr(v))return st.l&&!st.r?0:st.r&&!st.l?nb-1:v.nm;
  if(two(v))return c.mem??v.nm;
  return st.l?0:v.nm}
@@ -1692,6 +1775,7 @@ function trg(){const B=$('trg'),tg=tags(),it=[];let sl=null,msg='',pl=null;if(pl
     it.push({c:c.id,s,on,lb:tg[c.id]+(two(v)?(s==='l'?' ◀ ':' ▶ '):' ')+OPN[a[a.length-1]]+(a.includes('estop')?(on?' KİLİTLİ · serbest bırak (çevir)':' (bas: kilitlenir)'):sp?(latch?' (mandal)':' (basılı tut)'):bi?' (darbe)':' (mandal)')})})}
   else if(t==='src')sl={c:c.id,tg:tg[c.id],lb:'basınç',v:c.bar??6,mn:0,mx:10,st:.5,u:' bar'};
   else if(t==='reg'||t==='rel')sl={c:c.id,tg:tg[c.id],lb:t==='rel'?'açma basıncı':'çıkış basıncı',v:dset(c),mn:0,mx:10,st:.5,u:' bar',rv:t==='reg'?!!c.rv:null};
+  else if(t==='td')sl={c:c.id,tg:tg[c.id]||'T',lb:'gecikme',v:c.set??3,mn:.5,mx:10,st:.5,u:' s'};
   else if(t==='thr'||t==='tc')sl={c:c.id,tg:tg[c.id],lb:'açıklık',v:Math.round((c.kf??.35)*100),mn:5,mx:100,st:5,u:'%'};
   }
  else if(mode==='r')msg='';
@@ -1699,9 +1783,9 @@ function trg(){const B=$('trg'),tg=tags(),it=[];let sl=null,msg='',pl=null;if(pl
  if(trg.key!==key){trg.key=key;B.innerHTML=pl?`<span>${pl.tg} ${T('Körleme')}</span>`+pl.ports.map(x=>`<button class="tc plb${x.on?' on':''}" data-c="${pl.c}" data-s="pl" data-i="${x.i}">${x.lb}</button>`).join('')+`<button class="tc plk" data-s="plok">✓ ${T('Tamam')}</button><button class="tc plk" data-s="plcx">✕ ${T('İptal')}</button>`:sl?`<span>${sl.tg} ${T(sl.lb)}</span><input type="range" min="${sl.mn}" max="${sl.mx}" step="${sl.st}" value="${sl.v}" data-c="${sl.c}"><b class="kv">${sl.v}${sl.u}</b>${sl.rv!=null?`<button class="tc rvb${sl.rv?' on':''}" data-c="${sl.c}" data-s="rv">${sl.rv?'Geri akış: açık':'Geri akış: kapalı'}</button>`:''}`:it.length?it.map(x=>`<button class="tc${x.on?' on':''}" data-c="${x.c}" data-s="${x.s}">${x.lb}</button>`).join(''):msg;B.classList.toggle('off',!pl&&!sl&&!it.length&&!msg)}
  else{if(pl)[...B.querySelectorAll('.plb')].forEach((b,i)=>b.classList.toggle('on',!!(pl.ports[i]&&pl.ports[i].on)));else [...B.querySelectorAll('.tc')].forEach((b,i)=>b.classList.toggle('on',!!(it[i]&&it[i].on)));if(sl){const r=B.querySelector('input'),k=B.querySelector('.kv');if(r&&document.activeElement!==r&&+r.value!==sl.v)r.value=sl.v;if(k)k.textContent=sl.v+sl.u}}}
 $('trg').addEventListener('pointerdown',e=>{const b=e.target.closest('.tc');if(!b)return;e.preventDefault();const cc=comps.find(x=>x.id===+b.dataset.c);if(b.dataset.s==='plok'){plm=null;draw();return}if(b.dataset.s==='plcx'){const pc=plm&&comps.find(x=>x.id===plm.id);if(pc){if(plm.snap.length)pc.pl=plm.snap.slice();else delete pc.pl;toast('Körleme iptal edildi')}plm=null;draw();return}if(b.dataset.s==='pl'){if(cc)togglePlug(cc,+b.dataset.i);return}if(b.dataset.s==='rv'){if(cc){cc.rv=!cc.rv;draw()}return}press(cc,b.dataset.s,e.pointerId)});
-$('trg').addEventListener('input',e=>{const r=e.target;if(r.type!=='range')return;const c=comps.find(x=>x.id===+r.dataset.c);if(!c)return;if(AUX[S[c.k].tr]==='src')c.bar=+r.value;else if(AUX[S[c.k].tr]==='reg'||AUX[S[c.k].tr]==='rel')c.set=+r.value;else c.kf=r.value/100;draw()});
+$('trg').addEventListener('input',e=>{const r=e.target;if(r.type!=='range')return;const c=comps.find(x=>x.id===+r.dataset.c);if(!c)return;if(AUX[S[c.k].tr]==='src')c.bar=+r.value;else if(['reg','rel','td'].includes(AUX[S[c.k].tr]))c.set=+r.value;else c.kf=r.value/100;draw()});
 addEventListener('pointerup',e=>release(e.pointerId));addEventListener('pointercancel',e=>release(e.pointerId));
-const AUX={'Çekvalf (yaysız)':'chk','Pilot kumandalı çekvalf':'pck','Kısma valfi (ayarlı)':'thr','Tek yönlü hız kontrol':'tc','Hızlı egzoz valfi':'qe','Çift yönlü valf (OR)':'or','İki basınç valfi (AND)':'and','Susturucu':'sil','T rakor':'jn','Çapraz (4 yollu) rakor':'jn','Manifold (4 çıkışlı)':'jn','Ana hava (basınç kaynağı)':'src','Filtre, manuel tahliyeli':'pass','Filtre, otomatik tahliyeli':'pass','Yağlayıcı':'pass','Regülatör (ayarlı, tahliyeli)':'reg','Basınç regülatörü, tahliyeli (hat tipi)':'reg','Basınç regülatörü + manometre (hat tipi)':'reg','FRL ünitesi (filtre-regülatör-yağlayıcı)':'reg','Emniyet valfi (ayarlı)':'rel','Hava tankı':'pass'};
+const AUX={'Çekvalf (yaysız)':'chk','Pilot kumandalı çekvalf':'pck','Kısma valfi (ayarlı)':'thr','Tek yönlü hız kontrol':'tc','Hızlı egzoz valfi':'qe','Çift yönlü valf (OR)':'or','İki basınç valfi (AND)':'and','Susturucu':'sil','T rakor':'jn','Çapraz (4 yollu) rakor':'jn','Manifold (4 çıkışlı)':'jn','Ana hava (basınç kaynağı)':'src','Filtre, manuel tahliyeli':'pass','Filtre, otomatik tahliyeli':'pass','Yağlayıcı':'pass','Regülatör (ayarlı, tahliyeli)':'reg','Basınç regülatörü, tahliyeli (hat tipi)':'reg','Basınç regülatörü + manometre (hat tipi)':'reg','FRL ünitesi (filtre-regülatör-yağlayıcı)':'reg','Emniyet valfi (ayarlı)':'rel','Hava tankı':'pass','Zaman gecikme valfi':'td'};
 function dset(c){const t=S[c.k].tr;return c.set??(t.startsWith('FRL')?6:AUX[t]==='rel'?7:4)}
 const KS=[.15,.35,.6,1];let NS=new Map(),TM=new Map(),ADJ=new Map(),NP=new Map();
 function recalc(){
@@ -1719,6 +1803,7 @@ function recalc(){
   else if(t==='rel')rels.push([n(0),c]);
   else if(t==='jn'){const k=s.g[3].length;for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)bi(n(i),n(j))}
   else if(t==='sil')exh.push(n(0));
+  else if(t==='td'){if(c.on)bi(n(0),n(1));else exh.push(n(1))}
   else if(t==='src'){sup.push(n(0));srcs.push([n(0),c.bar??6])}
   else if(t==='pck')cond.push([t,c]);
   else if(t==='qe'||t==='or'||t==='and'){if(t==='qe')exh.push(n(2));cond.push([t,c])}});
@@ -1750,7 +1835,7 @@ function recalc(){
   const q=i=>i<0||!wired.has(nk(c,i))?'E':(ns.get(nk(c,i))||'T'),fc=i=>{if(i<0||!wired.has(nk(c,i)))return 1;const k=nk(c,i),z=ns.get(k);return z==='P'?(bP.get(k)??1):z==='E'?(bE.get(k)??1):1};
   c.qa=q(A);c.qb=q(B);c.ra=A>=0&&wired.has(nk(c,A))?rcap(nk(c,A)):99;c.rb=B>=0&&wired.has(nk(c,B))?rcap(nk(c,B)):99;c.ba=A>=0?(NP.get(nk(c,A))||0):0;c.bb=B>=0?(NP.get(nk(c,B))||0):0;c.fa=fc(A);c.fb=fc(B);c.wK=K>=0&&wired.has(nk(c,K));c.qk=K>=0&&c.wK?(ns.get(nk(c,K))||'T'):'E';c.nA=nk(c,A);c.nB=nk(c,B);c.wA=A>=0&&wired.has(c.nA);c.wB=B>=0&&wired.has(c.nB)})}
 let lt=performance.now();
-(function loop(n){const dt=Math.max(0,Math.min(.05,(n-lt)/1000));lt=n;let mv=false;
+(function loop(n){const dt=Math.max(0,Math.min(.05,(n-lt)/1000));lt=n;let mv=false;if(mode==='r'&&typeof autoAct==='function'&&autoAct(dt))mv=true;
  if(mode==='r')comps.forEach(c=>{const vv=S[c.k].v;if(vv){const tgt=(vv.nm-vpos(c))*40,x=c.vx??tgt;if(Math.abs(tgt-x)>.5){c.vx=x+Math.sign(tgt-x)*Math.min(Math.abs(tgt-x),dt*360);mv=true}else c.vx=tgt;const e=Math.max(0,Math.min(vv.pos.length-1,Math.round(vv.nm-c.vx/40)));if(c.ep!==e){c.ep=e;mv=true}return}if(S[c.k].cy&&cylStep(c,dt))mv=true});
  if(mv)draw();requestAnimationFrame(loop)})(lt);
 const cb=c=>{const g=S[c.k].g,r=((c.r||0)/90)%2,w=r?g[2]:g[1],h=r?g[1]:g[2],cx=c.x+g[1]/2,cy=c.y+g[2]/2;return[cx-w/2-2,cy-h/2-2,cx+w/2+2,cy+h/2+2]};
@@ -1827,7 +1912,7 @@ function press(c,s,pid){const v=S[c.k].v;if(!v)return;lastv=c;c.st=c.st||{l:fals
  else c.st.l=!c.st.l;
  draw()}
 function release(pid){const h=held.get(pid);if(!h)return;held.delete(pid);h[0].st[h[1]]=false;draw()}
-function resetSim(){held.clear();TM.clear();comps.forEach(c=>{c.st={l:false,r:false};c.mem=undefined;c.vx=undefined;c.t=undefined;c.tg=null;c.pA=undefined;c.pB=undefined;c.mvg=0;const v=S[c.k].v;if(v)c.ep=v.nm})}
+function resetSim(){held.clear();TM.clear();comps.forEach(c=>{c.pst=null;c.tq=0;c.on=false;c.st={l:false,r:false};c.mem=undefined;c.vx=undefined;c.t=undefined;c.tg=null;c.pA=undefined;c.pB=undefined;c.mvg=0;const v=S[c.k].v;if(v)c.ep=v.nm})}
 const opr=c=>{const v=S[c.k].v,lw=v.L.reduce((a,k)=>a+W[k],0),rw=v.R.reduce((a,k)=>a+W[k],0),nb=v.pos.length,sx=c.vx??(v.nm-vpos(c))*40;let h='';
  [['l',8,lw],['r',8+lw+nb*40,rw]].forEach(([s,x,w])=>{if(!w||!vacts(v,s).length)return;const on=vspr(v)&&!!(c.st&&c.st[s]);h+=`<rect class="opr${on?' on':''}" x="${x-2}" y="26" width="${w+4}" height="36" data-c="${c.id}" data-s="${s}" data-op="1"/>`});
  return `<g transform="translate(${sx},0)">${h}</g>`};
@@ -1885,7 +1970,7 @@ const H1=`<b>Tasarım modu</b><ul><li>Alttaki paletten bir sembolü <b>yukarı, 
 const H2=`<b>Uygulama modu</b><ul><li>Valfin <b>sol veya sağ kumanda elemanına</b> (solenoid, buton, pilot…) doğrudan dokun, valf konum değiştirir.</li><li>Yaylı valfler elini çekince geri döner, mandallılar konumunda kalır. Sol kenardaki <b>Mandal</b> açıksa tetikler basılı kalır; <b>Başa al</b> simülasyonu sıfırlar.</li><li>Ana hava, regülatör, emniyet valfi ve kısma elemanlarına dokununca ayar çubuğu çıkar.</li><li>Turuncu hat basınçlı, kesikli turuncu sıkışmış basınç, gri egzozdur. Valfler Ana havaya bağlıysa hava alır; sol kenardaki <b>Hava</b> düğmesini açarsan beslemesi olmayan tüm valflere 6 bar hava verilir (Ana hava çizmeye gerek kalmaz).</li><li>Bir elemanı seçip ⓘ'ye basarsan bilgisi gelir.</li></ul>`;
 const INFO={
 'Basınç anahtarı':'Hat basıncı ayarlanan değere ulaşınca elektrik kontağını değiştirir. Bu uygulamada yalnızca şema sembolüdür, simülasyonda işlev görmez.',
-'Zaman gecikme valfi':'Ayarlı kısma ve hava tankı ile pilot sinyalini geciktirir, sonra 3/2 valfi çevirir. Bu uygulamada yalnızca şema sembolüdür.',
+'Zaman gecikme valfi':'Girişine (1) sinyal gelince ayarlanan süre kadar bekler, sonra çıkışına (2) havayı verir. Sinyal kesilince çıkış hemen boşalır. Süreyi elemanı seçip kaydırıcıyla ayarla.',
 'Basınç sıralama valfi':'Pilot basınç ayar değerine ulaşınca geçişi açar; sıralı işlemlerde kullanılır. Bu uygulamada yalnızca şema sembolüdür.',
 'Vakum jeneratörü (ejektör)':'Basınçlı havayı venturi ile vakuma çevirir: 1 besleme, 2 vakum, 3 egzoz. Bu uygulamada yalnızca şema sembolüdür.',
 'Vantuz':'Vakumla parçayı tutar. Bu uygulamada yalnızca şema sembolüdür.',
@@ -2540,6 +2625,483 @@ $('ak').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b|
  if(a==='next'&&s.ans!=null){s.q.shift();s.ans=null;s.cut=null;if(!s.q.length)return akFinish(s.done===s.n);akDraw();$('ak').querySelector('.akq').scrollTop=0}});
 $('ak').addEventListener('scroll',e=>{if(akScr==='sec'&&e.target.classList&&e.target.classList.contains('akbd'))akDraw.top=e.target.scrollTop},true);
 $('akb').onclick=akOpenUI;
+
+/* ===== Otomasyon: pilot portları, makaralı valf, zaman gecikmesi ===== */
+let sqHead=false;
+const sqRS=v=>v.L.some(k=>k==='roller'||k==='idle')?'l':v.R.some(k=>k==='roller'||k==='idle')?'r':null;
+function autoAct(dt){let ch=false;
+ comps.forEach(c=>{const s=S[c.k],v=s.v;
+  if(v){const P=s.g[3];let L=false,R=false,has=false;
+   P.forEach((p,i)=>{if(p[3]){has=true;const on=NS.get(c.id+':'+i)==='P';if(p[3]==='pl')L=L||on;else R=R||on}});
+   if(c.lm){const sd=sqRS(v),y=comps.find(x=>x.id===c.lm.y);if(sd&&y&&S[y.k].cy){has=true;const t=y.t??(S[y.k].cy.sp==='out'?1:0),on=c.lm.e?t>=.97:t<=.03;if(sd==='l')L=L||on;else R=R||on}}
+   if(!has)return;const o=c.pst||{l:false,r:false};
+   if(o.l!==L||o.r!==R){c.pst={l:L,r:R};ch=true;if(two(v)){if(L&&!R)c.mem=0;else if(R&&!L)c.mem=v.pos.length-1}}}
+  else if(AUX[s.tr]==='td'){const on=NS.get(c.id+':0')==='P';if(on){c.tq=(c.tq||0)+dt;if(!c.on&&c.tq>=(c.set??3)-1e-9){c.on=true;ch=true}}else if(c.tq||c.on){c.tq=0;if(c.on){c.on=false;ch=true}}}});
+ return ch}
+const sqTiming=()=>comps.some(c=>AUX[S[c.k].tr]==='td'&&c.tq>0&&!c.on);
+{const _rc=recalc;recalc=function(){_rc();if(sqHead){for(let k=0;k<6&&autoAct(0);k++){comps.forEach(c=>{if(S[c.k].v)c.ep=vpos(c)});_rc()}}}}
+{const _ck=chkRun;chkRun=function(){sqHead=true;try{return _ck()}finally{sqHead=false}}}
+/* makara bağlama paneli ve etiketleri */
+function lmUpd(){const el=$('lmp');if(!el)return;const c=mode==='d'&&sel&&sel.t==='c'?comps.find(x=>x.id===sel.id):null,v=c&&S[c.k].v;
+ if(!v||!sqRS(v)){el.hidden=true;return}
+ const tg=tags(),ys=comps.filter(x=>S[x.k].cy);
+ let h=`<b>${esc(tg[c.id]||'')} ${T('makarasını kim tetiklesin?')}</b><div>`;
+ ys.forEach(y=>[1,0].forEach(e=>{const on=c.lm&&c.lm.y===y.id&&c.lm.e===e;h+=`<button class="lmb${on?' on':''}" data-y="${y.id}" data-e="${e}">${esc(tg[y.id]||'')} ${e?T('ileri ucu'):T('geri ucu')}</button>`}));
+ h+=`<button class="lmb${c.lm?'':' on'}" data-y="0">${T('Bağlı değil')}</button></div>`;if(!ys.length)h+=`<small>${T('Devrede silindir yok')}</small>`;
+ if(el.dataset.k!==h){el.innerHTML=h;el.dataset.k=h}el.hidden=false}
+function lmLabels(){const tg=tags(),NSv='http://www.w3.org/2000/svg';comps.forEach(c=>{if(!c.lm)return;const v=S[c.k].v,y=comps.find(x=>x.id===c.lm.y);if(!v||!y)return;const g=S[c.k].g,sd=sqRS(v),t=document.createElementNS(NSv,'text');
+ t.setAttribute('x',c.x+(sd==='l'?14:g[1]-14));t.setAttribute('y',c.y+20);t.setAttribute('text-anchor','middle');t.setAttribute('class','lmt');t.textContent=(tg[y.id]||'')+(c.lm.e?'+':'−');svg.appendChild(t)})}
+{const _d=draw;draw=function(){_d();try{lmUpd();lmLabels()}catch(_){}}}
+$('lmp').addEventListener('click',e=>{const b=e.target.closest('.lmb');if(!b)return;const c=sel&&comps.find(x=>x.id===sel.id);if(!c)return;const y=+b.dataset.y;if(!y)delete c.lm;else c.lm={y,e:+b.dataset.e};toast(y?T('Makara bağlandı'):T('Makara bağlantısı kaldırıldı'));draw()});
+
+/* ===== Egzersiz: serbest egzersiz kütüphanesi (Tamamla) ===== */
+const EG_K='pnomatika.egzersiz',EG_C='pnomatika.egzersiz.c.';
+function egLoad(){const d={s:{},v:{},h:{}};try{return Object.assign(d,JSON.parse(LS.g(EG_K)||'{}'))}catch(_){return d}}
+let EGD=egLoad(),EG=null,egF={tp:'all',zr:0,du:'all'},egScr='lib',egSel=null;
+const egSave=()=>LS.s(EG_K,JSON.stringify(EGD));
+const egA=(n,x,y,r)=>{const c=add(ix(n),x,y);if(r)c.r=r;return c};
+const egP=(c,lb)=>{const P=S[c.k].g[3];return lb.includes('#')?+lb.split('#')[1]:P.findIndex(p=>p[2]===lb)};
+const egL=(a,pa,b,pb)=>link([a.id,egP(a,pa)],[b.id,egP(b,pb)]);
+const EGN={src:'Ana hava (basınç kaynağı)',v32:'3/2 NC, butonlu, yaylı',v32o:'3/2 NO, butonlu, yaylı',v52:'5/2, butonlu, yaylı',v52b:'5/2 bistabil, çift solenoid',y1:'Tek etkili, yay içeride',y2:'Çift etkili silindir',tc:'Tek yönlü hız kontrol',thr:'Kısma valfi (ayarlı)',or:'Çift yönlü valf (OR)',and:'İki basınç valfi (AND)',t:'T rakor',qe:'Hızlı egzoz valfi',reg:'Basınç regülatörü, tahliyeli (hat tipi)',frl:'FRL ünitesi (filtre-regülatör-yağlayıcı)',sil:'Susturucu'};
+const egW=(a,pa,b,pb)=>{const A=egP(a,pa),B=egP(b,pb);wires=wires.filter(w=>!((w.a[0]===a.id&&w.a[1]===A&&w.b[0]===b.id&&w.b[1]===B)||(w.b[0]===a.id&&w.b[1]===A&&w.a[0]===b.id&&w.a[1]===B)))};
+/* ortak devre parçaları */
+const egB52=(o={})=>{const s=egA(EGN.src,-150,200),v=egA(o.v||EGN.v52,20,170),y=egA(EGN.y2,280,20);egL(s,'1',v,'1');return{s,v,y}};
+const EGX=[
+ {id:'t1',t:'İlk hareket',tp:'tamamla',konu:'Temel',zr:1,
+  sen:'Masada bir hava kaynağı, butonlu bir 3/2 valf ve tek etkili bir silindir duruyor. Kaynak valfe bağlanmış, gerisi eksik.',
+  hd:'Butona basınca silindir çıksın, bırakınca geri dönsün.',kur:['Sadece hortum ekleyebilirsin.'],pr:[],
+  b(){const s=egA(EGN.src,-150,200),v=egA(EGN.v32,20,170),y=egA(EGN.y1,280,20);egL(s,'1',v,'1');return{V:v,Y:y}},
+  sol(r){egL(r.V,'2',r.Y,'A')},
+  ph:[{n:'Butona bas',h:[['V','l']]},{n:'Butonu bırak'}],
+  ck:[{t:'Butona basınca silindir çıkıyor',ph:0,c:'Y',x:'out'},{t:'Bırakınca silindir geri dönüyor',ph:1,c:'Y',x:'in'}],
+  ip:['Silindirin tek bir hava girişi var: A portu. Hava oraya nereden gelmeli?','Valfte 1 besleme, 2 çıkış, 3 egzozdur.','Valfin 2 portundan silindirin A portuna hortum çek.'],
+  nd:'3/2 NC valf boştayken 1 portunu kapatır ve 2 portunu egzoza (3) açar. Butona basınca 1 → 2 açılır, silindir dolar ve çıkar. Bırakınca 2 tekrar egzoza açılır, içerideki yay silindiri geri iter.',
+  sh:'Basit itme, işaretleme ya da parça atma işlerinde en çok gördüğün devre budur.'},
+ {id:'t2',t:'Çift etkili kumanda',tp:'tamamla',konu:'Temel',zr:1,
+  sen:'5/2 butonlu valf ve çift etkili silindir hazır, kaynak valfe bağlı. Silindir ile valf arasındaki iki hortum eksik.',
+  hd:'Silindir normalde içeride dursun. Butona basınca çıksın, bırakınca geri dönsün.',kur:['Sadece hortum ekleyebilirsin.'],pr:[],
+  b(){const r=egB52();return{V:r.v,Y:r.y}},
+  sol(r){egL(r.V,'4',r.Y,'A');egL(r.V,'2',r.Y,'B')},
+  ph:[{n:'Boşta'},{n:'Butona bas',h:[['V','l']]},{n:'Butonu bırak'}],
+  ck:[{t:'Boştayken silindir içeride',ph:0,c:'Y',x:'in'},{t:'Butona basınca silindir çıkıyor',ph:1,c:'Y',x:'out'},{t:'Bırakınca silindir geri dönüyor',ph:2,c:'Y',x:'in'}],
+  ip:['Çift etkili silindirin iki portu da valfe gitmeli: A iter, B geri çeker.','Valf boştayken hangi çıkış basınçlı: 2 mi, 4 mü? Simülasyonda bakabilirsin.','Boşta 1 → 2 açık. Bu yüzden 2 → B (geri çeker), 4 → A (iter).'],
+  nd:'5/2 valf boşta 1 → 2 ve 4 → 5 bağlar. 2 portu B tarafını beslediği için silindir içeride kalır. Butona basınca 1 → 4 açılır, A dolar, B egzoza boşalır ve silindir çıkar.',
+  sh:'Valf ve silindir bağlantısını ters yaparsan makine ilk havada beklenmedik şekilde hareket eder. Devreye almadan önce “boşta silindir nerede durmalı?” sorusunu hep sor.'},
+ {id:'t3',t:'Ters mantık',tp:'tamamla',konu:'Valfler',zr:1,
+  sen:'Bir tutucuyu hep kapalı tutmak istiyoruz: silindir normalde dışarıda dursun, operatör butona basınca içeri girsin.',
+  hd:'Boştayken silindir dışarıda dursun, butona basınca içeri girsin, bırakınca tekrar çıksın.',kur:['Paletten 1 valf seç, devreye ekle ve bağla.'],pr:[EGN.v32,EGN.v32o],
+  b(){const s=egA(EGN.src,-150,200),y=egA(EGN.y1,280,20);return{S:s,Y:y}},
+  sol(r){const v=egA(EGN.v32o,20,170);egL(r.S,'1',v,'1');egL(v,'2',r.Y,'A')},
+  ph:[{n:'Boşta'},{n:'Butona bas',h:[['V*','l']]},{n:'Butonu bırak'}],
+  ck:[{t:'Boştayken silindir dışarıda',ph:0,c:'Y',x:'out'},{t:'Butona basınca silindir içeri giriyor',ph:1,c:'Y',x:'in'},{t:'Bırakınca tekrar çıkıyor',ph:2,c:'Y',x:'out'}],
+  ip:['Silindir boştayken dışarıda olmalı. Yani valf, kumanda yokken havayı geçirmeli.','NC normalde kapalı, NO normalde açık demek.','3/2 NO butonlu valfi ekle: kaynak → 1, 2 → silindir A.'],
+  nd:'3/2 NO valf kumandasızken 1 → 2 açıktır, silindir sürekli basınç altında dışarıda durur. Butona basınca besleme kesilir, 2 egzoza açılır ve yay silindiri içeri çeker.',
+  sh:'Hava kesildiğinde ne olması gerektiği seçimi belirler: NO valfle kurulan devre hava kesilince de bırakır. Güvenlik gerektiren yerlerde bunu ayrıca düşün.'},
+ {id:'t4',t:'Yavaş çık, hızlı dön',tp:'tamamla',konu:'Hız kontrolü',zr:2,
+  sen:'Devre çalışıyor ama silindir parçaya çok sert çarpıyor. Çıkış yavaşlamalı; dönüş ise çevrim süresi uzamasın diye hızlı kalmalı.',
+  hd:'Silindir belirgin şekilde yavaş çıksın, dönüşü hızlı kalsın.',kur:['Paletteki parçalardan en fazla 1 tane ekle.','Bir hortumu silip araya parça koyabilirsin.'],pr:[EGN.thr,EGN.tc],max:1,
+  b(){const r=egB52();egL(r.v,'4',r.y,'A');egL(r.v,'2',r.y,'B');return{V:r.v,Y:r.y}},
+  sol(r){const w=wires.find(w=>(w.a[0]===r.Y.id&&w.a[1]===egP(r.Y,'B'))||(w.b[0]===r.Y.id&&w.b[1]===egP(r.Y,'B')));wires=wires.filter(x=>x!==w);const t=egA(EGN.tc,300,-110);egL(r.V,'2',t,'1');egL(t,'2',r.Y,'B')},
+  ph:[{n:'Butona bas (çıkış)',h:[['V','l']]},{n:'Butonu bırak (dönüş)'}],
+  ck:[{t:'Silindir çıkıyor',ph:0,c:'Y',x:'out'},{t:'Silindir geri dönüyor',ph:1,c:'Y',x:'in'},{t:'Çıkış, dönüşten en az 2 kat yavaş',sp:[0,'out',1,'in'],c:'Y',k:2}],
+  ip:['Kısma valfi havayı iki yönde de kısar. Sadece tek yönde kısan parçaya ihtiyacın var.','Çıkışta B tarafındaki hava egzoza gider. Egzozu kısmak (meter-out) hareketi daha düzgün yavaşlatır.','Valf 2 – silindir B hortumunu sil, araya tek yönlü hız kontrolü koy: 1 valfe, 2 silindire.'],
+  nd:'Tek yönlü hız kontrolünde serbest yönde hava çekvalften geçer, ters yönde kısmadan geçmek zorundadır. B hattına konunca çıkışta B’den boşalan hava kısılır (meter-out), dönüşte B’ye giren hava çekvalften serbestçe geçer.',
+  sh:'Çift etkili silindirlerde hız kontrolü genelde egzoz tarafından yapılır: piston iki hava yastığı arasında kalır, yük değişse de hareket daha kararlı olur.'},
+ {id:'t5',t:'Yavaş dönüş',tp:'tamamla',konu:'Hız kontrolü',zr:2,
+  sen:'Pres kalıbı açılırken silindir geri dönüşte operatörün eline çok hızlı geliyor. Çıkış hızı aynı kalmalı.',
+  hd:'Silindir hızlı çıksın, dönüşü belirgin şekilde yavaş olsun.',kur:['Paletteki parçalardan en fazla 1 tane ekle.'],pr:[EGN.thr,EGN.tc],max:1,
+  b(){const r=egB52();egL(r.v,'4',r.y,'A');egL(r.v,'2',r.y,'B');return{V:r.v,Y:r.y}},
+  sol(r){const w=wires.find(w=>(w.a[0]===r.Y.id&&w.a[1]===egP(r.Y,'A'))||(w.b[0]===r.Y.id&&w.b[1]===egP(r.Y,'A')));wires=wires.filter(x=>x!==w);const t=egA(EGN.tc,160,-110);egL(r.V,'4',t,'1');egL(t,'2',r.Y,'A')},
+  ph:[{n:'Butona bas (çıkış)',h:[['V','l']]},{n:'Butonu bırak (dönüş)'}],
+  ck:[{t:'Silindir çıkıyor',ph:0,c:'Y',x:'out'},{t:'Silindir geri dönüyor',ph:1,c:'Y',x:'in'},{t:'Dönüş, çıkıştan en az 2 kat yavaş',sp:[1,'in',0,'out'],c:'Y',k:2}],
+  ip:['Dönüşte hangi taraftaki hava egzoza gidiyor?','Dönüşte A tarafı boşalır. Onu kısarsan dönüş yavaşlar.','Valf 4 – silindir A hortumunu sil, araya tek yönlü hız kontrolü koy: 1 valfe, 2 silindire.'],
+  nd:'Dönüşte A tarafındaki hava valfe geri dönüp egzoza çıkar. Tek yönlü hız kontrolü A hattında bu dönüşü kısar; çıkışta A’ya giren hava çekvalften serbestçe geçtiği için çıkış hızı değişmez.',
+  sh:'Hız kontrolünü önce hangi hareketin yavaşlaması gerektiğine bakıp, sonra o hareket sırasında boşalan hatta koy.'},
+ {id:'t6',t:'İki yerden kumanda',tp:'tamamla',konu:'Lojik',zr:2,
+  sen:'Bant başında ve sonunda birer buton var. Hangisine basılırsa basılsın aynı silindir çıkmalı.',
+  hd:'Butonlardan herhangi birine basınca silindir çıksın; ikisi de bırakılınca geri dönsün.',kur:['Paletteki parçalardan en fazla 1 tane ekle.'],pr:[EGN.or,EGN.and,EGN.t],max:1,
+  b(){const s=egA(EGN.src,20,330),t=egA(EGN.t,96,250),a=egA(EGN.v32,-120,140),b=egA(EGN.v32,160,140),y=egA(EGN.y1,40,-130);egL(s,'1',t,'3');egL(t,'1',a,'1');egL(t,'2',b,'1');return{V1:a,V2:b,Y:y}},
+  sol(r){const o=egA(EGN.or,60,0);egL(r.V1,'2',o,'1#0');egL(r.V2,'2',o,'1#1');egL(o,'2',r.Y,'A')},
+  ph:[{n:'1. butona bas',h:[['V1','l']]},{n:'İkisini de bırak'},{n:'2. butona bas',h:[['V2','l']]},{n:'İkisini de bırak'}],
+  ck:[{t:'1. buton silindiri çıkarıyor',ph:0,c:'Y',x:'out'},{t:'Bırakınca geri dönüyor',ph:1,c:'Y',x:'in'},{t:'2. buton silindiri çıkarıyor',ph:2,c:'Y',x:'out'},{t:'Bırakınca geri dönüyor',ph:3,c:'Y',x:'in'}],
+  ip:['İki valfin çıkışını T rakorla birleştirirsen ne olur? Basılmayan valf egzoza açık.','Hava hangi taraftan gelirse gelsin geçsin ama öbür tarafa kaçmasın: bunu yapan bir lojik eleman var.','Çift yönlü valfi (VEYA) ekle: iki girişi valflerin 2 portuna, çıkışı silindirin A portuna.'],
+  nd:'Çift yönlü valfte (VEYA) basınçlı giriş, içerideki bilyeyi öbür girişe iter ve onu kapatır. Böylece hava basılmayan valfin egzozundan kaçmaz, silindire gider.',
+  sh:'İki valfi T rakorla birleştirmek klasik bir saha hatasıdır: hava basılmayan valfin egzozundan kaçar, silindir ya hiç çıkmaz ya da güçsüz çıkar.'},
+ {id:'t7',t:'Çift el emniyeti',tp:'tamamla',konu:'Lojik',zr:2,
+  sen:'Pres operatörünün iki eli de butonların üzerindeyken çalışmalı. Tek elle basınca hiçbir şey olmamalı.',
+  hd:'Silindir sadece iki butona birlikte basılınca çıksın.',kur:['Paletteki parçalardan en fazla 1 tane ekle.'],pr:[EGN.or,EGN.and,EGN.t],max:1,
+  b(){const s=egA(EGN.src,20,330),t=egA(EGN.t,96,250),a=egA(EGN.v32,-120,140),b=egA(EGN.v32,160,140),y=egA(EGN.y1,40,-130);egL(s,'1',t,'3');egL(t,'1',a,'1');egL(t,'2',b,'1');return{V1:a,V2:b,Y:y}},
+  sol(r){const o=egA(EGN.and,60,0);egL(r.V1,'2',o,'1#0');egL(r.V2,'2',o,'1#1');egL(o,'2',r.Y,'A')},
+  ph:[{n:'Sadece 1. buton',h:[['V1','l']]},{n:'Sadece 2. buton',h:[['V2','l']]},{n:'İki buton birlikte',h:[['V1','l'],['V2','l']]},{n:'İkisini de bırak'}],
+  ck:[{t:'Tek elle (1. buton) çıkmıyor',ph:0,c:'Y',x:'in'},{t:'Tek elle (2. buton) çıkmıyor',ph:1,c:'Y',x:'in'},{t:'İki el birlikte silindiri çıkarıyor',ph:2,c:'Y',x:'out'},{t:'Bırakınca geri dönüyor',ph:3,c:'Y',x:'in'}],
+  ip:['Bu kez iki sinyal birlikte gelmeli: VEYA değil, VE.','İki basınç valfi, iki girişinde de hava varsa çıkış verir.','İki basınç valfini (VE) ekle: girişleri valflerin 2 portuna, çıkışı silindirin A portuna.'],
+  nd:'İki basınç valfi (VE) tek girişten hava gelince o girişi kendi kapatır; çıkışa hava ancak iki giriş birlikte basınçlıyken geçer.',
+  sh:'Gerçek çift el kumandalarında ayrıca iki butona yaklaşık 0,5 saniye içinde basılması şartı aranır. Bunun için hazır çift el kumanda blokları kullanılır.'},
+ {id:'t8',t:'Hafızalı kumanda',tp:'tamamla',konu:'Valfler',zr:2,
+  sen:'Operatör “başla” bobinine bir kez dokunacak ve elini çekecek. Silindir çıkıp dışarıda kalmalı; “dur” bobinine dokununca geri dönmeli.',
+  hd:'Sol kumandaya bir kez basınca silindir çıksın ve bırakılsa da dışarıda kalsın; sağ kumandaya basınca geri dönsün.',kur:['Paletten 1 valf seç, ekle ve bağla.'],pr:[EGN.v52,EGN.v52b],
+  b(){const s=egA(EGN.src,-150,200),y=egA(EGN.y2,280,20);return{S:s,Y:y}},
+  sol(r){const v=egA(EGN.v52b,20,170);egL(r.S,'1',v,'1');egL(v,'4',r.Y,'A');egL(v,'2',r.Y,'B')},
+  ph:[{n:'Sol kumandaya bas',h:[['V*','l']]},{n:'Elini çek'},{n:'Sağ kumandaya bas',h:[['V*','r']]},{n:'Elini çek'}],
+  ck:[{t:'Sol kumandaya basınca çıkıyor',ph:0,c:'Y',x:'out'},{t:'El çekilince dışarıda kalıyor',ph:1,c:'Y',x:'out'},{t:'Sağ kumandaya basınca dönüyor',ph:2,c:'Y',x:'in'},{t:'El çekilince içeride kalıyor',ph:3,c:'Y',x:'in'}],
+  ip:['Yaylı valf kumanda bırakılınca geri döner. Konumunu hatırlayan bir valf gerekiyor.','Bistabil valflerin yayı yoktur, son konumunda kalır.','5/2 bistabil valfi ekle: kaynak → 1, 4 → A, 2 → B.'],
+  nd:'Bistabil (iki kararlı) valf son aldığı kumandada kalır; buna valfin hafızası denir. Sağdaki kumanda gelene kadar silindir dışarıda durur.',
+  sh:'Bistabil valfli devrede hava ya da elektrik kesilip gelince silindir kaldığı konumdan devam eder. Makineyi başlatırken bu durumu hesaba kat.'},
+ {id:'t9',t:'Tek parçayla iki yön',tp:'tamamla',konu:'Hız kontrolü',zr:3,
+  sen:'Silindir iki yönde de fazla hızlı. Elinde sadece tek bir parçalık yer var.',
+  hd:'Hem çıkış hem dönüş, şimdikinin en az 1,5 katı sürede olsun.',kur:['Paletteki parçalardan en fazla 1 tane ekle.'],pr:[EGN.tc,EGN.thr],max:1,
+  b(){const r=egB52();egL(r.v,'4',r.y,'A');egL(r.v,'2',r.y,'B');return{V:r.v,Y:r.y}},
+  sol(r){const w=wires.find(w=>(w.a[0]===r.Y.id&&w.a[1]===egP(r.Y,'B'))||(w.b[0]===r.Y.id&&w.b[1]===egP(r.Y,'B')));wires=wires.filter(x=>x!==w);const t=egA(EGN.thr,300,-110);egL(r.V,'2',t,'1');egL(t,'2',r.Y,'B')},
+  ph:[{n:'Butona bas (çıkış)',h:[['V','l']]},{n:'Butonu bırak (dönüş)'}],
+  ck:[{t:'Silindir çıkıyor',ph:0,c:'Y',x:'out'},{t:'Silindir geri dönüyor',ph:1,c:'Y',x:'in'},{t:'Çıkış en az 1,5 kat yavaşladı',bs:[0,'out'],c:'Y',k:1.5},{t:'Dönüş en az 1,5 kat yavaşladı',bs:[1,'in'],c:'Y',k:1.5}],
+  ip:['Tek yönlü hız kontrolü sadece bir yönü yavaşlatır. Sana iki yönü birden yavaşlatan bir şey lazım.','Bir hattaki hava çıkışta bir yöne, dönüşte öbür yöne akar.','Valf 2 – silindir B hortumunu sil, araya kısma valfi koy.'],
+  nd:'Kısma valfinin çekvalfi yoktur; havayı iki yönde de kısar. Tek bir hatta durduğu hâlde çıkışta egzozu, dönüşte beslemeyi kıstığı için iki hareket de yavaşlar.',
+  sh:'İki yönü ayrı ayrı ayarlamak istiyorsan iki tek yönlü hız kontrolü kullanılır. Tek kısma valfi ucuzdur ama iki hızı birbirinden bağımsız ayarlayamazsın.'},
+ {id:'t10',t:'Hızlı dönüş',tp:'tamamla',konu:'Hız kontrolü',zr:2,
+  sen:'Tek etkili silindir yayla geri dönüyor ama dönüş çok yavaş: havanın valfe kadar uzun hortumdan geri gidip egzozdan çıkması gerekiyor. Çevrim süresi kısalmalı.',
+  hd:'Silindirin geri dönüş süresi en az %40 kısalsın.',kur:['Paletteki parçalardan en fazla 1 tane ekle.','Bir hortumu silip araya parça koyabilirsin.'],pr:[EGN.qe,EGN.tc,EGN.sil],max:1,
+  b(){const s=egA(EGN.src,-150,200),v=egA(EGN.v32,20,170),y=egA(EGN.y1,280,20);egL(s,'1',v,'1');egL(v,'2',y,'A');return{V:v,Y:y}},
+  sol(r){egW(r.V,'2',r.Y,'A');const e=egA(EGN.qe,300,-110);egL(r.V,'2',e,'1');egL(e,'2',r.Y,'A')},
+  ph:[{n:'Butona bas (çıkış)',h:[['V','l']]},{n:'Butonu bırak (dönüş)'}],
+  ck:[{t:'Silindir çıkıyor',ph:0,c:'Y',x:'out'},{t:'Silindir geri dönüyor',ph:1,c:'Y',x:'in'},{t:'Dönüş süresi en az %40 kısaldı',fs:[1,'in'],c:'Y',k:.6}],
+  ip:['Dönüşte hava nereden çıkıyor? Valfin egzozuna kadar bütün hattı geri yürümek zorunda.','Havayı silindirin hemen yanında dışarı atabilen bir parça var.','Valf 2 – silindir A hortumunu sil, araya hızlı egzoz valfi koy: 1 valfe, 2 silindire.'],
+  nd:'Hızlı egzoz valfi besleme varken havayı silindire geçirir. Besleme kesilince (valf egzoza geçince) iç bilyesi yer değiştirir ve silindirdeki havayı kendi 3 portundan doğrudan dışarı atar. Hava uzun hortumu ve valfi dolaşmadığı için dönüş belirgin şekilde hızlanır.',
+  sh:'Hızlı egzoz valfini silindir portuna olabildiğince yakın tak; uzakta durursa faydası azalır. Gürültülü olabileceği için 3 portuna susturucu takılır.'},
+ {id:'t11',t:'İleri güçlü, geri yumuşak',tp:'tamamla',konu:'Basınç',zr:3,
+  sen:'Silindir ileride tam kuvvetle (6 bar) bastırmalı, geri dönüşte ise boşuna 6 bar harcamasın: dönüşte 3 bar yeter, hem hava tasarrufu olur hem darbe azalır.',
+  hd:'İleri harekette A tarafı 6 bar, geri harekette B tarafı 3 bar (±0,5) olsun.',kur:['Paletteki parçalardan en fazla 1 tane ekle.','Regülatörü seçince çıkış basıncını ayarlayabilirsin.'],pr:[EGN.reg,EGN.thr],max:1,
+  b(){const r=egB52();egL(r.v,'4',r.y,'A');egL(r.v,'2',r.y,'B');return{V:r.v,Y:r.y}},
+  sol(r){egW(r.V,'2',r.Y,'B');const g=egA(EGN.reg,300,-110);g.set=3;g.rv=true;egL(r.V,'2',g,'1');egL(g,'2',r.Y,'B')},
+  ph:[{n:'Butona bas (ileri)',h:[['V','l']]},{n:'Butonu bırak (geri)'}],
+  ck:[{t:'Silindir çıkıyor',ph:0,c:'Y',x:'out'},{t:'Silindir geri dönüyor',ph:1,c:'Y',x:'in'},{t:'İleride A tarafı en az 5,5 bar',pr:[0,'A'],c:'Y',mn:5.5,mx:99},{t:'Geri dönüşte B tarafı 2,5–3,5 bar',pr:[1,'B'],c:'Y',mn:2.5,mx:3.5}],
+  ip:['Geri hareketi hangi port yapıyor? Basıncı yalnız o hatta düşürmen gerek.','Kısma valfi basıncı değil hızı ayarlar. Basınç için regülatör lazım.','Regülatörü valf 2 – silindir B arasına koy, 3 bara ayarla ve geri akışı aç: yoksa silindir çıkarken B’deki hava boşalamaz.'],
+  nd:'Hat tipi regülatör yalnız bulunduğu hattın basıncını düşürür. B hattına konunca dönüş 3 barla yapılır. Silindir çıkarken B’deki hava ters yönde regülatörden geçip boşalmak zorundadır; bunun için regülatörün geri akış (by-pass) çekvalfi olmalıdır.',
+  sh:'Dönüşü düşük basınçla yapmak, büyük çaplı silindirlerde ciddi hava tasarrufu sağlar. Kuvvetini pistonun kollu tarafı belirlediği için dönüşte yük varsa basıncı hesapla seç.'},
+ {id:'a1',t:'Valf çalışıyor, silindir kıpırdamıyor',tp:'ariza',konu:'Basınç',zr:1,
+  sen:'Operatör butona basıyor, valf konum değiştiriyor ama silindir yerinden kıpırdamıyor. Hortumlar doğru takılmış görünüyor.',
+  hd:'Arızayı bul ve düzelt: butona basınca silindir çıksın, bırakınca dönsün.',kur:['Yeni parça ekleme: bozuk olanı bul ve düzelt.','Önce Uygulama modunda belirtiyi kendin gör.'],pr:[],max:0,
+  b(){const s=egA(EGN.src,-150,330),f=egA(EGN.frl,-110,250),v=egA(EGN.v52,20,140),y=egA(EGN.y2,280,0);egL(s,'1',f,'1');egL(f,'2',v,'1');egL(v,'4',y,'A');egL(v,'2',y,'B');f.set=.3;return{V:v,Y:y,F:f}},
+  sol(r){r.F.set=6},
+  ph:[{n:'Butona bas',h:[['V','l']]},{n:'Butonu bırak'}],
+  ck:[{t:'Butona basınca silindir çıkıyor',ph:0,c:'Y',x:'out'},{t:'Bırakınca geri dönüyor',ph:1,c:'Y',x:'in'},{t:'Silindire en az 4 bar ulaşıyor',pr:[0,'A'],c:'Y',mn:4,mx:99}],
+  ip:['Uygulama modunda hortumların rengine bak: hava valfe kadar geliyor mu, kaç bar?','Valf ve silindir sağlam. Havanın geçtiği her elemanın bir ayarı olabilir.','FRL ünitesini seç: çıkış basıncı 0,3 bara kısılmış. 6 bara getir.'],
+  nd:'Silindirin hareket etmesi için basıncın sürtünmeyi ve yükü yenecek kadar yüksek olması gerekir. Regülatör kapatılmış ya da çok düşük ayarlanmışsa valf normal çalışır ama silindir kıpırdamaz. Kontrol sırası: 1) Ana hava ve manometre, 2) FRL / regülatör ayarı, 3) valfin konum değiştirip değiştirmediği, 4) hortum ve silindir.',
+  sh:'Sahada en sık rastlanan “arızalardan” biridir: biri ayar yapmak için regülatörü kısmış ve geri açmayı unutmuştur. İlk bakılacak yer manometredir.'},
+ {id:'a2',t:'İleri gidiyor, geri dönmüyor',tp:'ariza',konu:'Valfler',zr:2,
+  sen:'Silindir butona basınca sorunsuz çıkıyor. Buton bırakılınca valf geri dönüyor ama silindir dışarıda kalıyor.',
+  hd:'Arızayı bul ve düzelt: silindir bırakınca geri dönsün.',kur:['Yeni parça ekleme: bozuk olanı bul ve düzelt.'],pr:[],max:0,
+  b(){const r=egB52();egL(r.v,'4',r.y,'A');egL(r.v,'2',r.y,'B');r.v.pl=[egP(r.v,'5')];return{V:r.v,Y:r.y}},
+  sol(r){delete r.V.pl},
+  ph:[{n:'Butona bas',h:[['V','l']]},{n:'Butonu bırak'}],
+  ck:[{t:'Butona basınca silindir çıkıyor',ph:0,c:'Y',x:'out'},{t:'Bırakınca geri dönüyor',ph:1,c:'Y',x:'in'}],
+  ip:['Silindirin dönmesi için B dolmalı, A’daki hava da bir yerden boşalmalı. Hangisi olmuyor?','Uygulama modunda dönüş sırasında A hattına bak: hava çıkacak yer bulabiliyor mu?','Valfin 5 numaralı egzoz portu körlenmiş. Valfi seç, ⊤ Körleme düğmesine dokun ve 5 portunun işaretini kaldır.'],
+  nd:'Dönüşte A tarafındaki hava valfin 4 → 5 yolundan dışarı çıkar. 5 portu körlenmişse ya da susturucusu tıkanmışsa hava sıkışır, B tarafı basınçlansa da silindir dönemez. Kontrol sırası: 1) B’ye basınç geliyor mu, 2) A tarafının egzoz yolu (valf egzozu, susturucu, hız kontrolü), 3) mekanik sıkışma.',
+  sh:'Tozlu ortamda tıkanan susturucu, ters takılmış ya da tamamen kısılmış hız kontrol valfi aynı belirtiyi verir. Susturucuyu sökünce düzeliyorsa sebep bulunmuştur.'},
+ {id:'a3',t:'Hava gelince kendi kendine çıkıyor',tp:'ariza',konu:'Valfler',zr:1,
+  sen:'Ana hava açılır açılmaz silindir butona basılmadan çıkıyor. Butona basınca da hiçbir şey olmuyor.',
+  hd:'Arızayı bul ve düzelt: silindir boşta içeride dursun, butonla çıksın, bırakınca dönsün.',kur:['Yeni parça ekleme: bozuk olanı bul ve düzelt.'],pr:[],max:0,
+  b(){const s=egA(EGN.src,-150,200),v=egA(EGN.v32,20,170),y=egA(EGN.y1,280,20);egL(s,'1',v,'3');egL(v,'2',y,'A');return{V:v,Y:y,S:s}},
+  sol(r){egW(r.S,'1',r.V,'3');egL(r.S,'1',r.V,'1')},
+  ph:[{n:'Boşta'},{n:'Butona bas',h:[['V','l']]},{n:'Butonu bırak'}],
+  ck:[{t:'Boştayken silindir içeride',ph:0,c:'Y',x:'in'},{t:'Butona basınca çıkıyor',ph:1,c:'Y',x:'out'},{t:'Bırakınca geri dönüyor',ph:2,c:'Y',x:'in'}],
+  ip:['Valf boştayken 2 portu hangi portla bağlı? Sembole bak.','Port numaralarını oku: 1 besleme, 2 çıkış, 3 egzoz.','Kaynak hortumu valfin 3 portuna takılmış. Onu sil, kaynağı 1 portuna bağla.'],
+  nd:'3/2 NC valf boştayken 2 → 3 bağlıdır. Besleme yanlışlıkla 3 portuna takılınca hava valfin “egzoz” yolundan doğrudan silindire gider: silindir hava gelir gelmez çıkar, butona basınca da 2 portu kapanan 1 portuna döndüğü için hiçbir şey olmaz.',
+  sh:'Valf sökülüp takıldıktan sonra port numaralarını kontrol etmek ilk iştir. Bazı valflerde portlar gövdede çok küçük yazılıdır, sembol etiketi yoksa katalogdan bak.'},
+ {id:'a4',t:'İki silindir, iki hız',tp:'ariza',konu:'Hız kontrolü',zr:2,
+  sen:'İki aynı silindir aynı valfe bağlı ve birlikte çıkmaları gerekiyor. Ama biri diğerinden çok daha geç ilerliyor.',
+  hd:'Arızayı bul ve düzelt: iki silindir de çıkıp dönsün ve hızları birbirine yakın olsun.',kur:['Yeni parça ekleme. Gereksiz olanı kaldırabilir ya da ayarını değiştirebilirsin.'],pr:[],max:0,
+  b(){const s=egA(EGN.src,-150,330),v=egA(EGN.v52,20,300),y1=egA(EGN.y2,-150,-80),y2=egA(EGN.y2,230,-80),ta=egA(EGN.t,40,170),tb=egA(EGN.t,150,170),k=egA(EGN.thr,250,60);k.kf=.15;egL(s,'1',v,'1');egL(v,'4',ta,'3');egL(v,'2',tb,'3');egL(ta,'1',y1,'A');egL(tb,'1',y1,'B');egL(ta,'2',k,'1');egL(k,'2',y2,'A');egL(tb,'2',y2,'B');return{V:v,Y1:y1,Y2:y2,K:k}},
+  sol(r){r.K.kf=1},
+  ph:[{n:'Butona bas',h:[['V','l']]},{n:'Butonu bırak'}],
+  ck:[{t:'1. silindir çıkıyor',ph:0,c:'Y1',x:'out'},{t:'2. silindir çıkıyor',ph:0,c:'Y2',x:'out'},{t:'İkisi de geri dönüyor',ph:1,c:'Y2',x:'in'},{t:'Çıkış süreleri birbirine yakın (en fazla 1,3 kat fark)',eq:[0,'out'],c:'Y1',c2:'Y2',k:1.3}],
+  ip:['Hangi silindir yavaş? Onun hattında diğerinde olmayan ne var?','2. silindirin A hattında bir kısma valfi var.','Kısma valfini seç ve açıklığını %100 yap ya da valfi silip hattı doğrudan bağla.'],
+  nd:'Aynı valfe bağlı silindirlerin hızını her birinin kendi hattındaki direnç belirler. Unutulmuş ya da kısılmış bir kısma valfi, hortum uzunluğu veya çapındaki fark bir silindiri geride bırakır. Kontrol sırası: 1) hatlarda kısma / hız kontrolü, 2) hortum boyu ve çapı, 3) yük ve sürtünme farkı.',
+  sh:'Gerçekte iki silindir aynı ayarla bile tam senkron gitmez; yük farkı da hızı değiştirir. Kesin senkron gerekiyorsa mekanik bağlantı (ortak kızak, dişli kremayer) kullanılır.'}
+];
+const EGT={tamamla:'Tamamla',kisit:'Kısıtlı çöz',degistir:'Değiştir',ariza:'Arıza avı',sira:'Sıra kur',hesap:'Hesapla'},EGON=['tamamla','kisit','degistir','ariza','sira','hesap'];
+
+/* çalıştırma ve kontrol */
+function egRun(ex,roles){const cyls=comps.filter(c=>S[c.k].cy),vls=comps.filter(c=>S[c.k].v),air0=airAll;airAll=false;sqHead=true;
+ const idR={};Object.keys(roles).forEach(k=>idR[roles[k]]=k);
+ const ref=r=>r.endsWith('*')?vls:[comps.find(c=>c.id===roles[r])].filter(Boolean);
+ const sync=()=>vls.forEach(c=>{const v=S[c.k].v,p=vpos(c);c.ep=p;c.vx=(v.nm-p)*40});
+ const exP=[];comps.forEach(c=>{const s=S[c.k];if(s.v)s.g[3].forEach((p,i)=>{if((p[2]==='3'||p[2]==='5')&&!(c.pl&&c.pl.includes(i)))exP.push(c.id+':'+i)});else if(AUX[s.tr]==='sil')exP.push(c.id+':0');else if(AUX[s.tr]==='qe')exP.push(c.id+':2')});
+ let T0=0,ev=[];const pos=c=>c.t??(S[c.k].cy.sp==='out'?1:0);
+ const settle=dur=>{sync();const st=new Map(cyls.map(c=>[c.id,{tO:null,tI:null,pa:0,pb:0,l:pos(c)}]));let calm=0,i=0;const N=dur?Math.max(1,Math.round(dur/.05)):1200;
+  for(;i<N&&(dur||calm<8);i++){recalc();let mv=false;if(autoAct(.05)){sync();recalc();mv=true}
+   cyls.forEach(c=>{if(cylStep(c,.05))mv=true;const r=st.get(c.id),x=c.t??0;if(r.tO===null&&x>=.95)r.tO=i*.05;if(r.tI===null&&x<=.05)r.tI=i*.05;if(i>2){r.pa=Math.max(r.pa,c.ba||0);r.pb=Math.max(r.pb,c.bb||0)}
+    if(x>=.95&&r.l<.95)ev.push({y:idR[c.id]||String(c.id),d:'+',t:T0+i*.05});if(x<=.05&&r.l>.05)ev.push({y:idR[c.id]||String(c.id),d:'-',t:T0+i*.05});if(x<.95&&r.l>=.95)ev.push({y:idR[c.id]||String(c.id),d:'v',t:T0+i*.05});r.l=x});
+   if(sqTiming())mv=true;calm=mv?0:calm+1}
+  T0+=i*.05;return st};
+ resetSim();settle();ev=[];const out=[];
+ ex.ph.forEach(p=>{vls.forEach(c=>{c.st={l:false,r:false}});const srcs=comps.filter(c=>AUX[S[c.k].tr]==='src');if(p.air0)srcs.forEach(c=>{c._b=c.bar;c.bar=0});
+  (p.h||[]).forEach(([r,s])=>ref(r).forEach(c=>{const v=S[c.k].v;if(!vacts(v,s).length)return;if(vspr(v))c.st[s]=true;else if(two(v))c.mem=s==='l'?0:v.pos.length-1;else c.st.l=true}));
+  const e0=ev.length,st=settle(p.dur),m={};cyls.forEach(c=>{const q=st.get(c.id);m[c.id]={x:c.t??0,tO:q.tO,tI:q.tI,pa:q.pa,pb:q.pb}});m.lk=exP.some(k=>NS.get(k)==='P');m.ev=ev.slice(e0);cyls.forEach(c=>{m[c.id].qa=c.qa;m[c.id].qb=c.qb});if(p.air0)srcs.forEach(c=>{c.bar=c._b;delete c._b});out.push(m)});
+ out.ev=ev;resetSim();airAll=air0;sqHead=false;return out}
+function egCheck(){const ex=EG.ex,R=EG.r,res=egRun(ex,R);let base=null;
+ if(ex.ck.some(k=>k.bs||k.fs)){const cur=ser(),sv={sel,vb:{...vb}};try{loadD(JSON.parse(EG.b));base=egRun(ex,R)}finally{loadD(JSON.parse(cur));sel=sv.sel}}
+ const rows=ex.ck.map(k=>{const id=R[k.c],has=!k.c||comps.some(c=>c.id===id);if(!has)return{t:k.t,ok:false,why:'Silindir devrede bulunamadı'};
+  if(k.x){const m=res[k.ph][id],ok=k.x==='out'?m.x>=.9:m.x<=.1;return{t:k.t,ok,why:ok?'':(k.x==='out'?'Silindir bu adımda dışarı çıkmadı':'Silindir bu adımda içeride değil')+' ('+T(ex.ph[k.ph].n)+')'}}
+  const tm=(ph,d)=>{const m=res[ph][id];return d==='out'?m.tO:m.tI};
+  if(k.sp){const a=tm(k.sp[0],k.sp[1]),b=tm(k.sp[2],k.sp[3]);if(a==null||b==null)return{t:k.t,ok:false,why:'Hareket tamamlanmadığı için hız karşılaştırılamadı'};const ok=a>=k.k*b;return{t:k.t,ok,why:ok?'':`Şu an oran ${(a/Math.max(b,.05)).toFixed(1)} kat`}}
+  if(k.bs){const a=tm(k.bs[0],k.bs[1]),m0=base&&base[k.bs[0]][id],b=m0&&(k.bs[1]==='out'?m0.tO:m0.tI);if(a==null||b==null)return{t:k.t,ok:false,why:'Hareket tamamlanmadı'};const ok=a>=k.k*b;return{t:k.t,ok,why:ok?'':`Şu an ${(a/Math.max(b,.05)).toFixed(1)} kat`}}
+  if(k.fs){const a=tm(k.fs[0],k.fs[1]),m0=base&&base[k.fs[0]][id],b=m0&&(k.fs[1]==='out'?m0.tO:m0.tI);if(a==null||b==null)return{t:k.t,ok:false,why:'Hareket tamamlanmadı'};const ok=a<=k.k*b;return{t:k.t,ok,why:ok?'':`Şu an süre eskisinin %${Math.round(a/b*100)}’i`}}
+  if(k.pr){const m=res[k.pr[0]][id],v=k.pr[1]==='A'?m.pa:m.pb,ok=v>=k.mn&&v<=k.mx;return{t:k.t,ok,why:ok?'':`Ölçülen: ${v.toFixed(1).replace('.',',')} bar`}}
+  if(k.eq){const id2=R[k.c2],a=tm(k.eq[0],k.eq[1]),m2=res[k.eq[0]][id2],b=m2&&(k.eq[1]==='out'?m2.tO:m2.tI);if(a==null||b==null)return{t:k.t,ok:false,why:'Silindirlerden biri hareketi tamamlamadı'};const q=Math.max(a,b)/Math.max(.05,Math.min(a,b)),ok=q<=k.k;return{t:k.t,ok,why:ok?'':`Şu an ${q.toFixed(1).replace('.',',')} kat fark`}}
+  if(k.rg){const m=res[k.ph][id],ok=m.x>=k.rg[0]&&m.x<=k.rg[1];return{t:k.t,ok,why:ok?'':`Silindir %${Math.round(m.x*100)} konumunda kaldı`}}
+  if(k.tr){const m=res[k.ph][id],ok=m.qa==='T'&&m.qb==='T';return{t:k.t,ok,why:ok?'':'Odalardan en az biri boşalıyor: dış yük silindiri kaydırır'}}
+  if(k.sq){const got=res.ev.filter(e=>e.d!=='v').map(e=>e.y+e.d).join(' '),ok=got===k.sq;return{t:k.t,ok,why:ok?'':`Gerçekleşen sıra: ${got||'hiç hareket yok'}`}}
+  if(k.dw){const E=res.ev,i=E.findIndex(e=>e.y+e.d===k.dw[0]),j=i<0?-1:E.findIndex((e,n)=>n>i&&e.y+e.d===k.dw[1]);if(i<0||j<0)return{t:k.t,ok:false,why:'Hareket sırası tamamlanmadı'};const w=E[j].t-E[i].t,ok=w>=k.mn;return{t:k.t,ok,why:ok?'':`Bekleme: ${egF2(w,1)} s`}}
+  if(k.cn){const n=res[k.cn[0]].ev.filter(e=>e.y+e.d===k.cn[1]).length,ok=n>=(k.mn??0)&&n<=(k.mx??1e9);return{t:k.t,ok,why:ok?'':`${n} kez`}}
+  return{t:k.t,ok:false}});
+ {const lp=res.findIndex(m=>m.lk);rows.push({t:'Hava egzozdan boşa kaçmıyor',ok:lp<0,why:lp<0?'':'Kaçak var: '+T(ex.ph[lp].n)})}
+ if(ex.chg!=null){const B=JSON.parse(EG.b).comps,n=B.filter(b=>{const c=comps.find(x=>x.id===b.id);return!c||S[c.k].tr!==b.n}).length,ok=n<=ex.chg;rows.push({t:`En fazla ${ex.chg} eleman değiştirildi`,ok,why:ok?'':`${n} eleman değişmiş`})}
+ if(ex.op){const W=new Set();wires.forEach(w=>{W.add(w.a[0]+':'+w.a[1]);W.add(w.b[0]+':'+w.b[1])});const bad=[];comps.forEach(c=>{const s=S[c.k];if(!s.v)return;s.g[3].forEach((p,i)=>{if((p[2]==='2'||p[2]==='4')&&!W.has(c.id+':'+i)&&!(c.pl&&c.pl.includes(i)))bad.push((tags()[c.id]||'')+' '+p[2])})});rows.push({t:'Açıkta kalmış valf çıkışı yok',ok:!bad.length,why:bad.length?'Açık port: '+bad.join(', '):''})}
+ if(ex.max!=null){const n0=JSON.parse(EG.b).comps.length,add=comps.length-n0,ok=add<=ex.max;rows.push({t:ex.max?`En fazla ${ex.max} parça eklendi`:'Yeni parça eklenmedi',ok,why:ok?'':`${add} parça eklemişsin`})}
+ resetSim();draw();return rows}
+
+/* egzersiz oturumu */
+function egBuild(ex,withSol){comps=[];wires=[];nid=1;pend=sel=null;msel.clear();const r=ex.b(),roles={};Object.keys(r).forEach(k=>roles[k]=r[k].id);const b=ser();if(withSol)ex.sol(r);sel=null;resetSim();return{roles,b}}
+function egStore(){if(!EG)return;const d=ser();if(d===EG.last)return;EG.last=d;LS.s(EG_C+EG.ex.id,JSON.stringify({d,r:EG.r,b:EG.b}))}
+let egTm=0,egPrev=null;
+function egStart(id,fresh){const ex=EGX.find(e=>e.id===id);if(!ex)return;if(!EG){pjWrite();egPrev=curP}curP=null;
+ let st=null;if(!fresh){try{st=JSON.parse(LS.g(EG_C+id)||'null')}catch(_){}}
+ if(st){loadD(JSON.parse(st.d))}else{const o=egBuild(ex,false);st={r:o.roles,b:o.b}}
+ EG={ex,r:st.r,b:st.b,last:'',open:!st.d,hint:EGD.h[id]||0,res:null};egStore();
+ $('eg').hidden=true;closeDr();if(mode!=='d')setMode('d');if(egPal===null)egPal=document.body.classList.contains('phd');palHide(true);document.body.classList.add('egon');$('pn').textContent=T('Egzersiz')+': '+T(ex.t);egBar();draw();setTimeout(egFit,30);setTimeout(egFit,160);
+ clearInterval(egTm);egTm=setInterval(egStore,1500)}
+function egLeave(reopen){if(!EG)return;egStore();clearInterval(egTm);EG=null;document.body.classList.remove('egon');$('egt').hidden=true;$('egr').hidden=true;$('egs').hidden=true;if(egPal!==null){palHide(egPal);egPal=null}
+ if(reopen!==false){const p=egPrev&&PJ.find(x=>x.id===egPrev)?egPrev:(PJ[0]&&PJ[0].id);egPrev=null;if(p)pjOpen(p);else{comps=[];wires=[];draw()}}}
+{const _o=pjOpen;pjOpen=function(id){if(EG){egStore();clearInterval(egTm);EG=null;document.body.classList.remove('egon');$('egt').hidden=true;$('egr').hidden=true;$('egs').hidden=true;if(egPal!==null){palHide(egPal);egPal=null}}return _o(id)}}
+
+function egFit(){if(!comps.length)return;fitAll();const k=1.4,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w*=k;vb.h*=k;vb.x=cx-vb.w/2-vb.w*.03;vb.y=cy-vb.h/2-vb.h*.03;setVB();draw()}
+/* görev şeridi + görev kartı (alttan açılır) */
+const EGTM={tamamla:{c:'#0e7490',d:'Eksik parçayı ya da hortumu tamamla'},kisit:{c:'#4338ca',d:'Sadece masadaki parçalarla çöz'},degistir:{c:'#7e22ce',d:'Çalışan devreyi yeni isteğe göre değiştir'},ariza:{c:'#b91c1c',d:'Belirtiden sebebi bul, düzelt'},sira:{c:'#b45309',d:'Otomatik hareket sırasını kur'},hesap:{c:'#15803d',d:'Formülle sonucu bul; değerler her seferinde değişir'}};
+const egBadge=tp=>`<span class="egk" style="background:${EGTM[tp].c}">${esc(T(EGT[tp]))}</span>`;
+let egPal=null;
+function egBar(){const el=$('egt');if(!EG){el.hidden=true;$('egs').hidden=true;return}const ex=EG.ex;el.hidden=false;
+ el.innerHTML=`<button class="egtg" data-e="sheet" aria-haspopup="dialog" aria-label="${T('Görevi aç')}"><span class="egdot" style="background:${EGTM[ex.tp].c}"></span><span class="egtx"><b>${esc(T(ex.t))}</b><small>${esc(T(ex.hd))}</small></span><span class="egmore">${T('Görev')}</span></button><button class="egck" data-e="chk">${T('Kontrol et')}</button>`;
+ egSheet()}
+function egSheet(){const el=$('egs');if(!EG||!EG.open){el.hidden=true;return}const ex=EG.ex;$('egr').hidden=true;
+ let h=`<div class="egrs egsh" role="dialog" aria-label="${T('Görev')}"><div class="egrh"><span class="egsht">${egBadge(ex.tp)}${egGear(ex.zr,1)}</span><button class="akx" data-e="close" aria-label="${T('Kapat')}">✕</button></div><h3>${esc(T(ex.t))}</h3>`;
+ h+=`<p class="egsen">${ex.tp==='ariza'?`<b>${T('Belirti')}:</b> `:''}${esc(T(ex.sen))}</p><div class="eghd"><b>${T('Hedef')}</b><p>${esc(T(ex.hd))}</p></div><ul class="egkr">${ex.kur.map(k=>`<li>${esc(T(k))}</li>`).join('')}</ul>`;
+ if(ex.pr.length)h+=`<div class="egsub">${T('Kullanabileceğin parçalar · dokun, devreye eklensin')}</div><div class="egpr">`+ex.pr.map(n=>`<button data-e="add" data-n="${esc(n)}">${akSym(ix(n))}<span>${esc(T(n))}</span></button>`).join('')+'</div>';
+ if(EG.hint)h+=`<div class="egsub">${T('İpuçları')}</div>`+ex.ip.slice(0,EG.hint).map((t,k)=>`<p class="egip"><b>${k+1}.</b> ${esc(T(t))}</p>`).join('');
+ const hd=EG.hint>=ex.ip.length;
+ h+=`<div class="egag"><button data-e="hint"${hd?' disabled':''}><b>💡</b>${hd?T('İpuçları bitti'):T('İpucu')+` ${EG.hint}/${ex.ip.length}`}</button><button data-e="sol"><b>👁</b>${T('Çözümü göster')}</button><button data-e="reset"><b>↺</b>${T('Baştan başla')}</button><button data-e="exit"><b>↩</b>${T('Egzersizden çık')}</button></div>`;
+ h+=`<button class="egbig" data-e="close">${T('Devreye geç')}</button></div>`;
+ el.innerHTML=h;el.hidden=false}
+function egShowRes(rows){const el=$('egr'),ok=rows.every(r=>r.ok),ex=EG.ex,n=rows.filter(r=>r.ok).length;EG.res=rows;EG.open=false;$('egs').hidden=true;
+ if(ok){EGD.s[ex.id]=EGD.s[ex.id]||(EGD.v[ex.id]?2:1);egSave()}
+ let h=`<div class="egrs ${ok?'ok':'no'}" role="dialog" aria-label="${T('Kontrol sonucu')}"><div class="egrh"><b>${ok?T('Görev tamam!'):T('Henüz olmadı')}</b><span class="egsc">${n}/${rows.length}</span><button class="akx" data-e="rx" aria-label="${T('Kapat')}">✕</button></div><div class="akpb egpbar"><i style="width:${Math.round(n/rows.length*100)}%;background:${ok?'#168a3c':'var(--bad)'}"></i></div><ul>`+rows.map(r=>`<li class="${r.ok?'ok':'no'}"><i>${r.ok?'✓':'✗'}</i><span>${esc(T(r.t))}${r.why?`<small>${esc(T(r.why))}</small>`:''}</span></li>`).join('')+'</ul>';
+ if(ok)h+=`<div class="egnd"><b>${T('Neden böyle?')}</b><p>${esc(T(ex.nd))}</p><b>${T('Sahada')}</b><p>${esc(T(ex.sh))}</p></div>`;
+ else h+=`<p class="egtip">${T('İpucu: Uygulama moduna geçip devreyi kendin çalıştır, takılan adımı gözünle gör.')}</p>`;
+ const nx=EGX.slice(EGX.indexOf(ex)+1).find(e=>e.tp!=='hesap');
+ h+=`<div class="egac">${ok?`<button data-e="lib">${T('Kütüphane')}</button>${nx?`<button class="p" data-e="next" data-id="${nx.id}">${T('Sonraki egzersiz')}</button>`:''}`:`<button data-e="hintr">${T('İpucu al')}</button><button data-e="rx" class="p">${T('Devreye dön')}</button>`}</div></div>`;
+ el.innerHTML=h;el.hidden=false}
+function egAct(b){if(!b||b.disabled||!EG)return;const a=b.dataset.e,ex=EG.ex;
+ if(a==='sheet'){EG.open=!EG.open;egSheet();return}
+ if(a==='close'){EG.open=false;egSheet();return}
+ if(a==='chk'){if(mode!=='d')setMode('d');egShowRes(egCheck());return}
+ if(a==='add'){add(ix(b.dataset.n));EG.open=false;egSheet();toast(T('Parça eklendi: bağlamak için portlarına dokun'));return}
+ if(a==='hint'){EG.hint=Math.min(ex.ip.length,EG.hint+1);EGD.h[ex.id]=Math.max(EGD.h[ex.id]||0,EG.hint);egSave();egSheet();const s=$('egs').querySelector('.egrs');if(s)s.scrollTop=s.scrollHeight;return}
+ if(a==='sol'){EGD.v[ex.id]=1;egSave();const o=egBuild(ex,true);EG.r=o.roles;EG.b=o.b;EG.last='';egStore();draw();egFit();EG.open=false;egSheet();toast(T('Çözüm yüklendi. Uygulama modunda çalıştırıp incele.'));return}
+ if(a==='reset'){const o=egBuild(ex,false);EG.r=o.roles;EG.b=o.b;EG.last='';egStore();draw();egFit();EG.open=false;egSheet();toast(T('Egzersiz baştan başladı'));return}
+ if(a==='exit'){egLeave();return}}
+$('egt').addEventListener('click',e=>egAct(e.target.closest('[data-e]')));
+$('egs').addEventListener('click',e=>{if(e.target===e.currentTarget){EG.open=false;egSheet();return}egAct(e.target.closest('[data-e]'))});
+$('egr').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
+ if(a==='rx'){$('egr').hidden=true;return}
+ if(a==='hintr'){$('egr').hidden=true;EG.open=true;egAct({dataset:{e:'hint'}});return}
+ if(a==='lib'){$('egr').hidden=true;egLeave();egOpenUI();return}
+ if(a==='next'){$('egr').hidden=true;egStart(b.dataset.id)}});
+
+/* sıra kur: otomasyonlu devreler (pilot, makara, zaman) */
+Object.assign(EGN,{v52p:'5/2 bistabil, çift pilot',rol:'3/2 NC, makaralı, yaylı',lev:'3/2 NC, kollu (mandallı)',mf:'Manifold (4 çıkışlı)',td:'Zaman gecikme valfi'});
+const egAuto=(o={})=>{const s=egA(EGN.src,-330,330),m=egA(EGN.mf,-140,370),S1=egA(o.st||EGN.v32,-330,140),R=egA(EGN.rol,-120,140),V=egA(EGN.v52p,170,140),Y=egA(EGN.y2,150,-120);
+ egL(s,'1',m,'1');egL(m,'2',S1,'1');egL(m,'3',R,'1');egL(m,'5',V,'1');egL(V,'4',Y,'A');egL(V,'2',Y,'B');R.lm={y:Y.id,e:1};return{s,m,S:S1,R,V,Y}};
+EGX.push(
+ {id:'s1',t:'Otomatik geri dönüş',tp:'sira',konu:'Sıralı devre',zr:2,
+  sen:'Start butonuna bir kez basılınca silindir çıkmalı ve ileri uca gelince kimse dokunmadan geri dönmeli (A+ → A−). Silindirin ileri ucunda bir makaralı valf (Y1+) var.',
+  hd:'Start’a kısa bas: silindir çıksın, ileri uca değince kendiliğinden geri dönsün.',kur:['Sadece hortum ekleyebilirsin.','Makaralı valf zaten silindirin ileri ucuna bağlı (Y1+ etiketi).'],pr:[],max:0,
+  b(){const r=egAuto();return{S:r.S,R:r.R,V:r.V,Y1:r.Y}},
+  sol(r){egL(r.S,'2',r.V,'14');egL(r.R,'2',r.V,'12')},
+  ph:[{n:'Start’a kısa bas',h:[['S','l']],dur:.4},{n:'Bekle'}],
+  ck:[{t:'Hareket sırası: Y1+ → Y1−',sq:'Y1+ Y1-'},{t:'Sonunda silindir başlangıçta (içeride)',ph:1,c:'Y1',x:'in'}],
+  ip:['Ana valf bistabil ve iki tarafında pilot girişi var: 14 silindiri çıkarır, 12 geri alır.','Start butonunun çıkışı bir pilota, makaralı valfin çıkışı öbür pilota gitmeli.','Start 2 → ana valf 14, makaralı valf 2 → ana valf 12.'],
+  nd:'Pnömatik pilot girişi, kendisine gelen hava sinyaliyle valfi çevirir. Start sinyali 14’e gelince silindir çıkar. İleri uçtaki makaralı valf (a1) basılınca 12’ye sinyal gönderir ve valf geri döner. Valf bistabil olduğu için Start bırakılsa da silindir yolunu tamamlar.',
+  sh:'Makaralı valfin yeri kritik: silindir tam uca gelmeden basılırsa erken döner, hiç basılmazsa silindir ileride kalır. Sahada makarayı ayarlarken silindiri elle (manuel butonla) yavaşça sürerek kontrol et.'},
+ {id:'s2',t:'Bekle ve dön',tp:'sira',konu:'Zaman',zr:2,
+  sen:'Yapıştırma istasyonu: silindir ileri gidip parçaya bastırmalı, yapıştırıcı tutsun diye ileride en az 3 saniye beklemeli, sonra kendiliğinden dönmeli. PLC yok.',
+  hd:'Start’a kısa bas: silindir çıksın, ileride en az 3 saniye beklesin, sonra geri dönsün.',kur:['Paletteki parçalardan en fazla 1 tane ekle.','Zaman gecikme valfinin süresini seçip kaydırıcıyla ayarlayabilirsin (varsayılan 3 s).'],pr:[EGN.td,EGN.thr],max:1,
+  b(){const r=egAuto();egL(r.S,'2',r.V,'14');egL(r.R,'2',r.V,'12');return{S:r.S,R:r.R,V:r.V,Y1:r.Y}},
+  sol(r){egW(r.R,'2',r.V,'12');const t=egA(EGN.td,90,20);egL(r.R,'2',t,'1');egL(t,'2',r.V,'12')},
+  ph:[{n:'Start’a kısa bas',h:[['S','l']],dur:.4},{n:'Bekle'}],
+  ck:[{t:'Hareket sırası: Y1+ → Y1−',sq:'Y1+ Y1-'},{t:'İleride en az 2,9 saniye bekliyor',dw:['Y1+','Y1v'],mn:2.9},{t:'Sonunda silindir içeride',ph:1,c:'Y1',x:'in'}],
+  ip:['Geri dönüş sinyali makaradan geliyor. Bu sinyali bekletmen gerekiyor.','Kısma valfi hareketi yavaşlatır ama bekletmez. Sinyali geciktiren bir eleman var.','Makaralı valf 2 – ana valf 12 hortumunu sil, araya zaman gecikme valfi koy: 1 makaraya, 2 ana valfe.'],
+  nd:'Zaman gecikme valfi girişine sinyal geldiği andan itibaren ayarlanan süre kadar bekler, sonra çıkışını açar. Gerçekte içinde bir ayarlı kısma ve küçük bir hava tankı vardır: tank kısma üzerinden dolar, basınç yeterince yükselince 3/2 valf çevrilir.',
+  sh:'Pnömatik zaman valfleri basınç ve sıcaklıkla birkaç yüzde sapar. Hassas süre gerekiyorsa elektrikli zaman rölesi ya da PLC kullanılır.'},
+ {id:'s3',t:'Sürekli çevrim, temiz duruş',tp:'sira',konu:'Sıralı devre',zr:3,
+  sen:'Kollu (mandallı) bir anahtar “Çalış” konumundayken silindir durmadan ileri geri gitmeli. “Dur” konumuna alınınca o anki çevrimi tamamlayıp başlangıçta durmalı, yarıda kalmamalı. Silindirin iki ucunda da makaralı valf var.',
+  hd:'Çalış: sürekli çevrim. Dur: çevrimi bitir ve başlangıçta dur.',kur:['Paletteki parçalardan en fazla 1 tane ekle.'],pr:[EGN.and,EGN.or,EGN.t],max:1,
+  b(){const s=egA(EGN.src,-330,330),m=egA(EGN.mf,-140,370),K=egA(EGN.lev,-360,140),R0=egA(EGN.rol,-200,140),R1=egA(EGN.rol,-20,140),V=egA(EGN.v52p,200,140),Y=egA(EGN.y2,170,-120);
+   egL(s,'1',m,'1');egL(m,'2',K,'1');egL(m,'3',R0,'1');egL(m,'4',R1,'1');egL(m,'5',V,'1');egL(V,'4',Y,'A');egL(V,'2',Y,'B');egL(R1,'2',V,'12');R0.lm={y:Y.id,e:0};R1.lm={y:Y.id,e:1};return{K,R0,R1,V,Y1:Y}},
+  sol(r){const a=egA(EGN.and,-120,0);egL(r.K,'2',a,'1#0');egL(r.R0,'2',a,'1#1');egL(a,'2',r.V,'14')},
+  ph:[{n:'Çalış konumu',h:[['K','l']],dur:14},{n:'Dur konumu'}],
+  ck:[{t:'Çalışta durmadan ileri geri gidiyor (en az 3 çevrim)',cn:[0,'Y1+'],mn:3},{t:'Dur’a alınınca en fazla o anki çevrimi tamamlıyor',cn:[1,'Y1+'],mx:1},{t:'Sonunda başlangıçta (içeride) duruyor',ph:1,c:'Y1',x:'in'}],
+  ip:['Silindir yeni bir çevrime ancak iki şart birlikteyken başlamalı: anahtar Çalış’ta VE silindir başlangıçta.','Geri uçtaki makara (Y1−) “silindir başlangıçta” bilgisini verir.','İki basınç valfi (VE) ekle: girişlerine anahtarın 2 portu ile geri uç makarasının 2 portu, çıkışı ana valfin 14 pilotuna.'],
+  nd:'Yeni çevrim komutu (A+) “Çalış VE silindir başlangıçta” şartına bağlanınca anahtar kapatıldığında silindir hangi noktadaysa yolunu tamamlar, başlangıca dönünce şart sağlanmadığı için yeniden çıkmaz. Böylece makine her zaman bilinen bir konumda durur.',
+  sh:'Çevrim ortasında duran makine, tekrar çalıştırıldığında beklenmedik hareket yapabilir. Stop komutunun çevrimi tamamlatması, buna karşın acil durdurmanın her şeyi anında kesmesi gerekir: ikisi ayrı devrelerdir.'},
+ {id:'s4',t:'Sıkma ve delme (kaskad)',tp:'sira',konu:'Sıralı devre',zr:3,
+  sen:'A silindiri (Y1) parçayı sıkacak, B silindiri (Y2) delecek. Delme bitmeden sıkma açılmamalı: A+ → B+ → B− → A−. Bu sırada sinyal çakışması olur: A’yı geri alan b0 makarası, başlangıçta zaten basılıdır. Çakışmayı çözmek için bir grup valfiyle iki gruplu kaskad kurulmuş, iki hortum eksik.',
+  hd:'Start’a kısa bas: A+ → B+ → B− → A− sırası çalışsın ve başlangıçta dursun.',kur:['Sadece hortum ekleyebilirsin.','Grup valfi (G): 4 portu Grup I’i, 2 portu Grup II’yi besler. Aynı anda yalnız biri basınçlıdır.'],pr:[],max:0,
+  b(){const s=egA(EGN.src,-520,520),m=egA(EGN.mf,-330,560),t1=egA(EGN.t,-80,560),G=egA(EGN.v52p,-100,330),tI=egA(EGN.t,-260,250),tII=egA(EGN.t,120,250),a0=egA(EGN.rol,-560,330),S1=egA(EGN.v32,-560,140),a1=egA(EGN.rol,-360,140),b1=egA(EGN.rol,320,330),b0=egA(EGN.rol,320,140),VA=egA(EGN.v52p,-200,0),VB=egA(EGN.v52p,170,0),A=egA(EGN.y2,-230,-230),B=egA(EGN.y2,150,-230);
+   egL(s,'1',m,'1');egL(m,'2',a0,'1');egL(m,'3',VA,'1');egL(m,'4',G,'1');egL(m,'5',t1,'1');egL(t1,'2',VB,'1');egL(t1,'3',b1,'1');
+   egL(VA,'4',A,'A');egL(VA,'2',A,'B');egL(VB,'4',B,'A');egL(VB,'2',B,'B');
+   egL(G,'4',tI,'3');egL(tI,'1',VA,'14');egL(tI,'2',a1,'1');egL(G,'2',tII,'3');egL(tII,'1',VB,'12');egL(tII,'2',b0,'1');
+   egL(a0,'2',S1,'1');egL(S1,'2',G,'14');egL(a1,'2',VB,'14');
+   a0.lm={y:A.id,e:0};a1.lm={y:A.id,e:1};b0.lm={y:B.id,e:0};b1.lm={y:B.id,e:1};return{S:S1,G,A,B,b1,b0,VA}},
+  sol(r){egL(r.b1,'2',r.G,'12');egL(r.b0,'2',r.VA,'12')},
+  ph:[{n:'Start’a kısa bas',h:[['S','l']],dur:.4},{n:'Bekle'}],
+  ck:[{t:'Hareket sırası: A+ → B+ → B− → A−',sq:'A+ B+ B- A-'},{t:'Sonunda A başlangıçta',ph:1,c:'A',x:'in'},{t:'Sonunda B başlangıçta',ph:1,c:'B',x:'in'}],
+  ip:['B ileri uca gelince (b1) ne olmalı? Artık Grup I’in işi bitti.','b1, grup valfini Grup II’ye çevirmeli. Grup II hem B’yi geri alır hem de b0 makarasını besler.','b1 2 → grup valfi 12. b0 2 → A’nın valfinin 12 pilotu.'],
+  nd:'Kaskad yönteminde hareketler, aynı silindirin aynı grupta iki kez geçmeyeceği şekilde gruplara ayrılır: Grup I = A+ B+, Grup II = B− A−. Her an yalnızca bir grup basınçlı olduğu için, b0 makarası başlangıçta basılı olsa bile beslemesi Grup II’den geldiği sürece A’nın valfine çelişen sinyal gitmez. Grup değişimini her grubun son hareketinin sonu (b1) ve Start yapar.',
+  sh:'Kaskadda her grup değişimi bir valf daha ekler ve sinyal gecikir. Üçten fazla gruplu sıralarda pnömatik kaskad yerine adım (step) modülleri ya da PLC tercih edilir.'}
+);
+
+/* kısıtlı çöz ve değiştir */
+Object.assign(EGN,{p32:'3/2 NC, pnömatik pilot, yaylı',v52s:'5/2 bistabil, çift solenoid',v53c:'5/3 kapalı orta, çift solenoid',y1x:'Tek etkili, dış kuvvetle dönüş'});
+EGX.push(
+ {id:'k1',t:'İki 3/2 ile çift etkili',tp:'kisit',konu:'Valfler',zr:2,
+  sen:'Depoda 5/2 valf kalmamış. Elinde sadece iki tane 3/2 NC butonlu valf, bir T rakor, kaynak ve çift etkili silindir var.',
+  hd:'1. butona basınca silindir çıksın ve bırakınca olduğu yerde kalsın; 2. butona basınca geri dönsün.',kur:['Masadaki parçalar dışında parça ekleme, sadece hortum çek.'],pr:[],max:0,op:1,
+  b(){const s=egA(EGN.src,-150,330),t=egA(EGN.t,46,270),a=egA(EGN.v32,-130,120),c=egA(EGN.v32,150,120),y=egA(EGN.y2,20,-120);return{S:s,T:t,V1:a,V2:c,Y1:y}},
+  sol(r){egL(r.S,'1',r.T,'3');egL(r.T,'1',r.V1,'1');egL(r.T,'2',r.V2,'1');egL(r.V1,'2',r.Y1,'A');egL(r.V2,'2',r.Y1,'B')},
+  ph:[{n:'1. butona bas',h:[['V1','l']]},{n:'Bırak'},{n:'2. butona bas',h:[['V2','l']]},{n:'Bırak'}],
+  ck:[{t:'1. buton silindiri çıkarıyor',ph:0,c:'Y1',x:'out'},{t:'Bırakınca dışarıda kalıyor',ph:1,c:'Y1',x:'out'},{t:'2. buton geri döndürüyor',ph:2,c:'Y1',x:'in'},{t:'Bırakınca içeride kalıyor',ph:3,c:'Y1',x:'in'}],
+  ip:['Bir 5/2 valf aslında iki tane 3/2’nin yaptığı işi tek gövdede yapar.','Her valf silindirin bir tarafını beslesin; basılmayan valf o tarafı egzoza açar.','Kaynak → T → iki valfin 1 portu. 1. valfin 2 → silindir A, 2. valfin 2 → silindir B.'],
+  nd:'3/2 NC valf boştayken çıkışını egzoza açar. İki valf silindirin iki tarafına bağlanınca basılan taraf dolar, öbür taraf egzoza boşalır ve silindir hareket eder. İkisi de bırakılınca iki taraf da boşalır, silindiri itecek kuvvet kalmaz ve olduğu yerde durur.',
+  sh:'Valf adası ya da yedek parça sıkıntısında işe yarar. Dikkat: iki butona aynı anda basılırsa iki taraf da basınçlanır; kollu tarafın alanı küçük olduğu için silindir yavaşça çıkar.'},
+ {id:'k2',t:'VE elemanı olmadan çift el',tp:'kisit',konu:'Lojik',zr:2,
+  sen:'Çift el emniyeti lazım ama iki basınç valfi (VE) yok. Elinde iki 3/2 butonlu valf, kaynak ve tek etkili silindir var.',
+  hd:'Silindir sadece iki butona birlikte basılınca çıksın.',kur:['Masadaki parçalar dışında parça ekleme, sadece hortum çek.'],pr:[],max:0,op:1,
+  b(){const s=egA(EGN.src,-150,330),a=egA(EGN.v32,-130,140),c=egA(EGN.v32,150,140),y=egA(EGN.y1,20,-120);return{S:s,V1:a,V2:c,Y1:y}},
+  sol(r){egL(r.S,'1',r.V1,'1');egL(r.V1,'2',r.V2,'1');egL(r.V2,'2',r.Y1,'A')},
+  ph:[{n:'Sadece 1. buton',h:[['V1','l']]},{n:'Sadece 2. buton',h:[['V2','l']]},{n:'İki buton birlikte',h:[['V1','l'],['V2','l']]},{n:'Bırak'}],
+  ck:[{t:'Tek elle (1. buton) çıkmıyor',ph:0,c:'Y1',x:'in'},{t:'Tek elle (2. buton) çıkmıyor',ph:1,c:'Y1',x:'in'},{t:'İki buton birlikte çıkarıyor',ph:2,c:'Y1',x:'out'},{t:'Bırakınca geri dönüyor',ph:3,c:'Y1',x:'in'}],
+  ip:['Havanın silindire ulaşması için iki valften de geçmesi gerekse ne olurdu?','Valfleri yan yana değil, arka arkaya düşün.','Kaynak → 1. valf 1; 1. valf 2 → 2. valf 1; 2. valf 2 → silindir A.'],
+  nd:'Seri bağlı iki valf VE işlevi görür: hava ikinci valfe ancak birinci açıkken ulaşır, silindire de ancak ikisi birlikte açıkken gider. Paralel bağlantı (VEYA) ise kaçak yapar.',
+  sh:'Seri bağlantı basit ama tek başına güvenli çift el kumandası sayılmaz: bir buton bantla basılı tutulursa öbürüyle tek elle çalıştırılabilir. Gerçek preslerde eş zamanlılık şartı arayan hazır çift el blokları kullanılır.'},
+ {id:'k3',t:'Bistabil olmadan hafıza',tp:'kisit',konu:'Lojik',zr:3,
+  sen:'Start’a bir kez basınca silindir çıkmalı ve dışarıda kalmalı, Stop’a basınca dönmeli. Ama bistabil valf yok: elinde Start (3/2 NC), Stop (3/2 NO), pnömatik pilotlu bir 3/2 valf, VEYA elemanı ve T rakor var.',
+  hd:'Start’a kısa bas: silindir çıkıp dışarıda kalsın. Stop’a bas: geri dönsün ve öyle kalsın.',kur:['Masadaki parçalar dışında parça ekleme, sadece hortum çek.','Pilotlu valfin 12 girişi havayla kumanda edilir.'],pr:[],max:0,op:1,
+  b(){const s=egA(EGN.src,-330,360),m=egA(EGN.mf,-140,400),st=egA(EGN.v32,-360,180),sp=egA(EGN.v32o,-110,180),o=egA(EGN.or,-300,30),p=egA(EGN.p32,60,180),t=egA(EGN.t,120,40),y=egA(EGN.y1,60,-150);egL(s,'1',m,'1');egL(m,'2',st,'1');egL(m,'3',sp,'1');return{Start:st,Stop:sp,OR:o,P:p,T:t,Y1:y}},
+  sol(r){egL(r.Start,'2',r.OR,'1#0');egL(r.OR,'2',r.P,'12');egL(r.Stop,'2',r.P,'1');egL(r.P,'2',r.T,'1');egL(r.T,'2',r.Y1,'A');egL(r.T,'3',r.OR,'1#1')},
+  ph:[{n:'Start’a kısa bas',h:[['Start','l']],dur:.5},{n:'Bekle'},{n:'Stop’a bas',h:[['Stop','l']],dur:1},{n:'Bekle'}],
+  ck:[{t:'Start bırakılınca silindir dışarıda kalıyor',ph:1,c:'Y1',x:'out'},{t:'Stop’tan sonra içeri dönüp orada kalıyor',ph:3,c:'Y1',x:'in'}],
+  ip:['Pilotlu valf açıkken kendi çıkışındaki havayı kendi pilotuna geri verse ne olur?','VEYA elemanı Start sinyalini ve valfin kendi çıkışını birleştirebilir. Stop ise bu döngüyü kesmeli.','Start 2 → VEYA giriş, VEYA çıkış → pilot 12; Stop 2 → pilotlu valf 1; pilotlu valf 2 → T → silindir A ve VEYA’nın öbür girişi.'],
+  nd:'Buna mühürleme (kendini tutma) denir: valf açılınca çıkışındaki hava VEYA üzerinden kendi pilotuna döner ve Start bırakılsa da valf açık kalır. Stop (NO) valfin beslemesini keser; çıkış boşalınca pilot da düşer ve devre sıfırlanır. Bistabil valfin işini birkaç basit elemanla yaparsın.',
+  sh:'Mühürlemenin bir avantajı var: hava kesilip geri geldiğinde devre kendiliğinden çalışmaz, Start beklenir. Bistabil valf ise kaldığı konumu hatırlar. PDF’teki 21. soru (enerji gelince kendiliğinden hareket etmesin) tam bu fark üzerine.'},
+ {id:'d1',t:'Strokun ortasında dursun',tp:'degistir',konu:'Valfler',zr:2,
+  sen:'Devre çalışıyor: bobine dokununca silindir uca kadar gidiyor. Yeni istek: operatör bobini bıraktığı anda silindir strokun neresindeyse orada durmalı ve dış yük altında kaymamalı.',
+  hd:'Bobin bırakılınca silindir olduğu yerde dursun, iki tarafında da hava kilitli kalsın.',kur:['En fazla 1 elemanı değiştir: elemanı seç, ⇄ Değiştir.','Yeni parça ekleme.'],pr:[],max:0,chg:1,
+  b(){const r=egB52({v:EGN.v52s});egL(r.v,'4',r.y,'A');egL(r.v,'2',r.y,'B');return{V:r.v,Y1:r.y}},
+  sol(r){r.V.k=ix(EGN.v53c);r.V.ep=S[r.V.k].v.nm},
+  ph:[{n:'Sol bobine kısa dokun',h:[['V','l']],dur:.8},{n:'Bırak'},{n:'Sağ bobine bas',h:[['V','r']]},{n:'Bırak'}],
+  ck:[{t:'Bırakınca strokun ortasında duruyor',ph:1,c:'Y1',rg:[.12,.88]},{t:'Durduğunda iki tarafta da hava kilitli',ph:1,c:'Y1',tr:1},{t:'Sağ bobinle geri dönüyor',ph:2,c:'Y1',x:'in'}],
+  ip:['Bistabil valf son komutu hatırlar, silindir uca kadar gider. Bırakınca “hiçbir şey yapmayan” bir konum lazım.','3 konumlu valflerin ortası yaylarla merkezlenir. Hangi orta konum havayı içeride hapseder?','Valfi seç, ⇄ Değiştir ile “5/3 kapalı orta, çift solenoid” yap.'],
+  nd:'5/3 kapalı orta valfte bobin bırakılınca yaylar sürgüyü ortaya getirir ve tüm portlar kapanır. Silindirin iki odasındaki hava hapsolur, piston iki hava yastığı arasında kalır. Egzoz orta valf de silindiri durdurur ama odalar boşaldığı için dış yük silindiri kaydırır.',
+  sh:'Hapsolmuş hava sıkışabildiği için konum tutma tam rijit değildir, valf içi kaçaklarla zamanla kayabilir (PDF 32). Uzun süre tutmak için pilot kumandalı çekvalf ya da mil kilidi kullanılır.'},
+ {id:'d2',t:'Hava kesilince geri çekilsin',tp:'degistir',konu:'Güvenlik',zr:2,
+  sen:'Bir koruma kapağını açan silindir var. Güvenlik istiyor ki hava kesildiğinde (ya da buton bırakıldığında) silindir kendiliğinden içeri çekilsin. Şu an dönüşü dış kuvvete bağlı.',
+  hd:'Butonla çıksın, bırakınca dönsün; butona basılıyken hava kesilse bile kendiliğinden içeri dönsün.',kur:['En fazla 1 elemanı değiştir: elemanı seç, ⇄ Değiştir.','Yeni parça ekleme.'],pr:[],max:0,chg:1,
+  b(){const s=egA(EGN.src,-150,200),v=egA(EGN.v32,20,170),y=egA(EGN.y1x,280,20);egL(s,'1',v,'1');egL(v,'2',y,'A');return{V:v,Y1:y}},
+  sol(r){r.Y1.k=ix(EGN.y1)},
+  ph:[{n:'Butona bas',h:[['V','l']]},{n:'Bırak'},{n:'Tekrar bas',h:[['V','l']]},{n:'Basılıyken hava kesildi',h:[['V','l']],air0:1}],
+  ck:[{t:'Butonla çıkıyor',ph:0,c:'Y1',x:'out'},{t:'Bırakınca geri dönüyor',ph:1,c:'Y1',x:'in'},{t:'Hava kesilince kendiliğinden içeri dönüyor',ph:3,c:'Y1',x:'in'}],
+  ip:['Hava yokken silindiri hareket ettirebilecek tek şey nedir?','Hava kesilince enerjiyi yay verir. Yay hangi yöne itmeli?','Silindiri seç, ⇄ Değiştir ile “Tek etkili, yay içeride” yap.'],
+  nd:'Yay içeride tek etkili silindir enerjisini yaydan alarak döner: hava kesilse de, valf egzoza açılsa da yay pistonu içeri iter. Bu yüzden “güvenli konuma dönüş” gereken yerlerde yaylı silindir ya da yaylı valf seçilir.',
+  sh:'Güvenli konum her makinede aynı değildir: bazen kapanmak, bazen açık kalmak güvenlidir. Risk değerlendirmesiyle hangisi olduğunu belirleyip silindir ve valfi buna göre seç.'},
+ {id:'d3',t:'Geri butonunu kaldır',tp:'degistir',konu:'Sıralı devre',zr:2,
+  sen:'Silindir Start ile çıkıyor, operatör ayrıca “Geri” butonuna basıp döndürüyor. Yeni istek: Geri butonu kalksın, silindir ileri uca gelince kendiliğinden dönsün.',
+  hd:'Start’a kısa bas: silindir çıksın ve ileri uca gelince kendiliğinden dönsün.',kur:['En fazla 1 elemanı değiştir: elemanı seç, ⇄ Değiştir.','Yeni parça ekleme.','Makaralı valfi seçince hangi silindir ucunun tetikleyeceğini seçebilirsin.'],pr:[],max:0,chg:1,
+  b(){const r=egAuto();const ri=r.R;ri.k=ix(EGN.v32);delete ri.lm;egL(r.S,'2',r.V,'14');egL(ri,'2',r.V,'12');return{S:r.S,G:ri,V:r.V,Y1:r.Y}},
+  sol(r){r.G.k=ix(EGN.rol);r.G.lm={y:r.Y1.id,e:1}},
+  ph:[{n:'Start’a kısa bas',h:[['S','l']],dur:.4},{n:'Bekle'}],
+  ck:[{t:'Hareket sırası: Y1+ → Y1−',sq:'Y1+ Y1-'},{t:'Sonunda silindir içeride',ph:1,c:'Y1',x:'in'}],
+  ip:['Geri butonunu silindirin kendisi basabilseydi?','Butonlu valf yerine silindir mili değince çevrilen bir valf var.','Geri valfini seç, ⇄ ile “3/2 NC, makaralı, yaylı” yap. Sonra makarayı “Y1 ileri ucu”na bağla.'],
+  nd:'Makaralı valf (sınır valfi), silindir milindeki kam ya da plaka değince çevrilir ve operatörün yerine sinyal verir. Böylece insan müdahalesi olmadan otomatik çevrim kurulur.',
+  sh:'Makaralı valf monte edilirken mil makaraya tam dik değil, rampa ile yaklaşmalı. Yoksa makara kırılır. Bağlantı ayarında silindirin gerçekten uca geldiğinden emin ol.'}
+);
+
+/* hesaplama egzersizleri: her açılışta yeni değerler */
+const egPick=a=>a[Math.floor(Math.random()*a.length)],egF2=(x,d=2)=>(+x).toLocaleString('tr-TR',{minimumFractionDigits:0,maximumFractionDigits:d}),egRod={20:8,25:10,32:12,40:16,50:20,63:20,80:25,100:25},egStd=[16,20,25,32,40,50,63,80,100,125];
+EGX.push(
+ {id:'h1',t:'Sıkma kuvvetinden basınca',tp:'hesap',konu:'Kuvvet',zr:1,sen:'Pnömatik bir clamp ürüne belirli bir kuvvetle bastırmalı. Silindir çapı belli; regülatörü kaç bara ayarlamalısın?',hd:'Gerekli regülatör basıncını hesapla.',kur:['İdeal koşullar: sürtünme ve kayıp yok, kuvvet doğrudan aktarılıyor.','Cevap %3 toleransla kontrol edilir.'],pr:[],ck:[{t:'Regülatör basıncı (bar)'}],
+  gen(){for(;;){const F=egPick([200,250,300,350,400,450,500,600,700,800]),D=egPick([20,25,32,40,50]),A=Math.PI*D*D/4,pb=F/A*10;if(pb>=1.5&&pb<=8)return{txt:`Clamp ürüne en fazla <b>${F} N</b> kuvvet uygulamalı. Silindir çapı <b>Ø${D} mm</b>.`,q:[{l:'Gerekli regülatör basıncı',u:'bar',a:pb,tol:.03}],st:[`Piston alanı: A = π·D²/4 = π·${D}²/4 = <b>${egF2(A,1)} mm²</b>`,`Basınç: p = F / A = ${F} / ${egF2(A,1)} = ${egF2(F/A,4)} N/mm² (MPa)`,`1 MPa = 10 bar → p = <b>${egF2(pb,2)} bar</b>`]}}},
+  nd:'Kuvvet = basınç × alan. Alan çapın karesiyle büyür: çapı iki katına çıkarmak aynı basınçta dört kat kuvvet verir.',sh:'Gerçekte sürtünme için %10–15 pay bırakılır ve regülatör hesaplanan değerin biraz üstüne ayarlanır. Ürün zarar görebilecekse basınç bir manometreyle doğrulanır.'},
+ {id:'h2',t:'İleri ve geri kuvvet',tp:'hesap',konu:'Kuvvet',zr:1,sen:'Çift etkili silindirin ileri ve geri kuvvetleri aynı değildir: geri harekette piston kolu alanın bir kısmını kaplar.',hd:'Teorik ileri ve geri kuvvetleri hesapla.',kur:['Sürtünme yok sayılır.','Cevaplar %3 toleransla kontrol edilir.'],pr:[],ck:[{t:'İleri kuvvet (N)'},{t:'Geri kuvvet (N)'}],
+  gen(){const D=egPick([32,40,50,63]),d=egRod[D],pb=egPick([4,5,6,7]),A=Math.PI*D*D/4,a=Math.PI*d*d/4,F1=A*pb/10,F2=(A-a)*pb/10;return{txt:`Silindir çapı <b>Ø${D} mm</b>, piston kolu çapı <b>Ø${d} mm</b>, çalışma basıncı <b>${pb} bar</b>.`,q:[{l:'İleri kuvvet',u:'N',a:F1,tol:.03},{l:'Geri kuvvet',u:'N',a:F2,tol:.03}],st:[`p = ${pb} bar = ${egF2(pb/10,1)} N/mm²`,`İleri alan A = π·${D}²/4 = ${egF2(A,1)} mm² → F ileri = ${egF2(A,1)} × ${egF2(pb/10,1)} = <b>${egF2(F1,0)} N</b>`,`Kol alanı a = π·${d}²/4 = ${egF2(a,1)} mm² → geri alan = A − a = ${egF2(A-a,1)} mm²`,`F geri = ${egF2(A-a,1)} × ${egF2(pb/10,1)} = <b>${egF2(F2,0)} N</b>`]}},
+  nd:'Geri harekette hava pistonun kollu tarafına etki eder; kolun kesit alanı kadar daha az alan vardır. Bu yüzden aynı basınçta geri kuvvet her zaman daha düşüktür.',sh:'Yükü geri harekette çeken silindirlerde (ör. kaldırma) hesabı geri kuvvetle yap. İleri ve geri farklı kuvvet istiyorsan bir hatta regülatör kullanırsın.'},
+ {id:'h3',t:'Silindir boyutlandırma',tp:'hesap',konu:'Boyutlandırma',zr:2,sen:'Dikey çalışan silindir bir yükü kaldıracak. Emniyet katsayısıyla gereken çapı bul, sonra standart çaplardan uygun olanı seç.',hd:'Minimum çapı hesapla ve standart çapı seç.',kur:['g = 9,81 m/s². Sürtünme emniyet katsayısının içinde sayılır.','Standart çaplar: 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 mm.','Minimum çap %3 toleransla, standart çap tam olarak kontrol edilir.'],pr:[],ck:[{t:'Minimum çap (mm)'},{t:'Seçilen standart çap (mm)'}],
+  gen(){const m=egPick([20,30,40,50,60,80,100,120,150]),pb=egPick([5,6]),k=2,F=m*9.81*k,A=F/(pb/10),D=Math.sqrt(4*A/Math.PI),Ds=egStd.find(x=>x>=D);return{txt:`Yük <b>${m} kg</b>, çalışma basıncı <b>${pb} bar</b>, hareket <b>dikey</b>, emniyet katsayısı <b>${k}</b>.`,q:[{l:'Gereken minimum çap',u:'mm',a:D,tol:.03},{l:'Seçilen standart çap',u:'mm',a:Ds,tol:0}],st:[`Yük kuvveti: F = m·g·S = ${m} × 9,81 × ${k} = <b>${egF2(F,0)} N</b>`,`Gereken alan: A = F / p = ${egF2(F,0)} / ${egF2(pb/10,1)} = ${egF2(A,0)} mm²`,`Çap: D = √(4A/π) = √(4 × ${egF2(A,0)} / π) = <b>${egF2(D,1)} mm</b>`,`Bundan büyük ilk standart çap: <b>Ø${Ds} mm</b>`]}},
+  nd:'Dikey kaldırmada silindir yükün ağırlığını taşır; emniyet katsayısı sürtünmeyi, hızlanmayı ve basınç dalgalanmasını karşılar. Hesaplanan çap hiçbir zaman aşağı yuvarlanmaz, bir üst standarda çıkılır.',sh:'Dikey yükte hava kesilince ne olacağını da düşün: pilot kumandalı çekvalf ya da mekanik kilitli silindir gerekebilir.'},
+ {id:'h4',t:'Debi ve hava tüketimi',tp:'hesap',konu:'Hava tüketimi',zr:3,sen:'Silindirin belirli sürede çıkması isteniyor. Valf ve hortum seçmek için gereken debiyi, kompresör için de çevrim başına tüketimi bulmalısın.',hd:'İleri hareket için gereken debiyi ve çevrim başına hava tüketimini hesapla.',kur:['Atmosfer basıncı 1 bar alınır: serbest hava = sıkıştırılmış hacim × (p + 1).','Sonuçlar normal litre (Nl) cinsinden, %4 toleransla kontrol edilir.'],pr:[],ck:[{t:'İleri hareket debisi (Nl/dk)'},{t:'Çevrim başına tüketim (Nl)'}],
+  gen(){const D=egPick([32,40,50,63]),d=egRod[D],sMm=egPick([100,150,200,250,300]),t=egPick([.5,.8,1]),pb=6,A=Math.PI*D*D/4,a=Math.PI*d*d/4,V1=A*sMm/1e6,V2=(A-a)*sMm/1e6,Q=V1*(pb+1)/t*60,C=(V1+V2)*(pb+1);return{txt:`Çap <b>Ø${D} mm</b>, piston kolu <b>Ø${d} mm</b>, strok <b>${sMm} mm</b>, çalışma basıncı <b>${pb} bar</b>. Silindir <b>${egF2(t,1)} s</b>’de çıkmalı.`,q:[{l:'İleri hareket debisi',u:'Nl/dk',a:Q,tol:.04},{l:'Çevrim başına tüketim',u:'Nl',a:C,tol:.04}],st:[`İleri hacim: V₁ = A·s = ${egF2(A,1)} mm² × ${sMm} mm = ${egF2(V1,3)} L`,`Geri hacim: V₂ = (A − a)·s = ${egF2(A-a,1)} × ${sMm} = ${egF2(V2,3)} L`,`Serbest havaya çevir: × (p + 1) = × ${pb+1}`,`Debi = ${egF2(V1,3)} × ${pb+1} / ${egF2(t,1)} s × 60 = <b>${egF2(Q,1)} Nl/dk</b>`,`Çevrim başına tüketim = (${egF2(V1,3)} + ${egF2(V2,3)}) × ${pb+1} = <b>${egF2(C,2)} Nl</b>`]}},
+  nd:'Silindir her strokta kendi hacmini basınçlı havayla doldurur. Kompresör atmosferden hava çektiği için tüketim (p + 1) katsayısıyla serbest havaya çevrilir. Debiyi hareket süresi belirler: aynı silindiri iki kat hızlı sürmek iki kat debi ister.',sh:'Valf seçerken bu debinin üstünde nominal debisi olan valf seç; hortum ve rakorlar da aynı debiyi taşımalı. Hortum hacmi de her çevrimde dolup boşalır, uzun hortumlarda tüketime eklenir.'}
+);
+let EGC=null;
+const egNum=v=>{const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(x)?x:null};
+function egCalcNew(){const ex=EGX.find(e=>e.id===egSel);EGC={ex,g:ex.gen(),v:[],res:null,shown:false};egScr='calc';egDraw()}
+function egCalc(){const C=EGC,ex=C.ex,g=C.g,ok=C.res&&C.res.every(x=>x);
+ let h=`<div class="akh"><button class="akx" data-e="back" aria-label="${T('Geri')}">‹</button><div class="akt"><b>${esc(T(ex.t))}</b><small>${esc(T(ex.konu))}</small></div>${egGear(ex.zr)}</div><div class="akbd egdt">`;
+ h+=`<div class="akrk egq">${g.txt}</div><ul class="egkr">${ex.kur.map(k=>`<li>${esc(T(k))}</li>`).join('')}</ul>`;
+ h+=g.q.map((q,i)=>{const st=C.res?(C.res[i]?'ok':'no'):'';return`<label class="egin ${st}"><span>${esc(T(q.l))}</span><span class="egiw"><input inputmode="decimal" autocomplete="off" data-i="${i}" value="${esc(C.v[i]??'')}"${ok?' disabled':''}><em>${q.u}</em><i>${st==='ok'?'✓':st==='no'?'✗':''}</i></span></label>`}).join('');
+ if(C.res&&!ok)h+=`<p class="egtip">${T('Bazı sonuçlar tutmadı. Birimlere ve ara adımlara tekrar bak.')}</p>`;
+ if(ok||C.shown){h+=`<div class="egnd" style="margin-top:12px"><b>${ok?T('Doğru!'):T('Çözüm')}</b><ol class="egsteps">${g.st.map(x=>`<li>${x}</li>`).join('')}</ol><b>${T('Neden böyle?')}</b><p>${esc(T(ex.nd))}</p><b>${T('Sahada')}</b><p>${esc(T(ex.sh))}</p></div>`}
+ h+='</div><div class="akft">';
+ h+=ok||C.shown?`<button data-e="lib2" style="flex:1">${T('Kütüphane')}</button><button class="p" data-e="calcnew">${T('Yeni değerlerle')}</button>`:`<button data-e="calcsol" style="flex:1">${T('Çözümü göster')}</button><button class="p" data-e="calcchk">${T('Kontrol et')}</button>`;
+ return h+'</div>'}
+
+/* kütüphane */
+const EGZN=['','Kolay','Orta','Zor'],EGZC=['','#168a3c','#d97706','#c0392b'];
+function egGear(n,lab){const cx=16,cy=17,R=12,pt=a=>[cx+R*Math.cos(a*Math.PI/180),cy-R*Math.sin(a*Math.PI/180)];let seg='';
+ for(let i=0;i<3;i++){const a0=180-i*60-3,a1=180-(i+1)*60+3,p0=pt(a0),p1=pt(a1);seg+=`<path d="M${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A${R} ${R} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}" style="fill:none;stroke-width:3.6;stroke-linecap:butt;stroke:${i<n?EGZC[n]:'currentColor'};stroke-opacity:${i<n?1:.22}"/>`}
+ const na=180-(n-.5)*60,q=[cx+9*Math.cos(na*Math.PI/180),cy-9*Math.sin(na*Math.PI/180)];
+ return`<span class="egz" title="${T('Zorluk')}: ${T(EGZN[n])}" aria-label="${T('Zorluk')}: ${T(EGZN[n])}"><svg viewBox="0 0 32 20" aria-hidden="true"><g fill="none" stroke-width="3.6">${seg}</g><line x1="${cx}" y1="${cy}" x2="${q[0].toFixed(2)}" y2="${q[1].toFixed(2)}" style="stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none"/><circle cx="${cx}" cy="${cy}" r="2.2" style="fill:currentColor;stroke:none"/></svg>${lab?`<span>${T(EGZN[n])}</span>`:''}</span>`}
+function egLib(){const TO=Object.keys(EGT),fit=x=>(!egF.zr||x.zr===egF.zr)&&(egF.du==='all'||!EGD.s[x.id]),done=EGX.filter(x=>EGD.s[x.id]).length;
+ const cnt=tp=>{const a=EGX.filter(x=>x.tp===tp);return a.filter(x=>EGD.s[x.id]).length+'/'+a.length};
+ let h=`<div class="akh"><button class="akx" data-e="close" aria-label="${T('Kapat')}">✕</button><div class="akt"><b>${T('Egzersiz')}</b><small>${T('Editörde çöz, simülatör kontrol etsin')}</small></div><span class="akc">✓ ${done}/${EGX.length}</span></div><div class="akbd">`;
+ h+=`<div class="egfl"><div class="egtps"><button class="egch${egF.tp==='all'?' on':''}" data-f="tp" data-v="all">${T('Tümü')}</button>${TO.map(k=>`<button class="egch${egF.tp===k?' on':''}" data-f="tp" data-v="${k}"><i class="egdot" style="background:${EGTM[k].c}"></i>${esc(T(EGT[k]))} <small>${cnt(k)}</small></button>`).join('')}</div>`;
+ h+=`<div>${[0,1,2,3].map(n=>`<button class="egch${egF.zr===n?' on':''}" data-f="zr" data-v="${n}">${n?egGear(n,1):T('Her zorluk')}</button>`).join('')}<button class="egch egtg2${egF.du==='no'?' on':''}" data-f="du" data-v="${egF.du==='no'?'all':'no'}">${T('Sadece çözülmeyenler')}</button></div></div>`;
+ let any=false;
+ (egF.tp==='all'?TO:[egF.tp]).forEach(tp=>{const L=EGX.filter(x=>x.tp===tp&&fit(x));if(!L.length)return;any=true;
+  h+=`<div class="egsec"><span class="egdot" style="background:${EGTM[tp].c}"></span><div><b>${esc(T(EGT[tp]))}</b><small>${esc(T(EGTM[tp].d))}</small></div><em>${cnt(tp)}</em></div>`;
+  h+=L.map(x=>{const s=EGD.s[x.id],ip=!s&&LS.g(EG_C+x.id);return`<button class="egcd${s?' dn':''}" data-e="open" data-id="${x.id}" style="--tc:${EGTM[tp].c}"><span class="egct"><b>${esc(T(x.t))}</b><small>${esc(T(x.hd))}</small><span class="egmeta">${esc(T(x.konu))}${ip?' · <span class="egip2">'+T('devam ediyor')+'</span>':''}</span></span><span class="egcr">${s?`<span class="egok" title="${s===2?T('Çözüldü (çözüme bakıldı)'):T('Çözüldü')}">${s===2?'✓·':'✓'}</span>`:''}${egGear(x.zr)}</span></button>`}).join('')});
+ if(!any)h+=`<p class="egempty">${T('Bu filtrelere uyan egzersiz yok.')}</p>`;
+ return h+`<p class="egfoot">${T('Egzersizler sırasız: istediğini seç. Yarım bıraktığın devre kaydedilir. Hesapla egzersizleri her açılışta yeni değerler getirir.')}</p></div>`}
+function egDetail(){const x=EGX.find(e=>e.id===egSel),s=EGD.s[x.id],ip=LS.g(EG_C+x.id),tm=EGTM[x.tp];
+ let h=`<div class="akh"><button class="akx" data-e="back" aria-label="${T('Geri')}">‹</button><div class="akt"><b>${esc(T(x.t))}</b><small>${esc(T(x.konu))}</small></div>${egGear(x.zr,1)}</div><div class="akbd egdt">`;
+ h+=`<div class="egband" style="--tc:${tm.c}">${egBadge(x.tp)}<span>${esc(T(tm.d))}</span>${s?`<em>✓ ${s===2?T('Çözüldü (çözüme bakıldı)'):T('Çözüldü')}</em>`:''}</div>`;
+ h+=`<p class="egsen">${x.tp==='ariza'?`<b>${T('Belirti')}:</b> `:''}${esc(T(x.sen))}</p><div class="eghd"><b>${T('Hedef')}</b><p>${esc(T(x.hd))}</p></div>`;
+ h+=`<div class="aksec">${T('Kurallar')}</div><ul class="egkr">${x.kur.map(k=>`<li>${esc(T(k))}</li>`).join('')}</ul>`;
+ if(x.pr.length)h+=`<div class="aksec">${T('Kullanabileceğin parçalar')}</div><div class="egpr">${x.pr.map(n=>`<span>${akSym(ix(n))}<span>${esc(T(n))}</span></span>`).join('')}</div>`;
+ h+=`<div class="aksec">${x.tp==='hesap'?T('Ne soruluyor?'):T('Kontrol edilecekler')}</div><ul class="egcl">${x.ck.map(k=>`<li>${esc(T(k.t))}</li>`).join('')}${x.max!=null?`<li>${x.max?T('En fazla')+' '+x.max+' '+T('parça eklenebilir'):T('Yeni parça eklenmez')}</li>`:''}${x.chg?`<li>${T('En fazla')} ${x.chg} ${T('eleman değiştirilebilir')}</li>`:''}</ul>`;
+ return h+`</div><div class="akft">${x.tp==='hesap'?`<button class="p" data-e="go">${T('Başla')}</button>`:ip?`<button data-e="fresh" style="flex:1">${T('Baştan başla')}</button><button class="p" data-e="go">${s?T('Devreyi aç'):T('Devam et')}</button>`:`<button class="p" data-e="go">${T('Başla')}</button>`}</div>`}
+function egDraw(){$('eg').innerHTML=egScr==='calc'?egCalc():egScr==='det'?egDetail():egLib()}
+function egOpenUI(){closeDr();EGD=egLoad();egScr='lib';$('eg').hidden=false;egDraw()}
+$('eg').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f&&!f.disabled){const g=f.dataset.f;egF[g]=g==='zr'?+f.dataset.v:f.dataset.v;egDraw();return}
+ const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
+ if(a==='close'){$('eg').hidden=true;return}
+ if(a==='open'){egSel=b.dataset.id;egScr='det';egDraw();$('eg').querySelector('.akbd').scrollTop=0;return}
+ if(a==='back'){egScr=egScr==='calc'?'det':'lib';egDraw();return}
+ if(a==='go'){if(EGX.find(e=>e.id===egSel).tp==='hesap'){egCalcNew();return}egStart(egSel,false);return}
+ if(a==='calcnew'){egCalcNew();return}
+ if(a==='lib2'){egScr='lib';egDraw();return}
+ if(a==='calcsol'){EGC.shown=true;EGD.v[egSel]=1;egSave();egDraw();return}
+ if(a==='calcchk'){const C=EGC;C.v=[...$('eg').querySelectorAll('.egin input')].map(x=>x.value);C.res=C.g.q.map((q,i)=>{const v=egNum(C.v[i]);return v!=null&&(q.tol?Math.abs(v-q.a)<=Math.abs(q.a)*q.tol:Math.abs(v-q.a)<1e-9)});if(C.res.every(x=>x)){EGD.s[egSel]=EGD.s[egSel]||(EGD.v[egSel]?2:1);egSave()}egDraw();return}
+ if(a==='fresh'){LS.d(EG_C+egSel);egStart(egSel,true)}});
+$('egb').onclick=egOpenUI;
 </script></body></html>
 
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script>
