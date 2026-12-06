@@ -250,6 +250,28 @@ div.akfc{animation:none}.akfc .akfcsym{display:grid;place-items:center;width:100
 .akkin input:focus{outline:none;border-color:var(--acc)}.akkin input.ok{border-color:#168a3c;color:#168a3c}.akkin input.no{border-color:#c0392b;color:#c0392b}
 .akkin span{font-weight:800;font-size:17px;color:var(--mut)}
 .akkhint{margin:0;color:var(--mut);font-size:12px}
+/* Uygulama turu */
+#tuc .tus{display:flex;flex-direction:column;gap:5px}.tuch{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.tuch b{color:var(--acc)}
+.tupr{display:block;height:4px;border-radius:3px;background:var(--line);overflow:hidden}.tupr i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.tuhn{margin-top:6px;padding:7px 10px;border-radius:9px;background:#fff6d6;color:#6b4e00;font-size:13px;line-height:1.35}
+:root[data-theme="dark"] .tuhn{background:#3a3115;color:#ffe08a}
+.tuchs{display:flex;flex-direction:column;gap:7px;margin-top:10px}.tuchs button{height:44px;border-radius:12px;font-weight:700;font-size:15px}
+.tubs{background:none!important;border:0!important;color:var(--acc)!important;font-weight:700;font-size:13px;padding:6px 4px!important;box-shadow:none!important}
+#tuc .tub2 span{flex:1;display:flex;justify-content:center}
+#tuw{position:fixed;inset:0;z-index:95;background:rgba(8,20,24,.62);display:flex;align-items:center;justify-content:center;padding:18px;animation:aku .25s ease-out}
+.tuwc{background:var(--card);color:var(--ink);border-radius:22px;padding:22px 20px 16px;max-width:380px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.tuwl{width:64px;height:64px;margin:0 auto 2px}.tuwl svg{width:100%;height:100%}
+.tuwc h2{margin:0;font-size:21px;text-align:center}.tuwc p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mut);text-align:center}
+.tuwc ul{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.tuwc li{font-size:13px;font-weight:600;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}.tuwc li.dn{opacity:.5;text-decoration:line-through}
+.tuwc button{height:48px;border-radius:14px;font-size:15px;font-weight:700}.tuwc small{text-align:center;color:var(--mut);font-size:12px}
+.lsr.tur1 span small{display:block;font-size:11.5px;color:var(--mut);font-weight:400;margin-top:2px}
+.turch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.turch button{font-size:12px;padding:6px 10px;border-radius:999px}.turch button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+/* tur akıcılık: konumlar transform ile, katmanlar GPU'da */
+#tuh{left:0!important;top:0!important;transition:transform .18s ease-out,opacity .2s!important;will-change:transform}
+.tubl{left:0!important;top:0!important;will-change:transform}
+.tur{left:0!important;top:0!important;will-change:transform,opacity;animation:tup2 1.2s ease-in-out infinite!important;transition:transform .18s ease-out}
+@keyframes tup2{50%{opacity:.35}}
+#tuc{transition:top .2s ease-out,bottom .2s ease-out;will-change:top,bottom}
 /* ===== Egzersiz ===== */
 #egb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:8px 0 0;border-radius:14px;background:var(--card);border:2px solid var(--acc);color:var(--ink)}
 #egb .akbi{width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none}#egb .akbi svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -340,7 +362,7 @@ body.egon #info{top:124px!important}body.egon #lb,body.egon #zb{top:126px!import
 <button id="akb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span><span><b>Akademi</b><small>Sembolleri oyunla öğren</small></span></button><button id="egb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg></span><span><b>Egzersiz</b><small>Devrede çöz, simülatör kontrol etsin</small></span></button><details class="dsec" open><summary>Öğren</summary><div id="lsl"></div></details><h4>Projelerim</h4><button id="pnew" class="wide p">＋ Yeni proje</button><button id="fnew" class="wide">＋ Yeni klasör</button><div id="plist"></div>
 <details class="dsec"><summary>Araçlar</summary><div class="chips"><button id="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span>Örnek devre (yeni projede aç)</span></button><button id="be"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V6M4 10l4-4 4 4M16 4v14M12 14l4 4 4-4"/></svg><span>Dışa / içe aktar</span></button><button id="bc" class="dng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Devreyi temizle</span></button></div></details><div id="dft"><button id="bst" class="ib" type="button" aria-label="Ayarlar">⚙</button></div></aside></div><div id="ar" hidden><div><b id="art"></b><pre id="arb"></pre><button id="aro" class="p">Tamam</button></div></div>
 <div id="sw" hidden><div id="swb"></div><div id="swp"><div class="swh"><b>Değiştir</b><button id="swx" type="button" class="ib" aria-label="Kapat">✕</button></div><p>Aynı türden bir eleman seç; bağlantılar korunur</p><div id="swg"></div></div></div>
-<div id="st" hidden><div id="stb"></div><div id="stp"><div class="swh"><b>Ayarlar</b><button id="stx" type="button" class="ib" aria-label="Kapat">✕</button></div><h4>Tema</h4><div id="thg"></div><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Hakkında</h4><p class="sv">Pnomatika · v47</p></div></div>
+<div id="st" hidden><div id="stb"></div><div id="stp"><div class="swh"><b>Ayarlar</b><button id="stx" type="button" class="ib" aria-label="Kapat">✕</button></div><h4>Tema</h4><div id="thg"></div><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Hakkında</h4><p class="sv">Pnomatika · v48</p></div></div>
 <div id="trg"></div><button id="pbar" type="button" aria-label="Paleti gizle veya göster">Paleti gizle</button><section id="pal"><div id="prow" hidden><input id="ps" type="search" placeholder="Ara: 5/2, silindir, filtre, DSBC…" enterkeyhint="search" aria-label="Eleman ara"><button id="pkb" type="button" aria-label="Klavyeyi gizle">Klavyeyi gizle</button><button id="psx" type="button" aria-label="Aramayı temizle ve kapat">✕</button></div><nav id="tabs"><button id="psb" aria-label="Ara">Ara</button><button id="pxb" aria-pressed="false" aria-label="Paleti büyüt / küçült">Geniş</button></nav><div id="sub"></div><div id="sub2"></div><div id="th"></div></section>
 <div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button><button id="bchk" class="dm" aria-label="Devre kontrolü">✔</button><button id="bun" class="dm" aria-label="Geri al" disabled>↶</button><button id="bre" class="dm" aria-label="Yinele" disabled>↷</button></div><div id="toast"></div><div id="ak" hidden></div><div id="eg" hidden></div><div id="egt" hidden></div><div id="egr" hidden></div><div id="egs" hidden></div><div id="lmp" hidden></div><div id="ck" hidden><div id="ckb"></div><div id="ckp"><div class="swh"><b>Devre kontrolü</b><button id="ckx" type="button" class="ib" aria-label="Kapat">✕</button></div><p id="cks"></p><div id="ckl"></div></div></div>
 <div id="vd" hidden><div><video id="vv" controls playsinline muted loop></video><p class="xr"><button id="vsh" class="p">Videoyu paylaş / kaydet</button></p><button id="vcl">Kapat</button></div></div>
@@ -2544,7 +2566,7 @@ addEventListener('pagehide',()=>{try{pjWrite()}catch(_){}});document.addEventLis
 addEventListener('resize',fit);
 $('dil').innerHTML=LGS.map(x=>`<button type="button" data-l="${x[0]}" aria-pressed="${x[0]===LG}">${x[1]}</button>`).join('');$('dil').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
 document.documentElement.lang=LG;
-pal();fit();draw();i18nStart();renderLs();setTimeout(tuOffer,1800);
+pal();fit();draw();i18nStart();setTimeout(()=>tuOffer(),1800);
 
 /* ===== Akademi: komponent tanıma oyunu ===== */
 const AK_K='pnomatika.akademi';
@@ -3434,5 +3456,163 @@ $('ak').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b|
  if(a==='kans'&&s.ans==null){akKres(+b.dataset.x);return}
  if(a==='knum'){akKnum();return}});
 $('ak').addEventListener('submit',e=>{if(e.target.matches('.akkin')){e.preventDefault();akKnum()}});
+
+const SPL_LOGO_SVG="<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"22\" style=\"fill:#1f6f8b;stroke:none\"/><g style=\"fill:none;stroke:#fff;stroke-width:4.2\"><rect x=\"19.6\" y=\"35.2\" width=\"44.8\" height=\"25.6\" style=\"fill:none;stroke:#fff\"/><line x1=\"32.4\" y1=\"35.2\" x2=\"32.4\" y2=\"60.8\" style=\"stroke:#fff\"/><line x1=\"32.4\" y1=\"48\" x2=\"85.2\" y2=\"48\" style=\"stroke:#fff\"/><line x1=\"26\" y1=\"60.8\" x2=\"26\" y2=\"70.4\" style=\"stroke:#fff\"/><line x1=\"58\" y1=\"60.8\" x2=\"58\" y2=\"70.4\" style=\"stroke:#fff\"/></g><polygon points=\"35.6,82 42,70.4 48.4,82\" style=\"fill:#fff;stroke:none\"/></svg>";
+// ===== Uygulama turu (tek seferlik kapsamlı rehber) =====
+const TUR_K='pnomatik.tur';
+const turSt=()=>{try{return JSON.parse(LS.g(TUR_K)||'null')}catch(_){return null}};
+const turSave=o=>LS.s(TUR_K,JSON.stringify(Object.assign(turSt()||{},o)));
+const K_SRC=83,K_V32=2,K_SA=43,K_FC=S.findIndex(s=>s.tr==='Tek yönlü hız kontrol');
+const tuC=k=>comps.find(c=>c.k===k);
+const tuNW=id=>wires.filter(w=>w.a[0]===id||w.b[0]===id).length;
+const tuPi=(k,lab)=>S[k].g[3].findIndex(q=>q[2]===lab);
+const tuOkCirc=()=>tuW(K_SRC,'1',K_V32,'1')&&tuW(K_V32,'2',K_SA,'A');
+function tuPalReset(){if(qry){qry='';$('ps').value='';$('prow').hidden=true;pal()}}
+function tuClear(){comps=[];wires=[];sel=null;msel.clear();multi=false;pend=null;boxM=false;$('bk').setAttribute('aria-pressed',false);$('bm').setAttribute('aria-pressed',false);draw()}
+function tuBuild(){if(tuOkCirc())return;tuClear();const gc=S[K_SA].g,gv=S[K_V32].g,gs=S[K_SRC].g;
+ const c=add(K_SA,200-gc[1]/2,0),v=add(K_V32,200-gv[1]/2,gc[2]+90),s=add(K_SRC,200-gs[1]/2,gc[2]+gv[2]+170);
+ link([s.id,tuPi(K_SRC,'1')],[v.id,tuPi(K_V32,'1')]);link([v.id,tuPi(K_V32,'2')],[c.id,tuPi(K_SA,'A')]);sel=null;draw();fitAll()}
+const tuDsg=()=>{if(mode!=='d')setMode('d')};
+const tuRun=()=>{if(mode!=='r')setMode('r')};
+// İzleme bayrakları
+(()=>{const w0=wcUpd;wcUpd=function(q){w0(q);if(wc)tuF.snap=1};
+ const d0=wDrag;wDrag=function(d,q){d0(d,q);tuF.wb=1};
+ const b0=$('bs').onclick;$('bs').onclick=()=>{b0();tuF.rota=1};
+ const h0=hGo;hGo=function(d){h0(d);tuF[d<0?'un':'re']=1};
+ const t0=toast;toast=function(m,...a){if(m==='Görünüm sığdırıldı')tuF.fit3=1;return t0(m,...a)};
+ $('bq').addEventListener('click',()=>{tuF.bq=1});})();
+const tg=s=>()=>tuQ(s);
+const tAct=a=>()=>tuQ(`#cv [data-act="${a}"]`);
+const TCH=['Ekran','İlk devren','Düzenleme','Simülasyon','Projeler','Akademi ve Egzersiz'];
+const TUR=[
+ // 1 · Ekran
+ {ch:0,tx:'Pnomatika’ya hoş geldin! Bu turda ekranı tanıyacak, ilk devreni kendi elinle kuracak ve çalıştıracaksın. Yaklaşık 6 dakika sürer; istediğin bölümü atlayabilirsin.',pre:()=>{tuDsg();setInfo(false)}},
+ {ch:0,tx:'Burası palet: bütün semboller burada. Üstteki sekmelerden kategori seçersin, Ara ile adından bulursun.',tg:tg('#pal'),pre:()=>{palHide(false);tuPalReset()}},
+ {ch:0,tx:'Tasarım modunda devreyi kurarsın, Uygulama modunda kurduğun devreyi çalıştırıp denersin.',tg:tg('.seg')},
+ {ch:0,tx:'Sol kenar seçim araçları: çoklu seçim, alan seçimi, grupla, rota, akıllı bağla. Hepsini birazdan tek tek deneyeceğiz.',tg:tg('#lb')},
+ {ch:0,tx:'Sağ kenar: yakınlaştır, uzaklaştır, sığdır, devre kontrolü, geri al ve yinele.',tg:tg('#zb')},
+ {ch:0,tx:'Paletten herhangi bir sembole tek dokun. Seçili kalır.',tg:tg('#th'),ok:()=>!!palSel},
+ {ch:0,tx:'Şimdi sağ üstteki ⓘ düğmesine bas.',tg:tg('#bi'),ok:()=>infoOn},
+ {ch:0,tx:'Bilgi paneli seçtiğin elemanın ne olduğunu ve nasıl çalıştığını animasyonla anlatır. İnceleyince ✕ ile kapat.',tg:tg('#ix'),ok:()=>!infoOn},
+ // 2 · İlk devren
+ {ch:1,tx:'Şimdi ilk devreni kuracaksın: hava kaynağı, butonlu 3/2 valf ve tek etkili silindir. Önce ana hava kaynağını paletten tutup yukarı, şema alanına sürükle.',free:1,top:1,pre:()=>{tuDsg();tuClear();tuShow(K_SRC)},tg:tuTile(K_SRC),ok:()=>tuHas(K_SRC)},
+ Object.assign(tuDrag(K_V32,'Şimdi butonlu 3/2 valfi şemaya sürükle.'),{ch:1}),
+ Object.assign(tuDrag(K_SA,'Son olarak tek etkili silindiri sürükle.'),{ch:1}),
+ {ch:1,tx:'Silindire bir kez dokun: seçilir ve altında bir düğme şeridi çıkar.',free:1,pre:()=>{tuPalReset();sel=null;fitAll();draw()},tg:()=>{const c=tuC(K_SA);return c&&tuQ(`#cv g[transform][data-c="${c.id}"]`)},ok:()=>{const c=tuC(K_SA);return sel&&sel.t==='c'&&c&&sel.id===c.id}},
+ {ch:1,tx:'⟳ düğmesi elemanı 90° döndürür. Bir kez bas ve silindirin nasıl döndüğünü gör.',tg:tAct('rot'),pre:()=>{const c=tuC(K_SA);tuF.r0=c?c.r||0:0},ok:()=>{const c=tuC(K_SA);return c&&(c.r||0)!==tuF.r0},hint:()=>sel&&sel.t==='c'?'':'Önce silindire dokunup seç.'},
+ {ch:1,tx:'Silindir 90° döndü. Eski konumuna gelene kadar ⟳’ye basmaya devam et (dört basış tam tur).',tg:tAct('rot'),ok:()=>{const c=tuC(K_SA);return c&&!(c.r||0)},hint:()=>sel&&sel.t==='c'?'':'Önce silindire dokunup seç.'},
+ {ch:1,tx:'Elemanları parmağınla sürükleyerek taşırsın. Silindiri tutup valfin üstüne doğru taşı.',free:1,pre:()=>{const c=tuC(K_SA);tuF.p0=c?[c.x,c.y]:[0,0]},tg:()=>{const c=tuC(K_SA);return c&&tuQ(`#cv g[transform][data-c="${c.id}"]`)},ok:()=>{const c=tuC(K_SA);return c&&Math.hypot(c.x-tuF.p0[0],c.y-tuF.p0[1])>40&&!drag}},
+ {ch:1,tx:'Hortum çekmenin 1. yolu: ana havanın portuna dokun, sonra valfin 1 numaralı portuna dokun.',free:1,pre:()=>{sel=null;fitAll();draw()},tg:()=>[tuPort(K_SRC,'1'),tuPort(K_V32,'1')],ok:()=>tuW(K_SRC,'1',K_V32,'1'),hint:()=>pend?'Güzel, şimdi diğer porta dokun.':''},
+ {ch:1,tx:'2. yol, sürükleyerek: valfin 2 portuna bas ve parmağını kaldırmadan silindirin A portuna doğru çek. Yaklaşınca hortum porta yapışır (snap), o zaman bırak.',free:1,pre:()=>{tuF.snap=0},tg:()=>[tuPort(K_V32,'2'),tuPort(K_SA,'A')],ok:()=>tuW(K_V32,'2',K_SA,'A'),hint:()=>drag&&drag.t==='w'?(wc?'Yapıştı! Şimdi bırak.':'Yakındaki portlar yanıyor; birine yaklaştır.'):''},
+ {ch:1,tx:'Bir hortuma dokun: seçilir ve köşelerinde tutma noktaları çıkar.',free:1,ok:()=>sel&&sel.t==='w'},
+ {ch:1,tx:'Bir tutma noktasını sürükle: hortumun güzergahı değişir. Hortumları böyle düzenlersin.',free:1,pre:()=>{tuF.wb=0},tg:()=>tuQ('#cv .hh'),ok:()=>tuF.wb&&!drag,hint:()=>sel&&sel.t==='w'?'':'Önce hortuma dokunup seç.'},
+ {ch:1,tx:'Uğraşmak istemezsen Rota düğmesi bütün hortumları kendiliğinden düzgün güzergaha dizer. Bas.',pre:()=>{tuF.rota=0;sel=null;draw()},tg:tg('#bs'),ok:()=>tuF.rota},
+ {ch:1,tx:'Hortum silmeyi dene: valf ile silindir arasındaki hortuma dokun, sonra ortasında çıkan ✕’e bas.',free:1,pre:()=>{tuF.nw=wires.length},ok:()=>wires.length<tuF.nw,tg:()=>sel&&sel.t==='w'?tuQ('#cv [data-act="wdel"]'):null},
+ {ch:1,tx:'Hortumu yeniden çek: valfin 2 portundan silindirin A portuna (dokunarak ya da sürükleyerek).',free:1,tg:()=>[tuPort(K_V32,'2'),tuPort(K_SA,'A')],ok:()=>tuW(K_V32,'2',K_SA,'A')},
+ {ch:1,tx:'Seri bağlama: tek yönlü hız kontrol valfini paletten sürükle ve valf ile silindir arasındaki hortumun tam üstüne bırak. Hortuma kendiliğinden araya girer.',free:1,top:1,pre:()=>tuShow(K_FC),tg:tuTile(K_FC),ok:()=>{const c=tuC(K_FC);return c&&tuNW(c.id)>=2},hint:()=>{const c=tuC(K_FC);return c&&!tuNW(c.id)&&!drag?'Hortumun üstüne değil, boşluğa bıraktın. Elemanı tutup hortumun üstüne sürükle; değince hortum yanar.':''}},
+ {ch:1,tx:'Hız kontrol valfi hattın içinde. Şimdi hattan çıkar: valfe uzun bas (titreşene kadar) ve kenara çek. Hortum kendiliğinden yeniden birleşir.',free:1,pre:()=>tuPalReset(),tg:()=>{const c=tuC(K_FC);return c&&tuQ(`#cv g[transform][data-c="${c.id}"]`)},ok:()=>{const c=tuC(K_FC);return c&&!tuNW(c.id)&&tuW(K_V32,'2',K_SA,'A')&&!drag}},
+ {ch:1,tx:'Bu valfe artık gerek yok. Ona dokun ve ✕’e bas. Silme yanlışlıkla olmasın diye ✕ önce “Sil?” diye sorar; ikinci basışta siler.',free:1,tg:()=>{const c=tuC(K_FC);return c&&sel&&sel.t==='c'&&sel.id===c.id?tuQ('#cv [data-act="del"]'):c&&tuQ(`#cv g[transform][data-c="${c.id}"]`)},ok:()=>!tuC(K_FC)},
+ {ch:1,tx:'Devre hazır. Üstteki Uygulama düğmesine bas.',tg:tg('#mr'),ok:()=>mode==='r'},
+ {ch:1,tx:'Valfin butonuna bas ve basılı tut: silindir çıkar. Bırakınca yay valfi geri çevirir ve silindiri geri çeker.',free:1,pre:()=>{tuF.op=0},tg:tg('#cv [data-op]'),ok:()=>tuF.op&&!held.size},
+ {ch:1,tx:'Tebrikler, ilk devreni kendin kurdun! Kaynak → valf → silindir: her pnömatik devrenin temeli bu.'},
+ // 3 · Düzenleme
+ {ch:2,tx:'Tasarım moduna dön.',pre:()=>{tuPalReset();tuBuild()},tg:tg('#md'),ok:()=>mode==='d'},
+ {ch:2,tx:'Valfe hızlıca iki kez dokun: ona bağlı bütün elemanlar birlikte seçilir.',free:1,pre:()=>{fitAll();draw()},tg:()=>{const c=tuC(K_V32);return c&&tuQ(`#cv g[transform][data-c="${c.id}"]`)},ok:()=>msel.size>=3},
+ {ch:2,tx:'Şeritteki ⧉ (kopyala) düğmesine bas.',pre:()=>{clip=null},tg:tAct('copy'),ok:()=>!!clip,hint:()=>msel.size>=2?'':'Önce valfe hızlıca iki kez dokun.'},
+ {ch:2,tx:'Yapıştırmak için boş bir yere basılı tut, çıkan 📋 Yapıştır’a dokun.',free:1,pre:()=>{tuF.n0=comps.length},ok:()=>comps.length>=tuF.n0+2,tg:()=>tuQ('#cv [data-act="paste"]')},
+ {ch:2,tx:'Kopya seçili duruyor. ✕’e iki kez basarak kopyayı sil.',free:1,tg:()=>tuQ('#cv [data-act="mdel"]'),ok:()=>comps.length<=tuF.n0},
+ {ch:2,tx:'Hızlı kopya: silindire uzun bas, titreşince parmağını kaldırmadan sürükle. Bıraktığın yere bir kopyası gelir.',free:1,pre:()=>{msel.clear();multi=false;sel=null;draw()},tg:()=>{const c=tuC(K_SA);return c&&tuQ(`#cv g[transform][data-c="${c.id}"]`)},ok:()=>comps.filter(c=>c.k===K_SA).length>=2&&!drag},
+ {ch:2,tx:'Alan seçimi: soldaki Alan düğmesini aç.',tg:tg('#bk'),ok:()=>boxM},
+ {ch:2,tx:'Boş bir yerden başlayıp iki silindirin üstünden geçen bir çerçeve çiz. Soldan sağa çizersen değdiği her şey, sağdan sola çizersen sadece tamamen içinde kalanlar seçilir.',free:1,ok:()=>msel.size>=2&&!drag},
+ {ch:2,tx:'Gruplandır’a bas: grup birlikte taşınır, döner ve silinir.',pre:()=>{},tg:tg('#bg'),ok:()=>comps.some(c=>c.gr),after:()=>{}},
+ {ch:2,tx:'Grubu dağıtmak için Çöz’e bas.',pre:()=>{if(boxM){boxM=false;$('bk').setAttribute('aria-pressed',false)}},tg:tg('#bu'),ok:()=>!comps.some(c=>c.gr),hint:()=>$('bu').disabled?'Önce gruba dokunup seç.':''},
+ {ch:2,tx:'Yanlış bir şey mi yaptın? Geri al son işlemi geri getirir. Bas.',pre:()=>{tuF.un=0},tg:tg('#bun'),ok:()=>tuF.un},
+ {ch:2,tx:'Yinele geri aldığını yeniden yapar. Bas.',pre:()=>{tuF.re=0},tg:tg('#bre'),ok:()=>tuF.re},
+ {ch:2,tx:'Görünüm: iki parmakla yakınlaştırıp uzaklaştırırsın, boş yerde tek parmakla sürükleyerek kaydırırsın. Kaybolursan boş alana hızlıca 3 kez dokun: bütün devre ekrana sığar. Dene.',free:1,pre:()=>{tuF.fit3=0;sel=null;msel.clear();multi=false;draw()},ok:()=>tuF.fit3},
+ // 4 · Simülasyon
+ {ch:3,tx:'Uygulama moduna geç.',pre:()=>{tuPalReset();tuBuild()},tg:tg('#mr'),ok:()=>mode==='r'},
+ {ch:3,tx:'Mandal modunu aç. Mandal açıkken butonları basılı tutman gerekmez: bir dokunuş basar, bir dokunuş bırakır.',tg:tg('#bl'),ok:()=>latch},
+ {ch:3,tx:'Butona bir kez dokun: silindir çıkıp öyle kalır. Bir daha dokununca geri döner.',free:1,pre:()=>{tuF.op=0},tg:tg('#cv [data-op]'),ok:()=>tuF.op},
+ {ch:3,tx:'Başa al simülasyonu ilk durumuna döndürür: bütün valfler ve silindirler başlangıç konumuna gelir. Bas.',pre:()=>{tuF.bq=0},tg:tg('#bq'),ok:()=>tuF.bq},
+ {ch:3,tx:'Mandal modunu kapat.',tg:tg('#bl'),ok:()=>!latch},
+ {ch:3,tx:'Hava yok / Hava var: açınca ana hava kaynağı bağlamadığın valflere de 6 bar verilir. Lojik denemelerinde işe yarar; gerçek devrede kaynağı kendin bağla.',tg:tg('#bh')},
+ {ch:3,tx:'Kaydet düğmesi çalışan devrenin videosunu çeker; paylaşmak ya da sunum için idealdir.',tg:tg('#brec')},
+ {ch:3,tx:'Devre kontrolü (✔) eksik bağlantıları ve önerileri listeler. Bas.',tg:tg('#bchk'),ok:()=>!$('ck').hidden},
+ {ch:3,tx:'Listeyi oku. Açık kalan egzoz portları normaldir; kırmızı satırlar gerçek hatalardır. Satıra dokunursan ilgili eleman seçilir.',tg:tg('#ckp'),after:()=>{$('ck').hidden=true}},
+ // 5 · Projeler
+ {ch:4,tx:'Menü düğmesine bas.',pre:()=>{tuDsg();$('ck').hidden=true},tg:tg('#bmenu'),ok:()=>!$('dr').hidden},
+ {ch:4,tx:'Projelerim: devrelerin otomatik kaydedilir, ayrıca kaydetmen gerekmez. Bir projeye dokununca açılır; yanındaki düğmelerle adını değiştirir, klasöre taşır, çoğaltır ya da silersin.',tg:tg('#plist'),pre:()=>{if($('dr').hidden)openDr()}},
+ {ch:4,tx:'Yeni proje ve yeni klasör buradan. Klasörlerle makinelerine ya da derslerine göre düzen kurabilirsin.',tg:tg('#pnew')},
+ {ch:4,tx:'Araçlar: örnek devre, devreyi dosya olarak dışa/içe aktarma ve devreyi temizleme. En alttaki dişli ise ayarlar: tema, dil ve benzerleri.',tg:()=>{const d=[...document.querySelectorAll('#drp details.dsec')].pop();if(d){d.open=true;d.scrollIntoView({block:'nearest'})}return d}},
+ // 6 · Akademi ve Egzersiz
+ {ch:5,tx:'Akademi: sembolleri, şema okumayı ve temel kavramları oyunla öğrenirsin. Seviyeleri geçtikçe rütben yükselir.',tg:tg('#akb'),pre:()=>{if($('dr').hidden)openDr();const b=$('akb');b&&b.scrollIntoView({block:'nearest'})}},
+ {ch:5,tx:'Egzersiz: hazır görevler. Eksik devreyi tamamla, arızayı bul, sıra kur… Çözümü editörde yaparsın, simülatör kontrol eder.',tg:tg('#egb')},
+ {ch:5,tx:'Tur bitti, artık hazırsın! Tura istediğin zaman menüdeki Öğren bölümünden yeniden bakabilirsin. Nereden başlamak istersin?',fin:1,pre:()=>closeDr(),choices:[['Akademi',()=>{akOpenUI()}],['Egzersiz',()=>{egOpenUI()}],['Devre kurmaya başla',()=>{const id=pjNew();pjOpen(id)}]]}
+];
+const TUC0=TCH.map((_,i)=>TUR.findIndex(s=>s.ch===i));
+const TUL_TUR={id:'tur',n:'Uygulama turu',s:TUR};
+TUL.length=0;TUL.push(TUL_TUR);
+let tuPrevP=null;
+function tuStart(id,from){const st=turSt()||{};closeDr();setInfo(false);
+ if(typeof from!=='number'&&st.s>0&&!st.done)from=st.s;from=from||0;
+ if(!tuL){tuPrevP=curP;let pid=st.p&&PJ.some(p=>p.id===st.p)?st.p:null;if(!pid)pid=pjNew(T('Uygulama turu'));if(pid!==curP)pjOpen(pid);turSave({p:pid})}
+ setMode('d');tuL=TUL_TUR;tuS=-1;tuMk().hidden=false;
+ const ch=TUR[from].ch;if(ch>=2&&ch<=3&&from!==TUC0[ch])tuBuild();
+ tuGo(from);clearInterval(tuInt);tuInt=setInterval(()=>tuTick(),120)}
+const _tuGo0=tuGo;tuGo=function(i){if(tuL===TUL_TUR&&i<TUR.length)turSave({s:i});_tuGo0(i)};
+function tuStop(done){clearInterval(tuInt);tuInt=0;if(tuUi)tuUi.hidden=true;const L=tuL;tuL=null;tuPalReset();held.clear();if(latch)$('bl').click();
+ const st=turSt()||{};
+ if(done&&L){turSave({done:1,s:0});const pid=st.p;turSave({p:null});const ch=TUR[TUR.length-1].pick;
+  if(pid&&PJ.some(p=>p.id===pid)){if(tuPrevP&&tuPrevP!==pid&&PJ.some(p=>p.id===tuPrevP))pjOpen(tuPrevP);pjDel(pid)}
+  toast(T('Uygulama turu tamamlandı')+' ✓');if(ch)ch()}
+ else if(L){if(tuPrevP&&tuPrevP!==st.p&&PJ.some(p=>p.id===tuPrevP))pjOpen(tuPrevP);toast(T('Tur yarıda kaldı. Menü → Öğren’den kaldığın yerden devam edebilirsin.'))}
+ requestAnimationFrame(()=>{fit();draw()});renderLs()}
+function tuRender(){const st=TUR[tuS],r=tuMk(),c=r.querySelector('#tuc'),ch=st.ch,f=TUC0[ch],l=(TUC0[ch+1]??TUR.length);
+ c.querySelector('.tus').innerHTML=`<span class="tuch">${T('Bölüm')} ${ch+1}/${TCH.length} · <b>${esc(T(TCH[ch]))}</b></span><span class="tupr"><i style="width:${Math.round((tuS-f+1)/(l-f)*100)}%"></i></span>`;
+ c.querySelector('.tut').textContent=T(st.tx);
+ let hn=c.querySelector('.tuhn');if(!hn){hn=document.createElement('div');hn.className='tuhn';c.querySelector('.tut').after(hn)}hn.textContent='';hn.hidden=true;
+ let cs=c.querySelector('.tuchs');if(!cs){cs=document.createElement('div');cs.className='tuchs';hn.after(cs)}
+ cs.innerHTML=st.choices?st.choices.map((x,i)=>`<button type="button" class="${i===0?'p':''}" data-tuch="${i}">${esc(T(x[0]))}</button>`).join(''):'';cs.hidden=!st.choices;
+ const sk=c.querySelector('.tsk'),tn=c.querySelector('.tn');
+ tn.hidden=!!st.ok||!!st.choices;tn.textContent=T(st.fin?'Bitir':'İleri');sk.hidden=!st.ok;sk.textContent=T('Bu adımı geç');
+ let bs=c.querySelector('.tubs');if(!bs){bs=document.createElement('button');bs.type='button';bs.className='tubs';c.querySelector('.tub2 span').appendChild(bs);bs.onclick=()=>{const n=TUC0[TUR[tuS].ch+1];if(n==null)tuStop(true);else tuGo(n)}}
+ bs.hidden=ch>=TCH.length-1;bs.textContent=T('Bölümü atla')+' ›';c.querySelector('.tx').textContent='✕ '+T('Çık');c.dataset.pos=st.top?'t':'';tuGK=tuCK=tuHK='';hn.hidden=true}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tuch]');if(!b||!tuL)return;const st=TUR[tuS];TUR[TUR.length-1].pick=st.choices[+b.dataset.tuch][1];tuStop(true);TUR[TUR.length-1].pick=null});
+let tuGK='',tuCK='',tuHK='';
+function tuTick(){if(!tuL)return;const st=TUR[tuS];if(!st)return;if(tuPre!==tuS){tuPre=tuS;tuGK=tuCK='';if(st.pre)st.pre()}
+ if(st.ok&&st.ok()){tuGo(tuS+1);return}
+ if(st.hint){const hn=tuUi.querySelector('.tuhn'),h=T(st.hint()||'');if(hn&&h!==tuHK){tuHK=h;hn.textContent=h;hn.hidden=!h}}
+ if(drag||(typeof pinch!=='undefined'&&pinch))return; // sürüklerken ölçme yok: akıcılık
+ let els=st.tg?st.tg():null;if(els&&!Array.isArray(els))els=[els];
+ const rs=(els||[]).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0||r.height>0).map(r=>{const w=Math.max(r.width,28),h=Math.max(r.height,28);return{x:Math.round(r.left+r.width/2-w/2),y:Math.round(r.top+r.height/2-h/2),w:Math.round(w),h:Math.round(h)}});
+ const W=innerWidth,H=innerHeight,one=rs.length===1&&!st.free,key=W+'|'+H+'|'+(st.free?1:0)+'|'+(st.ok?1:0)+'|'+rs.map(r=>r.x+','+r.y+','+r.w+','+r.h).join(';');
+ if(key===tuGK)return;tuGK=key;
+ const hole=$('tuh');
+ if(rs.length===1){const r=rs[0],pd=one?6:5;hole.style.display='block';hole.style.width=(r.w+2*pd)+'px';hole.style.height=(r.h+2*pd)+'px';hole.style.transform=`translate(${r.x-pd}px,${r.y-pd}px)`;hole.classList.toggle('lt',!!st.free)}else hole.style.display='none';
+ const bl=tuBl,bs=(d,x,y,w,h)=>{const s=d.style;s.display='block';s.transform=`translate(${x}px,${y}px)`;s.width=Math.max(0,w)+'px';s.height=Math.max(0,h)+'px'};
+ if(one){const r=rs[0],pd=6,x1=r.x-pd,y1=r.y-pd,x2=r.x+r.w+pd,y2=r.y+r.h+pd;bs(bl[0],0,0,W,y1);bs(bl[1],0,y2,W,H-y2);bs(bl[2],0,y1,x1,y2-y1);bs(bl[3],x2,y1,W-x2,y2-y1)}
+ else if(!rs.length&&!st.free&&!st.ok){bs(bl[0],0,0,W,H);bl.slice(1).forEach(d=>d.style.display='none')}
+ else bl.forEach(d=>d.style.display='none');
+ while(tuRg.length<rs.length){const d=document.createElement('div');d.className='tur';tuUi.appendChild(d);tuRg.push(d)}
+ tuRg.forEach((d,i)=>{if(i<rs.length){const r=rs[i];d.style.display='block';d.style.transform=`translate(${r.x-5}px,${r.y-5}px)`;d.style.width=(r.w+10)+'px';d.style.height=(r.h+10)+'px'}else d.style.display='none'});
+ const c=tuUi.querySelector('#tuc');let ck;
+ if(c.dataset.pos==='t')ck='t'+(document.querySelector('header').getBoundingClientRect().bottom+8)+'|a';
+ else if(rs.length){const y0=Math.min(...rs.map(r=>r.y)),y1=Math.max(...rs.map(r=>r.y+r.h));ck=(y0+y1)/2<H/2?'t'+Math.min(H-170,y1+16)+'|a':'b'+Math.min(H-120,H-y0+16)}
+ else ck='b24';
+ if(ck!==tuCK){tuCK=ck;if(ck[0]==='t'){c.style.top=parseFloat(ck.slice(1))+'px';c.style.bottom='auto'}else{c.style.bottom=parseFloat(ck.slice(1))+'px';c.style.top='auto'}}}
+addEventListener('resize',()=>{tuGK=tuCK=''});
+function renderLs(){const el=$('lsl');if(!el)return;const st=turSt()||{},ip=st.s>0&&!st.done,cur=ip?TUR[st.s].ch:-1;
+ el.innerHTML=`<button class="lsr tur1" data-tur="go"><b>▶</b><span>${T('Uygulama turu')}<small>${st.done?T('Tamamlandı · yeniden izle'):ip?T('Bölüm')+' '+(cur+1)+' · '+T('kaldığın yerden devam et'):'≈6 '+T('dk · ekran, ilk devre, düzenleme, simülasyon')}</small></span><i>${st.done?'✓':'›'}</i></button><div class="turch">${TCH.map((n,i)=>`<button data-tur="${i}"${i===cur?' class="on"':''}>${i+1}. ${esc(T(n))}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tur]');if(!b)return;const v=b.dataset.tur,st=turSt()||{};if(tuL)return;
+ if(v==='go')tuStart('tur',st.done?0:undefined);else tuStart('tur',TUC0[+v])});
+function tuOffer(){const st=turSt();if(st&&(st.done||st.off&&!(st.s>0)))return;if($('tuw'))return;
+ const res=st&&st.s>0,o=document.createElement('div');o.id='tuw';
+ o.innerHTML=`<div class="tuwc"><div class="tuwl">${typeof SPL_LOGO_SVG==='string'?SPL_LOGO_SVG:''}</div><h2>${res?T('Tura devam edelim mi?'):T('Pnomatika’ya hoş geldin')}</h2><p>${res?T('Uygulama turunu yarıda bırakmıştın.')+' '+T('Bölüm')+' '+(TUR[st.s].ch+1)+': '+esc(T(TCH[TUR[st.s].ch])):T('Kısa bir turla ekranı tanı, ilk devreni kendin kur ve çalıştır. Hortum çekme, seri bağlama, kopyalama gibi bütün incelikleri adım adım göreceksin.')}</p><ul>${TCH.map((n,i)=>`<li${res&&i<TUR[st.s].ch?' class="dn"':''}>${i+1}. ${esc(T(n))}</li>`).join('')}</ul><button class="p" data-w="go">${res?T('Kaldığın yerden devam et'):T('Turu başlat')+' · ≈6 '+T('dk')}</button><button data-w="no">${res?T('Baştan başla'):T('Şimdilik geç')}</button><small>${T('Tura istediğin zaman menü → Öğren’den ulaşabilirsin.')}</small></div>`;
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;o.remove();
+  if(b.dataset.w==='go')tuStart('tur');else if(res)tuStart('tur',0);else{turSave({off:1});renderLs()}});
+ document.body.appendChild(o);try{LS.g(TU_K)==null&&LS.s(TU_K,'[]')}catch(_){}}
+renderLs();
+// Sürükleme sırasında çizimi kare başına bire indir (akıcılık)
+(()=>{const d0=draw;let q=0;draw=function(){if(drag&&(drag.mv||drag.t==='w'||drag.t==='h'||drag.t==='b'||drag.dup)){if(!q)q=requestAnimationFrame(()=>{q=0;d0()});return}if(q){cancelAnimationFrame(q);q=0}d0()}})();
 </script><script>(function(){var s=document.getElementById('spl');if(!s)return;var t0=Date.now(),gone=0;function go(){if(gone)return;gone=1;var w=Math.max(0,700-(Date.now()-t0));setTimeout(function(){s.classList.add('done');setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},380)},260)},w)}if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,6000)})()</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script>
 </body></html>
