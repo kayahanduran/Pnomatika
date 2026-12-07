@@ -272,6 +272,20 @@ div.akfc{animation:none}.akfc .akfcsym{display:grid;place-items:center;width:100
 .tur{left:0!important;top:0!important;will-change:transform,opacity;animation:tup2 1.2s ease-in-out infinite!important;transition:transform .18s ease-out}
 @keyframes tup2{50%{opacity:.35}}
 #tuc{transition:top .2s ease-out,bottom .2s ease-out;will-change:top,bottom}
+/* Öğren kartı */
+.lsc{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+.lsm{display:flex;align-items:center;gap:10px;width:100%;border:0!important;background:none!important;padding:0!important;text-align:left;box-shadow:none!important;min-height:0}
+.lsp{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.lst{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.lst b{font-size:15px}.lst small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsgo{flex:none;font-size:13px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:6px 12px;border-radius:999px}
+.lsbar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.lsbar i{height:4px;border-radius:3px;background:var(--line)}.lsbar i.d{background:var(--acc)}.lsbar i.c{background:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.lsg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lsg button{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 8px!important;border-radius:10px;font-size:13px;font-weight:600;text-align:left;background:var(--bg);border:1px solid transparent;min-width:0}
+.lsg button span{line-height:1.15;overflow:hidden}
+.lsg em{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--mut);flex:none}
+.lsg button.d em{background:var(--acc);border-color:var(--acc);color:#fff}
+.lsg button.c{border-color:var(--acc)}.lsg button.c em{border-color:var(--acc);color:var(--acc)}
+.tuwc button.tuwn{height:auto!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--mut);font-size:13px!important;font-weight:600!important;text-decoration:underline;text-underline-offset:3px;padding:2px!important}
 /* ===== Egzersiz ===== */
 #egb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:8px 0 0;border-radius:14px;background:var(--card);border:2px solid var(--acc);color:var(--ink)}
 #egb .akbi{width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none}#egb .akbi svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -354,6 +368,66 @@ body.egon #info{top:124px!important}body.egon #lb,body.egon #zb{top:126px!import
 .egz{display:inline-flex;align-items:center;gap:5px;color:var(--ink);letter-spacing:0;font-size:12px;font-weight:700}.egz svg{width:30px;height:19px;display:block}.egz>span{color:var(--mut)}
 .egch .egz svg{width:24px;height:15px}.egch.on .egz,.egch.on .egz>span{color:#fff}
 .egdt .eghd{background:var(--card);border:1px solid var(--line)}
+/* kütüphane üstü – yeni düzen */
+.egring{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center}.egring svg{position:absolute;inset:0;width:100%;height:100%}
+.egring>span{position:relative;display:flex;align-items:baseline;line-height:1}.egring b{font-size:14px;font-weight:800}.egring small{font-size:9.5px;color:var(--mut);font-weight:600}
+.egfl{gap:10px!important;margin:0 0 12px!important}
+.egfl>.egtps{margin:0 -16px;padding:2px 16px 2px!important;flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);scroll-padding:0 16px}
+.egtps .egch{min-height:34px;padding:0 12px;font-size:13.5px;font-weight:600;gap:7px}
+.egtps .egch small{font-size:11px;font-weight:700;opacity:1;color:var(--mut);background:var(--bg);border-radius:999px;padding:2px 6px;margin-right:-4px}
+.egtps .egch.on small{background:rgba(255,255,255,.22);color:#fff}
+.egseg{display:grid!important;grid-template-columns:.8fr 1fr 1fr 1fr;gap:3px!important;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px!important;overflow:visible!important}
+.egseg button{height:34px;border:0;border-radius:9px;background:none;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:600;color:var(--mut);padding:0 4px;min-width:0}
+.egseg button .egz{display:inline-flex}.egseg button .egz svg{width:22px;height:14px}
+.egseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.egrow{display:flex!important;align-items:center;justify-content:space-between;gap:8px;overflow:visible!important;padding:0 2px!important}
+.egrow>span{font-size:13px;color:var(--mut);font-weight:600}
+.egsw{display:inline-flex;align-items:center;gap:8px;border:0;background:none;font-size:13px;font-weight:600;color:var(--ink);padding:4px 0;min-height:32px}
+.egsw i{width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;transition:background .18s;flex:none}
+.egsw i::after{content:'';position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .18s}
+.egsw.on i{background:var(--acc)}.egsw.on i::after{transform:translateX(16px)}
+/* Palet sekmeleri – yeni düzen */
+#tabs{display:flex!important;align-items:center;gap:6px!important;padding:8px 8px 0!important;overflow:visible!important}
+#tabs .pic{flex:none;width:36px;height:36px;padding:0!important;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line)}
+#tabs .pic svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs .pic[aria-pressed="true"]{background:var(--acc)!important;border-color:var(--acc)!important}#tabs .pic[aria-pressed="true"] svg{stroke:#fff}
+#tbr{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+#tbr::-webkit-scrollbar,#sub::-webkit-scrollbar,#sub2::-webkit-scrollbar{display:none}
+#tbr button{flex:none;height:28px;padding:0 12px!important;border:0!important;border-radius:999px;background:none!important;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap;box-shadow:none}
+#tbr button[aria-pressed="true"]{background:var(--card)!important;color:var(--acc)!important;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+#sub{gap:2px!important;padding:6px 8px 0!important;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+#sub button{flex:none;height:34px;padding:0 10px!important;border:0!important;border-radius:0!important;background:none!important;font-size:13.5px!important;font-weight:600;color:var(--mut)!important;position:relative;box-shadow:none}
+#sub button[aria-pressed="true"]{color:var(--acc)!important}
+#sub button[aria-pressed="true"]::after{content:'';position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#sub2{gap:6px!important;padding:8px 8px 0!important;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+#sub2 button{flex:none;height:28px;padding:0 11px!important;border:1px solid transparent!important;border-radius:8px;background:var(--bg)!important;font-size:12.5px!important;font-weight:600;color:var(--ink)}
+#sub2 button[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 14%,var(--card))!important;border-color:var(--acc)!important;color:var(--acc)!important}
+#prow{padding:8px 8px 0!important}
+/* vakum */
+svg path.wire.V:not(.sel){stroke:#7c3aed!important;stroke-dasharray:5 5;animation:vflow .7s linear infinite}
+@keyframes vflow{to{stroke-dashoffset:20}}
+.vpuff path{fill:none;stroke:#94a3b8;stroke-width:2;stroke-linecap:round;stroke-dasharray:4 4;animation:vflow .5s linear infinite reverse}
+.vlab{font:700 11px system-ui,sans-serif;fill:var(--mut);stroke:none}.vlab.ok{fill:#16a34a}.vlab.lk{fill:#d97706}.vlab.mut{fill:var(--mut);font-weight:600}
+.vpart rect{fill:#cbd5e1;stroke:#64748b;stroke-width:1.5}.vpart .vpl{stroke:#94a3b8;stroke-width:1;fill:none}
+.vpart.on rect{fill:#bbf7d0;stroke:#16a34a}
+.cnm{font:700 11px system-ui,sans-serif;fill:var(--ink);stroke:none;pointer-events:all}.cnm.on{fill:#166534}
+.devon{fill:#bbf7d0;fill-opacity:.55;stroke:#16a34a;stroke-width:2}
+.vpuff.nz path{stroke:#38bdf8;stroke-width:2.2}
+/* sağ tık menüsü */
+#cmx{position:fixed;z-index:120;min-width:210px;max-width:280px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.22);display:flex;flex-direction:column;animation:cmin .12s ease-out}
+#cmx[hidden]{display:none}@keyframes cmin{from{opacity:0;transform:scale(.97)}}
+#cmx button{display:flex;align-items:center;gap:9px;width:100%;min-height:32px;padding:5px 10px;border:0;border-radius:8px;background:none;color:inherit;font-size:13.5px;text-align:left;box-shadow:none;cursor:default}
+#cmx button span{width:18px;text-align:center;color:var(--acc);flex:none}
+#cmx button kbd{margin-left:auto;font:600 11px system-ui,sans-serif;color:var(--mut);background:none;border:0;padding:0}
+#cmx button:not([disabled]):hover,#cmx button:focus-visible{background:color-mix(in srgb,var(--acc) 12%,transparent);outline:none}
+#cmx button.bad{color:var(--bad)}#cmx button.bad span{color:var(--bad)}
+#cmx button[disabled]{opacity:.45}
+#cmx button.hd{opacity:1;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;min-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#cmx hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+#rnm{position:fixed;inset:0;z-index:130;background:rgba(8,20,24,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.rnmc{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;width:100%;max-width:340px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.rnmc b{font-size:16px}.rnmc input{height:46px;border-radius:10px;border:1.5px solid var(--line);padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink);box-sizing:border-box;width:100%}
+.rnmc input:focus{outline:none;border-color:var(--acc)}.rnmb{display:flex;gap:8px;justify-content:flex-end}.rnmb button{height:40px;padding:0 16px;border-radius:10px;font-weight:700}
 </style></head><body><div id="spl" role="status" aria-label="Pnomatika yükleniyor"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" rx="22" style="fill:#1f6f8b;stroke:none"/><g style="fill:none;stroke:#fff;stroke-width:4.2"><rect x="19.6" y="35.2" width="44.8" height="25.6" style="fill:none;stroke:#fff"/><line x1="32.4" y1="35.2" x2="32.4" y2="60.8" style="stroke:#fff"/><line x1="32.4" y1="48" x2="85.2" y2="48" style="stroke:#fff"/><line x1="26" y1="60.8" x2="26" y2="70.4" style="stroke:#fff"/><line x1="58" y1="60.8" x2="58" y2="70.4" style="stroke:#fff"/></g><polygon points="35.6,82 42,70.4 48.4,82" style="fill:#fff;stroke:none"/></svg><b>Pnomatika</b><div class="spb"><i></i></div></div>
 <header><div class="top"><button id="bmenu" class="ib" aria-label="Menü">☰</button><b id="pn">Devre</b><div class="seg"><button id="md" aria-pressed="true">Tasarım</button><button id="mr" aria-pressed="false">Uygulama</button></div><button id="bi" class="ib" aria-label="Bilgi" aria-pressed="false">ⓘ</button></div></header>
 <div id="info"></div><svg id="cv"></svg>
@@ -362,7 +436,7 @@ body.egon #info{top:124px!important}body.egon #lb,body.egon #zb{top:126px!import
 <button id="akb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span><span><b>Akademi</b><small>Sembolleri oyunla öğren</small></span></button><button id="egb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg></span><span><b>Egzersiz</b><small>Devrede çöz, simülatör kontrol etsin</small></span></button><details class="dsec" open><summary>Öğren</summary><div id="lsl"></div></details><h4>Projelerim</h4><button id="pnew" class="wide p">＋ Yeni proje</button><button id="fnew" class="wide">＋ Yeni klasör</button><div id="plist"></div>
 <details class="dsec"><summary>Araçlar</summary><div class="chips"><button id="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span>Örnek devre (yeni projede aç)</span></button><button id="be"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V6M4 10l4-4 4 4M16 4v14M12 14l4 4 4-4"/></svg><span>Dışa / içe aktar</span></button><button id="bc" class="dng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Devreyi temizle</span></button></div></details><div id="dft"><button id="bst" class="ib" type="button" aria-label="Ayarlar">⚙</button></div></aside></div><div id="ar" hidden><div><b id="art"></b><pre id="arb"></pre><button id="aro" class="p">Tamam</button></div></div>
 <div id="sw" hidden><div id="swb"></div><div id="swp"><div class="swh"><b>Değiştir</b><button id="swx" type="button" class="ib" aria-label="Kapat">✕</button></div><p>Aynı türden bir eleman seç; bağlantılar korunur</p><div id="swg"></div></div></div>
-<div id="st" hidden><div id="stb"></div><div id="stp"><div class="swh"><b>Ayarlar</b><button id="stx" type="button" class="ib" aria-label="Kapat">✕</button></div><h4>Tema</h4><div id="thg"></div><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Hakkında</h4><p class="sv">Pnomatika · v48</p></div></div>
+<div id="st" hidden><div id="stb"></div><div id="stp"><div class="swh"><b>Ayarlar</b><button id="stx" type="button" class="ib" aria-label="Kapat">✕</button></div><h4>Tema</h4><div id="thg"></div><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Hakkında</h4><p class="sv">Pnomatika · v49</p></div></div>
 <div id="trg"></div><button id="pbar" type="button" aria-label="Paleti gizle veya göster">Paleti gizle</button><section id="pal"><div id="prow" hidden><input id="ps" type="search" placeholder="Ara: 5/2, silindir, filtre, DSBC…" enterkeyhint="search" aria-label="Eleman ara"><button id="pkb" type="button" aria-label="Klavyeyi gizle">Klavyeyi gizle</button><button id="psx" type="button" aria-label="Aramayı temizle ve kapat">✕</button></div><nav id="tabs"><button id="psb" aria-label="Ara">Ara</button><button id="pxb" aria-pressed="false" aria-label="Paleti büyüt / küçült">Geniş</button></nav><div id="sub"></div><div id="sub2"></div><div id="th"></div></section>
 <div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button><button id="bchk" class="dm" aria-label="Devre kontrolü">✔</button><button id="bun" class="dm" aria-label="Geri al" disabled>↶</button><button id="bre" class="dm" aria-label="Yinele" disabled>↷</button></div><div id="toast"></div><div id="ak" hidden></div><div id="eg" hidden></div><div id="egt" hidden></div><div id="egr" hidden></div><div id="egs" hidden></div><div id="lmp" hidden></div><div id="ck" hidden><div id="ckb"></div><div id="ckp"><div class="swh"><b>Devre kontrolü</b><button id="ckx" type="button" class="ib" aria-label="Kapat">✕</button></div><p id="cks"></p><div id="ckl"></div></div></div>
 <div id="vd" hidden><div><video id="vv" controls playsinline muted loop></video><p class="xr"><button id="vsh" class="p">Videoyu paylaş / kaydet</button></p><button id="vcl">Kapat</button></div></div>
@@ -1334,7 +1408,7 @@ V('43',P.p43,['spring','sol'],['spring','sol'],'4/3 basınçlı orta, çift sole
 {c:'aux',tr:'Çekvalf (yaysız)',en:'Non-return valve',g:[chk(45),100,90]},
 {c:'aux',tr:'Kısma valfi (ayarlı)',en:'Adjustable throttle valve',g:[l(10,45,90,45)+thr(45,1),100,90]},
 {c:'aux',tr:'Tek yönlü hız kontrol',en:'One-way flow control',g:[l(8,45,92,45)+thr(45,1)+pl('26,45 26,22 48,22')+c(53,22,5)+l(58,22,74,22)+pl('74,22 74,45')+pl('37,13 48,22 37,31'),100,90]},
-{c:'aux',tr:'Hızlı egzoz valfi',en:'Quick exhaust valve',g:[c(50,40,16)+l(8,40,34,40)+l(66,40,92,40)+ar(40,36,60,36)+l(50,56,50,66)+pa('M40 78 Q50 62 60 78')+l(40,78,60,78),100,90]},
+{c:'aux',tr:'Hızlı egzoz valfi',en:'Quick exhaust valve',g:[c(50,40,16)+l(8,40,34,40)+l(66,40,92,40)+ar(40,36,60,36)+l(50,56,50,64)+r(42,64,16,20)+l(42,70,48,64)+l(42,77,55,64)+l(44,84,58,70)+l(51,84,58,77),100,90]},
 {c:'aux',tr:'Çift yönlü valf (OR)',en:'Shuttle valve (OR)',g:[r(25,30,50,32)+l(8,52,36,52)+l(64,52,92,52)+l(50,30,50,12)+pl('44,44 36,52 44,60')+pl('56,44 64,52 56,60')+c(50,52,5),100,90]},
 {c:'aux',tr:'İki basınç valfi (AND)',en:'Dual pressure valve (AND)',g:[r(25,30,50,32)+l(8,52,30,52)+l(70,52,92,52)+l(50,30,50,12)+l(50,30,50,52)+pl('30,44 44,52 30,60')+pl('70,44 56,52 70,60'),100,90]},
 {c:'aux',tr:'Emniyet valfi (ayarlı)',en:'Adjustable relief valve',g:[r(30,25,40,40)+ar(44,60,44,30)+l(50,65,50,80)+l(50,25,50,10)+pl('70,45 74,45 77,38 82,52 87,38 92,52 95,45')+pl('50,72 20,72 20,45 30,45',D),100,90]},
@@ -1345,7 +1419,7 @@ V('43',P.p43,['spring','sol'],['spring','sol'],'4/3 basınçlı orta, çift sole
 {c:'fit',tr:'Çapraz (4 yollu) rakor',en:'Cross fitting',g:[l(0,24,48,24)+l(24,0,24,48)+c(24,24,3,F),48,48,[[0,24,'1'],[48,24,'2'],[24,0,'3'],[24,48,'4']]]},
 {c:'fit',tr:'Manifold (4 çıkışlı)',en:'Manifold, 4 outlets',g:[r(10,22,100,16)+l(60,22,60,0)+l(25,38,25,60)+l(48,38,48,60)+l(72,38,72,60)+l(95,38,95,60),120,60,[[60,0,'1'],[25,60,'2'],[48,60,'3'],[72,60,'4'],[95,60,'5']]]},
 {c:'plant',tr:'Ana hava (basınç kaynağı)',en:'Pressure source',g:[c(50,38,14)+c(50,38,2,F)+l(50,52,50,76),100,90]},
-{c:'plant',tr:'Susturucu',en:'Silencer',g:[l(50,14,50,40)+pa('M34 62 Q50 34 66 62 Z'),100,90]}
+{c:'plant',tr:'Susturucu',en:'Silencer',g:[l(50,14,50,36)+r(38,36,24,30)+l(38,44,46,36)+l(38,54,56,36)+l(38,64,62,40)+l(44,66,62,48)+l(54,66,62,58),100,90]}
 ];
 
 const PT0=[[8,45,'1'],[92,45,'2']],ORP=[[8,52,'1'],[92,52,'1'],[50,12,'2']];
@@ -1355,9 +1429,10 @@ S.push(
 {c:'fx',tr:'Zaman gecikme valfi',en:'Time delay valve',g:[r(20,22,60,46)+l(8,45,20,45)+l(80,45,92,45)+pa('M36 32 H64 L50 45 L64 58 H36 L50 45 Z'),100,90]},
 {c:'fx',tr:'Basınç sıralama valfi',en:'Pressure sequence valve',g:[r(25,25,50,40)+l(8,45,25,45)+l(75,45,92,45)+ar(36,58,64,32)+pl('36,25 36,18 64,18 64,25',D),100,90]},
 {c:'fx',tr:'Vakum jeneratörü (ejektör)',en:'Vacuum ejector',g:[r(22,30,56,30)+l(8,45,22,45)+l(78,45,92,45)+l(50,30,50,14)+pg('34,38 46,45 34,52',F)+l(46,45,66,45),100,90]},
-{c:'fx',tr:'Vantuz',en:'Suction cup',g:[l(50,12,50,38)+pa('M24 62 Q50 20 76 62 Z'),100,90]}
+{c:'fx',tr:'Vantuz',en:'Suction cup',g:[l(50,12,50,34)+l(38,34,62,34)+pa('M38 34 L24 60 H33 M62 34 L76 60 H67'),100,90]}
 );
-Object.assign(PT,{'Basınç anahtarı':[[8,45,'1']],'Zaman gecikme valfi':PT0,'Basınç sıralama valfi':PT0,'Vakum jeneratörü (ejektör)':[[8,45,'1'],[92,45,'3'],[50,14,'2']],'Vantuz':[[50,12,'1']]});
+S.push({c:'ext',tr:'Harici cihaz (hava tüketicisi)',en:'External air consumer',g:[l(8,45,24,45)+r(24,22,56,46,'rx="6"')+r(31,29,42,32,'rx="3" style="stroke-dasharray:4 3"')+pg('24,40 32,45 24,50',F),100,90]},{c:'ext',tr:'Üfleme nozulu',en:'Blow nozzle',g:[l(8,45,38,45)+pa('M38 37 L64 42 L64 48 L38 53 Z'),100,90]});
+Object.assign(PT,{'Harici cihaz (hava tüketicisi)':[[8,45,'1']],'Üfleme nozulu':[[8,45,'1']],'Basınç anahtarı':[[8,45,'1']],'Zaman gecikme valfi':PT0,'Basınç sıralama valfi':PT0,'Vakum jeneratörü (ejektör)':[[8,45,'1'],[92,45,'3'],[50,14,'2']],'Vantuz':[[50,12,'1']]});
 S.forEach(s=>{if(!s.g[3])s.g[3]=PT[s.tr]||[];if(s.g[4])s.cy=s.g[4]});
 let mode='d',latch=false,lastv=null;const held=new Map();let delArm=null,hlW=null,LP=null,multi=false,lpT=0,tapN=0,tapT=0,dup=null,hlP=null,airAll=false,boxM=false,autoMulti=false,clip=null,pasteAt=null,lastTap={id:0,t:0};const airBar=6;const msel=new Set();
 let comps=[],wires=[],sel=null,nid=1,pend=null,drag=null,vb={x:-20,y:-20,w:640,h:640};
@@ -1429,7 +1504,7 @@ function hdl(){if(mode!=='d')return'';let b,id,ad,ro=null,mr=null,key,gh='';
  const mg=(x,y)=>`<g class="hg" transform="translate(${x},${y}) scale(${k*.95})" style="fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round"><style>.mgp{stroke:var(--acc)!important}</style><path class="mgp" d="M0-9V9" stroke-dasharray="2.2 2.2" style="stroke-width:1.5"/><path class="mgp" d="M-2.5-6.5V6.5H-10Z" style="fill:var(--acc)"/><path class="mgp" d="M2.5-6.5V6.5H10Z"/></g>`;
  const btn=(act,x,y,t,cl,st)=>`<g data-act="${act}" data-c="${id}"><circle class="hb ${st}" cx="${x}" cy="${y}" r="${R}" style="${sw}"/>`+(t==='MIR'?mg(x,y):tx(x,y,t,cl))+`<circle class="ph" cx="${x}" cy="${y}" r="${R*1.3}"/></g>`;
  const pc=sel&&sel.t==='c'&&!multi?comps.find(x=>x.id===sel.id):null;
- const its=[['del',ar?58*k:2*R]];if(ro)its.push(['rot',2*R]);if(mr)its.push(['mir',2*R]);its.push(['copy',2*R],['cut',2*R]);if(pc){its.push(['swap',2*R]);if(S[pc.k].v)its.push(['plug',2*R])}
+ const its=[['del',ar?58*k:2*R]];if(ro)its.push(['rot',2*R]);if(mr)its.push(['mir',2*R]);its.push(['copy',2*R],['cut',2*R]);if(pc){its.push(['swap',2*R]);if(S[pc.k].v)its.push(['plug',2*R]);if(S[pc.k].tr==='Harici cihaz (hava tüketicisi)')its.push(['ren',2*R])}
  const tot=its.reduce((a,t)=>a+t[1],0)+g*(its.length-1),PW=tot+2*pad,PH=2*R+12*k,cxm=(b[0]+b[2])/2,top=vb.y+4*k,bot=vb.y+vb.h-4*k;
  const lm=vb.x+68*k,rm=vb.x+vb.w-62*k,px=Math.min(Math.max(cxm-PW/2,lm),Math.max(lm,rm-PW));let py=b[3]+10*k;if(py+PH>bot)py=b[1]-PH-24*k;py=Math.min(Math.max(py,top),Math.max(top,bot-PH));
  let h=gh+`<g style="filter:drop-shadow(0 2px 5px rgba(0,0,0,.22))"><rect data-act="pill" x="${px}" y="${py}" width="${PW}" height="${PH}" rx="${PH/2}" style="fill:var(--card);stroke:var(--line);stroke-width:${1.2*k}"/></g>`;
@@ -1444,11 +1519,12 @@ function hdl(){if(mode!=='d')return'';let b,id,ad,ro=null,mr=null,key,gh='';
   else if(a==='copy')h+=btn('copy',cx,cy,'⧉','var(--acc)','r');
   else if(a==='cut')h+=btn('cut',cx,cy,'✂','var(--acc)','r');
   else if(a==='swap')h+=btn('swap',cx,cy,'⇄','var(--acc)','r');
+  else if(a==='ren')h+=btn('ren',cx,cy,'✎','var(--acc)','r');
   else if(a==='plug')h+=btn('plug',cx,cy,'⊤',plm&&plm.id===pc.id?'var(--bad)':'var(--acc)','r')});
  return h}
-function clipSet(ms){const ids=new Set(ms.map(m=>m.id)),bb=gbox(ms);clip={w:bb[2]-bb[0],h:bb[3]-bb[1],items:ms.map(m=>({i:m.id,k:m.k,x:m.x-bb[0],y:m.y-bb[1],r:m.r||0,m:m.m,kf:m.kf,bar:m.bar,set:m.set,rv:m.rv,pl:m.pl&&m.pl.slice(),gr:m.gr,fe:m.fe})),wires:wires.filter(w=>ids.has(w.a[0])&&ids.has(w.b[0])).map(w=>({a:w.a.slice(),b:w.b.slice(),p:w.p&&w.p.map(q=>[q[0]-bb[0],q[1]-bb[1]])}))}}
+function clipSet(ms){const ids=new Set(ms.map(m=>m.id)),bb=gbox(ms);clip={w:bb[2]-bb[0],h:bb[3]-bb[1],items:ms.map(m=>({i:m.id,k:m.k,x:m.x-bb[0],y:m.y-bb[1],r:m.r||0,m:m.m,kf:m.kf,bar:m.bar,set:m.set,rv:m.rv,pl:m.pl&&m.pl.slice(),gr:m.gr,fe:m.fe,nm:m.nm})),wires:wires.filter(w=>ids.has(w.a[0])&&ids.has(w.b[0])).map(w=>({a:w.a.slice(),b:w.b.slice(),p:w.p&&w.p.map(q=>[q[0]-bb[0],q[1]-bb[1]])}))}}
 function pasteClip(){if(!clip||!pasteAt)return;const X=Math.round((pasteAt[0]-clip.w/2)/10)*10,Y=Math.round((pasteAt[1]-clip.h/2)/10)*10,map=new Map(),gm=new Map();let ng=1+Math.max(0,...comps.map(c=>c.gr||0));
- clip.items.forEach(it=>{const n={id:nid++,k:it.k,x:X+it.x,y:Y+it.y,r:it.r,m:it.m,kf:it.kf,bar:it.bar,set:it.set,rv:it.rv,pl:it.pl&&it.pl.slice(),fe:it.fe};if(it.gr){if(!gm.has(it.gr))gm.set(it.gr,ng++);n.gr=gm.get(it.gr)}const v=S[n.k].v;if(v)n.ep=v.nm;map.set(it.i,n);comps.push(n)});
+ clip.items.forEach(it=>{const n={id:nid++,k:it.k,x:X+it.x,y:Y+it.y,r:it.r,m:it.m,kf:it.kf,bar:it.bar,set:it.set,rv:it.rv,pl:it.pl&&it.pl.slice(),fe:it.fe,nm:it.nm};if(it.gr){if(!gm.has(it.gr))gm.set(it.gr,ng++);n.gr=gm.get(it.gr)}const v=S[n.k].v;if(v)n.ep=v.nm;map.set(it.i,n);comps.push(n)});
  clip.wires.forEach(w=>{const nw={id:nid++,a:[map.get(w.a[0]).id,w.a[1]],b:[map.get(w.b[0]).id,w.b[1]]};if(w.p)nw.p=w.p.map(q=>[q[0]+X,q[1]+Y]);wires.push(nw)});
  msel.clear();map.forEach(n=>msel.add(n.id));multi=true;autoMulti=true;$('bm').setAttribute('aria-pressed',true);sel=null;pasteAt=null;toast(map.size+' eleman yapıştırıldı');draw()}
 function selectNet(c){const seen=new Set(),q=[c];while(q.length){const x=q.pop();if(seen.has(x.id))continue;seen.add(x.id);grpOf(x).forEach(m=>{if(!seen.has(m.id))q.push(m)});wires.forEach(w=>{const o=w.a[0]===x.id?w.b[0]:w.b[0]===x.id?w.a[0]:0;if(o&&!seen.has(o)){const oc=comps.find(y=>y.id===o);if(oc)q.push(oc)}})}
@@ -1537,6 +1613,7 @@ $('bchk').onclick=chkShow;$('ckx').onclick=$('ckb').onclick=()=>{$('ck').hidden=
 $('ckl').addEventListener('click',e=>{const r=e.target.closest('.ckr[data-id]');if(!r)return;$('ck').hidden=true;multi=false;msel.clear();sel={t:'c',id:+r.dataset.id};draw()});
 function togglePlug(c,i){const on=!!(c.pl&&c.pl.includes(i));if(!on&&wires.some(w=>(w.a[0]===c.id&&w.a[1]===i)||(w.b[0]===c.id&&w.b[1]===i))){toast('Önce porttaki hortumu sil');return}c.pl=c.pl||[];if(on)c.pl=c.pl.filter(x=>x!==i);else c.pl.push(i);if(!c.pl.length)delete c.pl;toast(on?'Körleme kaldırıldı':'Port körlendi');draw()}
 function doAct(a,id){
+ if(a==='ren'){devRename(id);return}
  if(a==='plug'){const pc=comps.find(x=>x.id==id);if(!pc)return;plm=plm&&plm.id===pc.id?null:{id:pc.id,snap:(pc.pl||[]).slice()};draw();return}
  if(a==='swap'){openSwap(id);return}
  if(a==='copy'||a==='cut'){const ms=curSet();if(!ms.length)return;clipSet(ms);if(a==='cut'){delIds(new Set(ms.map(m=>m.id)));sel=null;msel.clear();pend=null;delArm=null;toast(ms.length+' eleman kesildi: boş yere basılı tut → Yapıştır')}else toast(ms.length+' eleman kopyalandı: boş yere basılı tut → Yapıştır');draw();return}
@@ -1741,7 +1818,7 @@ const ix=t=>S.findIndex(s=>s.tr===t);
 $('bx').onclick=()=>{pjWrite();curP=pjNew(T('Örnek devre'));LS.s('pnomatik.aktif',curP);pjLast='';closeDr();comps=[];wires=[];nid=1;pend=sel=null;msel.clear();
  const sr=add(ix('Ana hava (basınç kaynağı)'),-120,-10),a=add(ix('FRL ünitesi (filtre-regülatör-yağlayıcı)'),20,20),v=add(ix('5/2, solenoid, yaylı'),20,160),y=add(ix('Çift etkili silindir'),300,160);
  link([sr.id,0],[a.id,0]);link([a.id,1],[v.id,0]);link([v.id,3],[y.id,0]);link([v.id,1],[y.id,1]);sel=null;pjName();draw();fitAll()};
-const ser=()=>JSON.stringify({comps:comps.map(c=>({n:S[c.k].tr,x:c.x,y:c.y,r:c.r||0,m:c.m,kf:c.kf,bar:c.bar,set:c.set,rv:c.rv,pl:c.pl,id:c.id,gr:c.gr,fe:c.fe,lm:c.lm})),wires});
+const ser=()=>JSON.stringify({comps:comps.map(c=>({n:S[c.k].tr,x:c.x,y:c.y,r:c.r||0,m:c.m,kf:c.kf,bar:c.bar,set:c.set,rv:c.rv,pl:c.pl,id:c.id,gr:c.gr,fe:c.fe,lm:c.lm,nm:c.nm})),wires});
 $('be').onclick=()=>{$('ta').value=ser();$('xd').open=false;$('io').hidden=false;closeDr();expPrep()};
 let XP=null;
 function exSvg(fx){if(!comps.length)return null;const tg=tags(),m=34,hd=44;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
@@ -1832,7 +1909,7 @@ $('vsh').onclick=()=>{if(VID)xShare(VID.b,VID.n+'.'+VID.ext,'video/'+VID.ext)};
 $('xpng').onclick=()=>{if(XP)xShare(XP.png,XP.nm+'.png','image/png')};
 $('xpdf').onclick=()=>{if(XP)xShare(XP.pdf,XP.nm+'.pdf','application/pdf')};
 $('cls').onclick=()=>$('io').hidden=true;
-const loadD=d=>{comps=d.comps.map(c=>({id:c.id,k:ix(c.n),x:c.x,y:c.y,r:c.r||0,m:c.m,kf:c.kf,bar:c.bar,set:c.set,rv:c.rv,pl:c.pl,gr:c.gr,fe:c.fe,lm:c.lm})).filter(c=>c.k>=0);comps.forEach(c=>{const v=S[c.k].v;if(v)c.ep=v.nm});wires=d.wires;nid=1+Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id));sel=pend=null;msel.clear()};
+const loadD=d=>{comps=d.comps.map(c=>({id:c.id,k:ix(c.n),x:c.x,y:c.y,r:c.r||0,m:c.m,kf:c.kf,bar:c.bar,set:c.set,rv:c.rv,pl:c.pl,gr:c.gr,fe:c.fe,lm:c.lm,nm:c.nm})).filter(c=>c.k>=0);comps.forEach(c=>{const v=S[c.k].v;if(v)c.ep=v.nm});wires=d.wires;nid=1+Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id));sel=pend=null;msel.clear()};
 $('imp').onclick=()=>{try{loadD(JSON.parse($('ta').value));$('io').hidden=true;draw()}catch(_){$('ta').value='Geçersiz veri'}};
 const OPN={push:'Buton',estop:'Acil durdurma',lever:'Kol',pedal:'Pedal',roller:'Makara',sol:'Solenoid',pilot:'Pilot',psol:'Pilot solenoid',manual:'Manuel'};
 const vacts=(v,s)=>(s==='l'?v.L:v.R).filter(o=>o!=='spring'),vspr=v=>[...v.L,...v.R].includes('spring'),two=v=>vacts(v,'l').length&&vacts(v,'r').length;
@@ -1863,7 +1940,7 @@ function trg(){const B=$('trg'),tg=tags(),it=[];let sl=null,msg='',pl=null;if(pl
 $('trg').addEventListener('pointerdown',e=>{const b=e.target.closest('.tc');if(!b)return;e.preventDefault();const cc=comps.find(x=>x.id===+b.dataset.c);if(b.dataset.s==='plok'){plm=null;draw();return}if(b.dataset.s==='plcx'){const pc=plm&&comps.find(x=>x.id===plm.id);if(pc){if(plm.snap.length)pc.pl=plm.snap.slice();else delete pc.pl;toast('Körleme iptal edildi')}plm=null;draw();return}if(b.dataset.s==='pl'){if(cc)togglePlug(cc,+b.dataset.i);return}if(b.dataset.s==='rv'){if(cc){cc.rv=!cc.rv;draw()}return}press(cc,b.dataset.s,e.pointerId)});
 $('trg').addEventListener('input',e=>{const r=e.target;if(r.type!=='range')return;const c=comps.find(x=>x.id===+r.dataset.c);if(!c)return;if(AUX[S[c.k].tr]==='src')c.bar=+r.value;else if(['reg','rel','td'].includes(AUX[S[c.k].tr]))c.set=+r.value;else c.kf=r.value/100;draw()});
 addEventListener('pointerup',e=>release(e.pointerId));addEventListener('pointercancel',e=>release(e.pointerId));
-const AUX={'Çekvalf (yaysız)':'chk','Pilot kumandalı çekvalf':'pck','Kısma valfi (ayarlı)':'thr','Tek yönlü hız kontrol':'tc','Hızlı egzoz valfi':'qe','Çift yönlü valf (OR)':'or','İki basınç valfi (AND)':'and','Susturucu':'sil','T rakor':'jn','Çapraz (4 yollu) rakor':'jn','Manifold (4 çıkışlı)':'jn','Ana hava (basınç kaynağı)':'src','Filtre, manuel tahliyeli':'pass','Filtre, otomatik tahliyeli':'pass','Yağlayıcı':'pass','Regülatör (ayarlı, tahliyeli)':'reg','Basınç regülatörü, tahliyeli (hat tipi)':'reg','Basınç regülatörü + manometre (hat tipi)':'reg','FRL ünitesi (filtre-regülatör-yağlayıcı)':'reg','Emniyet valfi (ayarlı)':'rel','Hava tankı':'pass','Zaman gecikme valfi':'td'};
+const AUX={'Çekvalf (yaysız)':'chk','Pilot kumandalı çekvalf':'pck','Kısma valfi (ayarlı)':'thr','Tek yönlü hız kontrol':'tc','Hızlı egzoz valfi':'qe','Çift yönlü valf (OR)':'or','İki basınç valfi (AND)':'and','Susturucu':'sil','T rakor':'jn','Çapraz (4 yollu) rakor':'jn','Manifold (4 çıkışlı)':'jn','Ana hava (basınç kaynağı)':'src','Filtre, manuel tahliyeli':'pass','Filtre, otomatik tahliyeli':'pass','Yağlayıcı':'pass','Regülatör (ayarlı, tahliyeli)':'reg','Basınç regülatörü, tahliyeli (hat tipi)':'reg','Basınç regülatörü + manometre (hat tipi)':'reg','FRL ünitesi (filtre-regülatör-yağlayıcı)':'reg','Emniyet valfi (ayarlı)':'rel','Hava tankı':'pass','Zaman gecikme valfi':'td','Vakum jeneratörü (ejektör)':'ej','Harici cihaz (hava tüketicisi)':'sil','Üfleme nozulu':'sil'};
 function dset(c){const t=S[c.k].tr;return c.set??(t.startsWith('FRL')?6:AUX[t]==='rel'?7:4)}
 const KS=[.15,.35,.6,1];let NS=new Map(),TM=new Map(),ADJ=new Map(),NP=new Map();
 function recalc(){
@@ -1881,6 +1958,7 @@ function recalc(){
   else if(t==='rel')rels.push([n(0),c]);
   else if(t==='jn'){const k=s.g[3].length;for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)bi(n(i),n(j))}
   else if(t==='sil')exh.push(n(0));
+  else if(t==='ej'){di(n(0),n(1));exh.push(n(1))}
   else if(t==='td'){if(c.on)bi(n(0),n(1));else exh.push(n(1))}
   else if(t==='src'){sup.push(n(0));srcs.push([n(0),c.bar??6])}
   else if(t==='pck')cond.push([t,c]);
@@ -2357,11 +2435,11 @@ const FEI=[];FE.forEach((c,ci)=>c.items.forEach(it=>{it.k=ix(it.m);it.ci=ci;it.b
 const tabs=$('tabs');
 const vc=s=>s.v.n[0]+'/'+s.v.pos.length;
 const BRANDS=[['gen','Genel Semboller'],['festo','Festo'],['aventics','Aventics'],['smc','SMC'],['son','Son kullanılan']];
-const CATS=['Valfler','Aktüatörler','Kaynak & hazırlama','Akış & mantık','Basınç & zaman','Vakum','Bağlantı'],SUBO=['Silindirler','Gripperlar','Döner & motor','Kilitli & özel','Kaynak','Hazırlama','Akış / çek','Mantık','Egzoz','Basınç','Zaman','Yön kontrol','Oransal / proses'];
+const CATS=['Valfler','Aktüatörler','Kaynak & hazırlama','Akış & mantık','Basınç & zaman','Vakum','Bağlantı'],SUBO=['Silindirler','Gripperlar','Döner & motor','Kilitli & özel','Kaynak','Hazırlama','Akış / çek','Mantık','Egzoz','Basınç','Zaman','Yön kontrol','Oransal / proses','Harici cihazlar'];
 const FLW=['Çekvalf (yaysız)','Pilot kumandalı çekvalf','Kısma valfi (ayarlı)','Tek yönlü hız kontrol'];
 function grp(s){const t=s.tr;if(s.c==='valve')return['Valfler',vc(s)];
  if(s.c==='cyl')return['Aktüatörler',/tutucu/.test(t)?'Gripperlar':(t==='Yarım dönel aktüatör'||t==='Pnömatik motor')?'Döner & motor':/klemp|kilit|Kılavuzlu|kızak|Stoper|Körük|kas$|Döner-sıkma/.test(t)?'Kilitli & özel':'Silindirler'];
- if(s.c==='prep')return['Kaynak & hazırlama','Hazırlama'];if(['Ana hava (basınç kaynağı)','Kompresör','Hava tankı'].includes(t))return['Kaynak & hazırlama','Kaynak'];
+ if(s.c==='ext')return['Aktüatörler','Harici cihazlar'];if(s.c==='prep')return['Kaynak & hazırlama','Hazırlama'];if(['Ana hava (basınç kaynağı)','Kompresör','Hava tankı'].includes(t))return['Kaynak & hazırlama','Kaynak'];
  if(s.c==='fit')return['Bağlantı',''];if(t==='Susturucu')return['Akış & mantık','Egzoz'];
  if(t==='Zaman gecikme valfi')return['Basınç & zaman','Zaman'];if(['Manometre','Emniyet valfi (ayarlı)','Basınç anahtarı','Basınç sıralama valfi'].includes(t))return['Basınç & zaman','Basınç'];
  if(s.c==='fx')return['Vakum',''];if(s.c==='aux')return['Akış & mantık',FLW.includes(t)?'Akış / çek':'Mantık'];return['Kaynak & hazırlama','Kaynak']}
@@ -3157,11 +3235,14 @@ function egGear(n,lab){const cx=16,cy=17,R=12,pt=a=>[cx+R*Math.cos(a*Math.PI/180
  for(let i=0;i<3;i++){const a0=180-i*60-3,a1=180-(i+1)*60+3,p0=pt(a0),p1=pt(a1);seg+=`<path d="M${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A${R} ${R} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}" style="fill:none;stroke-width:3.6;stroke-linecap:butt;stroke:${i<n?EGZC[n]:'currentColor'};stroke-opacity:${i<n?1:.22}"/>`}
  const na=180-(n-.5)*60,q=[cx+9*Math.cos(na*Math.PI/180),cy-9*Math.sin(na*Math.PI/180)];
  return`<span class="egz" title="${T('Zorluk')}: ${T(EGZN[n])}" aria-label="${T('Zorluk')}: ${T(EGZN[n])}"><svg viewBox="0 0 32 20" aria-hidden="true"><g fill="none" stroke-width="3.6">${seg}</g><line x1="${cx}" y1="${cy}" x2="${q[0].toFixed(2)}" y2="${q[1].toFixed(2)}" style="stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none"/><circle cx="${cx}" cy="${cy}" r="2.2" style="fill:currentColor;stroke:none"/></svg>${lab?`<span>${T(EGZN[n])}</span>`:''}</span>`}
+function egRing(d,n){const C=2*Math.PI*15,f=n?d/n:0;return`<span class="egring" aria-label="${d}/${n} ${T('çözüldü')}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" style="fill:none;stroke:var(--line);stroke-width:3.5"/><circle cx="18" cy="18" r="15" style="fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:${(C*f).toFixed(1)} ${C.toFixed(1)};opacity:${d?1:0};opacity:${d?1:0};transform:rotate(-90deg);transform-origin:18px 18px"/></svg><span><b>${d}</b><small>/${n}</small></span></span>`}
 function egLib(){const TO=Object.keys(EGT),fit=x=>(!egF.zr||x.zr===egF.zr)&&(egF.du==='all'||!EGD.s[x.id]),done=EGX.filter(x=>EGD.s[x.id]).length;
  const cnt=tp=>{const a=EGX.filter(x=>x.tp===tp);return a.filter(x=>EGD.s[x.id]).length+'/'+a.length};
- let h=`<div class="akh"><button class="akx" data-e="close" aria-label="${T('Kapat')}">✕</button><div class="akt"><b>${T('Egzersiz')}</b><small>${T('Editörde çöz, simülatör kontrol etsin')}</small></div><span class="akc">✓ ${done}/${EGX.length}</span></div><div class="akbd">`;
- h+=`<div class="egfl"><div class="egtps"><button class="egch${egF.tp==='all'?' on':''}" data-f="tp" data-v="all">${T('Tümü')}</button>${TO.map(k=>`<button class="egch${egF.tp===k?' on':''}" data-f="tp" data-v="${k}"><i class="egdot" style="background:${EGTM[k].c}"></i>${esc(T(EGT[k]))} <small>${cnt(k)}</small></button>`).join('')}</div>`;
- h+=`<div>${[0,1,2,3].map(n=>`<button class="egch${egF.zr===n?' on':''}" data-f="zr" data-v="${n}">${n?egGear(n,1):T('Her zorluk')}</button>`).join('')}<button class="egch egtg2${egF.du==='no'?' on':''}" data-f="du" data-v="${egF.du==='no'?'all':'no'}">${T('Sadece çözülmeyenler')}</button></div></div>`;
+ let h=`<div class="akh"><button class="akx" data-e="close" aria-label="${T('Kapat')}">✕</button><div class="akt"><b>${T('Egzersiz')}</b><small>${T('Editörde çöz, simülatör kontrol etsin')}</small></div>${egRing(done,EGX.length)}</div><div class="akbd">`;
+ const nF=(egF.tp==='all'?EGX:EGX.filter(x=>x.tp===egF.tp)).filter(fit).length;
+ h+=`<div class="egfl"><div class="egtps">${['all',...TO].map(k=>k==='all'?`<button class="egch${egF.tp==='all'?' on':''}" data-f="tp" data-v="all">${T('Tümü')}</button>`:`<button class="egch${egF.tp===k?' on':''}" data-f="tp" data-v="${k}"><i class="egdot" style="background:${EGTM[k].c}"></i>${esc(T(EGT[k]))}<small>${cnt(k)}</small></button>`).join('')}</div>`;
+ h+=`<div class="egseg" role="group" aria-label="${T('Zorluk')}">${[0,1,2,3].map(n=>`<button class="${egF.zr===n?'on':''}" data-f="zr" data-v="${n}" aria-pressed="${egF.zr===n}">${n?egGear(n)+`<span>${T(EGZN[n])}</span>`:`<span>${T('Tümü')}</span>`}</button>`).join('')}</div>`;
+ h+=`<div class="egrow"><span>${nF} ${T('egzersiz')}</span><button class="egsw${egF.du==='no'?' on':''}" data-f="du" data-v="${egF.du==='no'?'all':'no'}" role="switch" aria-checked="${egF.du==='no'}">${T('Sadece çözülmeyenler')}<i></i></button></div></div>`;
  let any=false;
  (egF.tp==='all'?TO:[egF.tp]).forEach(tp=>{const L=EGX.filter(x=>x.tp===tp&&fit(x));if(!L.length)return;any=true;
   h+=`<div class="egsec"><span class="egdot" style="background:${EGTM[tp].c}"></span><div><b>${esc(T(EGT[tp]))}</b><small>${esc(T(EGTM[tp].d))}</small></div><em>${cnt(tp)}</em></div>`;
@@ -3176,7 +3257,7 @@ function egDetail(){const x=EGX.find(e=>e.id===egSel),s=EGD.s[x.id],ip=LS.g(EG_C
  if(x.pr.length)h+=`<div class="aksec">${T('Kullanabileceğin parçalar')}</div><div class="egpr">${x.pr.map(n=>`<span>${akSym(ix(n))}<span>${esc(T(n))}</span></span>`).join('')}</div>`;
  h+=`<div class="aksec">${x.tp==='hesap'?T('Ne soruluyor?'):T('Kontrol edilecekler')}</div><ul class="egcl">${x.ck.map(k=>`<li>${esc(T(k.t))}</li>`).join('')}${x.max!=null?`<li>${x.max?T('En fazla')+' '+x.max+' '+T('parça eklenebilir'):T('Yeni parça eklenmez')}</li>`:''}${x.chg?`<li>${T('En fazla')} ${x.chg} ${T('eleman değiştirilebilir')}</li>`:''}</ul>`;
  return h+`</div><div class="akft">${x.tp==='hesap'?`<button class="p" data-e="go">${T('Başla')}</button>`:ip?`<button data-e="fresh" style="flex:1">${T('Baştan başla')}</button><button class="p" data-e="go">${s?T('Devreyi aç'):T('Devam et')}</button>`:`<button class="p" data-e="go">${T('Başla')}</button>`}</div>`}
-function egDraw(){$('eg').innerHTML=egScr==='calc'?egCalc():egScr==='det'?egDetail():egLib()}
+function egDraw(){const tp=$('eg').querySelector('.egtps'),sl=tp?tp.scrollLeft:0,bd=$('eg').querySelector('.akbd'),st=bd?bd.scrollTop:0;$('eg').innerHTML=egScr==='calc'?egCalc():egScr==='det'?egDetail():egLib();const t2=$('eg').querySelector('.egtps');if(t2){t2.scrollLeft=sl;const on=t2.querySelector('.on');if(on&&!sl&&on.offsetLeft>t2.clientWidth-40)t2.scrollLeft=on.offsetLeft-16}const b2=$('eg').querySelector('.akbd');if(b2&&egScr==='lib')b2.scrollTop=st}
 function egOpenUI(){closeDr();EGD=egLoad();egScr='lib';$('eg').hidden=false;egDraw()}
 $('eg').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f&&!f.disabled){const g=f.dataset.f;egF[g]=g==='zr'?+f.dataset.v:f.dataset.v;egDraw();return}
  const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
@@ -3601,18 +3682,161 @@ function tuTick(){if(!tuL)return;const st=TUR[tuS];if(!st)return;if(tuPre!==tuS)
  else ck='b24';
  if(ck!==tuCK){tuCK=ck;if(ck[0]==='t'){c.style.top=parseFloat(ck.slice(1))+'px';c.style.bottom='auto'}else{c.style.bottom=parseFloat(ck.slice(1))+'px';c.style.top='auto'}}}
 addEventListener('resize',()=>{tuGK=tuCK=''});
-function renderLs(){const el=$('lsl');if(!el)return;const st=turSt()||{},ip=st.s>0&&!st.done,cur=ip?TUR[st.s].ch:-1;
- el.innerHTML=`<button class="lsr tur1" data-tur="go"><b>▶</b><span>${T('Uygulama turu')}<small>${st.done?T('Tamamlandı · yeniden izle'):ip?T('Bölüm')+' '+(cur+1)+' · '+T('kaldığın yerden devam et'):'≈6 '+T('dk · ekran, ilk devre, düzenleme, simülasyon')}</small></span><i>${st.done?'✓':'›'}</i></button><div class="turch">${TCH.map((n,i)=>`<button data-tur="${i}"${i===cur?' class="on"':''}>${i+1}. ${esc(T(n))}</button>`).join('')}</div>`}
+function renderLs(){const el=$('lsl');if(!el)return;const st=turSt()||{},ip=st.s>0&&!st.done,cur=ip?TUR[st.s].ch:-1,N=TCH.length,dn=i=>st.done||i<cur,nd=st.done?N:Math.max(0,cur);
+ const SH=['Ekran','İlk devre','Düzenleme','Simülasyon','Projeler','Akademi & Egzersiz'];
+ el.innerHTML=`<div class="lsc"><button class="lsm" data-tur="go"><span class="lsp">${st.done?'↻':'▶'}</span><span class="lst"><b>${T('Uygulama turu')}</b><small>${st.done?T('Tamamlandı · yeniden izle'):ip?T('Bölüm')+' '+(cur+1)+T('’te kaldın'):'≈6 '+T('dk · adım adım rehber')}</small></span><span class="lsgo">${st.done?T('İzle'):ip?T('Devam'):T('Başla')}</span></button>
+ <div class="lsbar" aria-label="${nd}/${N}">${TCH.map((_,i)=>`<i class="${dn(i)?'d':i===cur?'c':''}"></i>`).join('')}</div>
+ <div class="lsg">${SH.map((n,i)=>`<button data-tur="${i}" class="${dn(i)?'d':i===cur?'c':''}"><em>${dn(i)?'✓':i+1}</em><span>${esc(T(n))}</span></button>`).join('')}</div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tur]');if(!b)return;const v=b.dataset.tur,st=turSt()||{};if(tuL)return;
  if(v==='go')tuStart('tur',st.done?0:undefined);else tuStart('tur',TUC0[+v])});
-function tuOffer(){const st=turSt();if(st&&(st.done||st.off&&!(st.s>0)))return;if($('tuw'))return;
+function tuOffer(){const st=turSt();if(st&&(st.never||st.done||st.off&&!(st.s>0)))return;if($('tuw'))return;
  const res=st&&st.s>0,o=document.createElement('div');o.id='tuw';
- o.innerHTML=`<div class="tuwc"><div class="tuwl">${typeof SPL_LOGO_SVG==='string'?SPL_LOGO_SVG:''}</div><h2>${res?T('Tura devam edelim mi?'):T('Pnomatika’ya hoş geldin')}</h2><p>${res?T('Uygulama turunu yarıda bırakmıştın.')+' '+T('Bölüm')+' '+(TUR[st.s].ch+1)+': '+esc(T(TCH[TUR[st.s].ch])):T('Kısa bir turla ekranı tanı, ilk devreni kendin kur ve çalıştır. Hortum çekme, seri bağlama, kopyalama gibi bütün incelikleri adım adım göreceksin.')}</p><ul>${TCH.map((n,i)=>`<li${res&&i<TUR[st.s].ch?' class="dn"':''}>${i+1}. ${esc(T(n))}</li>`).join('')}</ul><button class="p" data-w="go">${res?T('Kaldığın yerden devam et'):T('Turu başlat')+' · ≈6 '+T('dk')}</button><button data-w="no">${res?T('Baştan başla'):T('Şimdilik geç')}</button><small>${T('Tura istediğin zaman menü → Öğren’den ulaşabilirsin.')}</small></div>`;
+ o.innerHTML=`<div class="tuwc"><div class="tuwl">${typeof SPL_LOGO_SVG==='string'?SPL_LOGO_SVG:''}</div><h2>${res?T('Tura devam edelim mi?'):T('Pnomatika’ya hoş geldin')}</h2><p>${res?T('Uygulama turunu yarıda bırakmıştın.')+' '+T('Bölüm')+' '+(TUR[st.s].ch+1)+': '+esc(T(TCH[TUR[st.s].ch])):T('Kısa bir turla ekranı tanı, ilk devreni kendin kur ve çalıştır. Hortum çekme, seri bağlama, kopyalama gibi bütün incelikleri adım adım göreceksin.')}</p><ul>${TCH.map((n,i)=>`<li${res&&i<TUR[st.s].ch?' class="dn"':''}>${i+1}. ${esc(T(n))}</li>`).join('')}</ul><button class="p" data-w="go">${res?T('Kaldığın yerden devam et'):T('Turu başlat')+' · ≈6 '+T('dk')}</button><button data-w="no">${res?T('Baştan başla'):T('Şimdilik geç')}</button><button class="tuwn" data-w="never">${T('Bir daha gösterme')}</button><small>${T('Tura istediğin zaman menü → Öğren’den ulaşabilirsin.')}</small></div>`;
  o.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;o.remove();
-  if(b.dataset.w==='go')tuStart('tur');else if(res)tuStart('tur',0);else{turSave({off:1});renderLs()}});
+  if(b.dataset.w==='never'){turSave({never:1});renderLs();toast(T('Tur bir daha otomatik açılmayacak. Menü → Öğren’den başlatabilirsin.'));return}if(b.dataset.w==='go')tuStart('tur');else if(res)tuStart('tur',0);else{turSave({off:1});renderLs()}});
  document.body.appendChild(o);try{LS.g(TU_K)==null&&LS.s(TU_K,'[]')}catch(_){}}
 renderLs();
 // Sürükleme sırasında çizimi kare başına bire indir (akıcılık)
 (()=>{const d0=draw;let q=0;draw=function(){if(drag&&(drag.mv||drag.t==='w'||drag.t==='h'||drag.t==='b'||drag.dup)){if(!q)q=requestAnimationFrame(()=>{q=0;d0()});return}if(q){cancelAnimationFrame(q);q=0}d0()}})();
+// ===== Palet üst kısmı: daha derli toplu sekmeler =====
+(()=>{const tb=$('tabs'),sb=$('psb'),xb=$('pxb');
+ const IS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
+ const IW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+ const IN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+ const br=document.createElement('div');br.id='tbr';[...tb.querySelectorAll('[data-b]')].forEach(b=>br.appendChild(b));tb.insertBefore(br,xb);
+ sb.innerHTML=IS;sb.classList.add('pic');xb.classList.add('pic');
+ const xi=()=>{const on=xb.getAttribute('aria-pressed')==='true';if(!xb.querySelector('svg')||xb.dataset.on!==String(on)){xb.dataset.on=on;xb.innerHTML=on?IN:IW}};xi();
+ new MutationObserver(()=>{if(!xb.querySelector('svg'))xi()}).observe(xb,{childList:true,characterData:true,subtree:true});
+ new MutationObserver(xi).observe(xb,{attributes:true,attributeFilter:['aria-pressed']});
+ new MutationObserver(()=>sb.setAttribute('aria-pressed',!$('prow').hidden)).observe($('prow'),{attributes:true,attributeFilter:['hidden']});
+ const vis=el=>{if(!el)return;const on=el.querySelector('[aria-pressed="true"]');if(!on)return;const l=on.offsetLeft,r=l+on.offsetWidth;if(l<el.scrollLeft+8)el.scrollLeft=l-16;else if(r>el.scrollLeft+el.clientWidth-24)el.scrollLeft=r-el.clientWidth+32};
+ const p0=pal;pal=function(){const s1=$('sub').scrollLeft,s2=$('sub2').scrollLeft;p0.apply(this,arguments);
+  const sr=qry.trim();br.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',!sr&&b.dataset.b===BR));
+  $('sub').scrollLeft=s1;$('sub2').scrollLeft=s2;vis(br);vis($('sub'));vis($('sub2'))};
+ pal()})();
+// ===== Vakum: ejektör + vantuz simülasyonu =====
+const K_EJ=S.findIndex(s=>s.tr==='Vakum jeneratörü (ejektör)'),K_VT=S.findIndex(s=>s.tr==='Vantuz');
+let VAC=new Set();
+function vacCalc(){VAC=new Set();if(mode!=='r')return;const ejs=comps.filter(c=>c.k===K_EJ),pads=comps.filter(c=>c.k===K_VT);
+ const now=performance.now();
+ // Komşuluk: hortumlar + elemanların içinden geçen yollar
+ const A=new Map(),e=(a,b)=>{(A.get(a)||A.set(a,[]).get(a)).push(b);(A.get(b)||A.set(b,[]).get(b)).push(a)};
+ wires.forEach(w=>e(w.a[0]+':'+w.a[1],w.b[0]+':'+w.b[1]));
+ comps.forEach(c=>{const s=S[c.k],t=AUX[s.tr],n=i=>c.id+':'+i;
+  if(s.v){const P=s.g[3],ip=m=>P.findIndex(p=>p[2]===m);try{s.v.pos[c.ep??vpos(c)].split(' ').forEach(tk=>{const m=tk.match(/^(\d)>(\d)$/);if(m)e(n(ip(m[1])),n(ip(m[2])))})}catch(_){}}
+  else if(t==='jn'){const k=s.g[3].length;for(let i=1;i<k;i++)e(n(0),n(i))}
+  else if(t==='pass'||t==='thr'||t==='tc'||t==='chk')e(n(0),n(1))});
+ ejs.forEach(c=>{const on=NS.get(c.id+':0')==='P';c.vOn=on;c.vl=0;if(!on)return;
+  const q=[c.id+':2'],R=new Set(q);while(q.length){const x=q.pop();(A.get(x)||[]).forEach(y=>{if(!R.has(y)&&NS.get(y)!=='P'&&NS.get(y)!=='E'){R.add(y);q.push(y)}})}
+  R.forEach(k=>VAC.add(k));const my=pads.filter(p=>R.has(p.id+':0'));c.vl=my.length&&my.every(p=>!p.np)?-0.7:my.length?-0.12:-0.7});
+ pads.forEach(p=>{const k=p.id+':0',v=VAC.has(k),blow=NS.get(k)==='P',was=!!p.hold;
+  const ej=ejs.find(c=>c.vOn&&VAC.has(c.id+':2')&&v);p.vl=ej?ej.vl:0;
+  p.hold=!p.np&&v&&p.vl<=-0.5&&!blow;
+  if(was&&!p.hold){p.relT=now;p.blow=blow}
+  if(!was&&p.hold)p.relT=0});
+ VAC.forEach(k=>{if(NS.get(k)!=='P'&&NS.get(k)!=='E')NS.set(k,'V')})}
+// Çizim: vantuz parçası, etiketler, ejektör egzoz animasyonu
+function vacOverlay(){if(mode!=='r')return;let anim=false;const now=performance.now(),f=v=>v.toLocaleString('tr',{minimumFractionDigits:1,maximumFractionDigits:2});
+ comps.forEach(c=>{if(c.k!==K_EJ&&c.k!==K_VT)return;const g=svg.querySelector(`g[transform][data-c="${c.id}"]`);if(!g)return;let h='';
+  if(c.k===K_EJ){if(c.vOn){h+=`<g class="vpuff"><path d="M96 38 l10 -5 M97 45 h12 M96 52 l10 5"/></g><text class="vlab${c.vl<-0.5?' ok':' lk'}" x="50" y="78" text-anchor="middle">${f(c.vl)} bar</text>`}}
+  else{if(c.np){h+=`<text class="vlab mut" x="50" y="84" text-anchor="middle">${c.vl?T('Parça yok · hava kaçıyor'):T('Parça koymak için dokun')}</text>`}
+   else{let dy=0;if(!c.hold){const t=c.relT?(now-c.relT)/1000:9;dy=Math.min(16,t<.35?16*(t/.35)**2:16);if(t<1.7)anim=true}
+    const x=c.blow&&!c.hold&&c.relT?Math.min(10,(now-c.relT)/30):0;
+    h+=`<g class="vpart${c.hold?' on':''}" transform="translate(${x},${dy})"><rect x="16" y="61" width="68" height="14" rx="2"/><path d="M22 68h56" class="vpl"/></g>`;
+    h+=`<text class="vlab${c.hold?' ok':' mut'}" x="50" y="${c.hold?92:100}" text-anchor="middle">${c.hold?f(c.vl)+' bar · '+T('Tutuyor'):c.vl?T('Vakum düşük'):c.relT&&now-c.relT<1600?T('Bıraktı'):T('Parça hazır')}</text>`}}
+  g.insertAdjacentHTML('beforeend',h)});
+ if(anim)requestAnimationFrame(()=>draw())}
+{const r0=recalc;recalc=function(){r0.apply(this,arguments);try{vacCalc()}catch(_){}}}
+{const d0=draw;draw=function(){d0.apply(this,arguments);try{vacOverlay()}catch(_){}}}
+// Uygulama modunda vantuza dokununca parça koy / kaldır
+let vTap=null;
+svg.addEventListener('pointerdown',e=>{vTap=null;if(mode!=='r')return;const g=e.target.closest&&e.target.closest('g[transform][data-c]');if(!g)return;const c=comps.find(x=>x.id===+g.dataset.c);if(c&&c.k===K_VT)vTap={id:c.id,x:e.clientX,y:e.clientY,t:Date.now()}},true);
+addEventListener('pointerup',e=>{const v=vTap;vTap=null;if(!v||mode!=='r'||Math.hypot(e.clientX-v.x,e.clientY-v.y)>10||Date.now()-v.t>600)return;const c=comps.find(x=>x.id===v.id);if(!c)return;
+ if(c.hold){toast(T('Vantuz parçayı tutuyor; önce vakumu kes'));return}c.np=!c.np;c.relT=0;c.blow=false;draw()},true);
+INFO['Vakum jeneratörü (ejektör)']=INFO['Vakum jeneratörü (ejektör)']||'';
+// ===== Harici cihaz ve üfleme nozulu =====
+const K_DEV=S.findIndex(s=>s.tr==='Harici cihaz (hava tüketicisi)'),K_NZ=S.findIndex(s=>s.tr==='Üfleme nozulu');
+INFO['Harici cihaz (hava tüketicisi)']='Devrenin dışındaki, havayla beslenen herhangi bir cihazı gösterir (makine, test düzeneği, havalı alet…). Seçiliyken içindeki ada dokunarak adını değiştirebilirsin. Uygulama modunda hava gelince yeşile döner ve basıncı gösterir.';
+INFO['Üfleme nozulu']='Havayı doğrudan dışarı üfleyen nozul: talaş temizleme, parça itme, kurutma. Hava geldiği sürece sürekli hava tüketir.';
+function devOverlay(){comps.forEach(c=>{if(c.k!==K_DEV&&c.k!==K_NZ)return;const g=svg.querySelector(`g[transform][data-c="${c.id}"]`);if(!g)return;
+ const on=mode==='r'&&NS.get(c.id+':0')==='P',bar=on&&typeof NP!=='undefined'&&NP.get(c.id+':0');let h='';
+ if(c.k===K_DEV){h+=`<text class="cnm${on?' on':''}" x="52" y="82" text-anchor="middle">${esc((c.nm||T('Cihaz')).slice(0,18))}</text>`;
+  if(on)h=`<rect class="devon" x="24" y="22" width="56" height="46" rx="6"/>`+h+`<text class="vlab ok" x="52" y="95" text-anchor="middle">${T('Hava var')}${bar?' · '+(+bar).toLocaleString('tr',{maximumFractionDigits:1})+' bar':''}</text>`;
+  else if(mode==='r')h+=`<text class="vlab mut" x="52" y="95" text-anchor="middle">${T('Hava yok')}</text>`}
+ else if(on)h+=`<g class="vpuff nz"><path d="M70 45 h18 M69 39 l16 -7 M69 51 l16 7"/></g>`;
+ if(h)g.insertAdjacentHTML('beforeend',h)})}
+{const d1=draw;draw=function(){d1.apply(this,arguments);try{devOverlay()}catch(_){}}}
+let dTap=null;
+svg.addEventListener('pointerdown',e=>{dTap=null;if(mode!=='d'||!e.target.classList||!e.target.classList.contains('cnm'))return;const g=e.target.closest('g[transform][data-c]'),id=g&&+g.dataset.c;if(sel&&sel.t==='c'&&sel.id===id)dTap={id,x:e.clientX,y:e.clientY}},true);
+addEventListener('pointerup',e=>{const v=dTap;dTap=null;if(!v||Math.hypot(e.clientX-v.x,e.clientY-v.y)>10)return;const c=comps.find(x=>x.id===v.id);if(!c)return;
+ setTimeout(()=>devRename(c.id),30)},true);
+function devRename(id){const c=comps.find(x=>x.id===id);if(!c)return;let o=$('rnm');if(o)o.remove();o=document.createElement('div');o.id='rnm';
+ o.innerHTML=`<form class="rnmc"><b>${T('Cihazın adı')}</b><input id="rnmi" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="${T('Ör. Pres makinesi')}" value="${esc(c.nm||'')}"><div class="rnmb"><button type="button" data-r="x">${T('İptal')}</button><button type="submit" class="p">${T('Kaydet')}</button></div></form>`;
+ document.body.appendChild(o);const i=$('rnmi'),done=v=>{o.remove();if(v!=null){c.nm=v.trim().slice(0,24)||undefined;draw()}};
+ const t0=Date.now(),early=()=>Date.now()-t0<450;o.querySelector('form').onsubmit=e=>{e.preventDefault();if(early()&&!e.submitter?.isSameNode?.(null)&&e.submitter)return;done(i.value)};let dn=false;o.addEventListener('pointerdown',e=>{dn=e.target===o});o.addEventListener('click',e=>{if(early())return;if((e.target===o&&dn)||e.target.dataset.r==='x')done(null)});
+ i.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();done(null)}});setTimeout(()=>{i.focus();i.select()},30)}
+INFO['Harici cihaz (hava tüketicisi)']='Devrenin dışındaki, havayla beslenen herhangi bir cihazı gösterir (makine, test düzeneği, havalı alet…). Ad vermek için cihazı seç ve şeritteki ✎ düğmesine bas. Uygulama modunda hava gelince yeşile döner ve basıncı gösterir.';
+// ===== Klavye kısayolları (bilgisayarda) =====
+let kbPt=null,kbN=0;
+svg.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const m=svg.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());kbPt=[q.x,q.y];kbN=0},{passive:true});
+addEventListener('keydown',e=>{const t=e.target;if(t&&(/^(input|textarea|select)$/i.test(t.tagName)||t.isContentEditable))return;if(mode!=='d'||(typeof tuL!=='undefined'&&tuL))return;
+ const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+ if(mod&&!e.altKey&&(k==='c'||k==='x')){const ms=curSet();if(!ms.length)return;e.preventDefault();clipSet(ms);
+  if(k==='x'){delIds(new Set(ms.map(m=>m.id)));sel=null;msel.clear();pend=null;delArm=null}
+  kbN=0;toast(ms.length+' '+T(k==='x'?'eleman kesildi':'eleman kopyalandı')+' · Ctrl+V');draw();return}
+ if(mod&&!e.altKey&&k==='v'){if(!clip)return;e.preventDefault();
+  let at=kbPt;if(!at||kbN){const c=at||[vb.x+vb.w/2,vb.y+vb.h/2];at=[c[0]+20*kbN,c[1]+20*kbN]}kbN++;pasteAt=at;pasteClip();return}
+ if(mod&&!e.altKey&&k==='a'){e.preventDefault();msel.clear();comps.forEach(c=>msel.add(c.id));multi=true;autoMulti=true;$('bm').setAttribute('aria-pressed',true);sel=null;draw();return}
+ if(mod&&!e.altKey&&k==='d'){const ms=curSet();if(!ms.length)return;e.preventDefault();clipSet(ms);const b=gbox(ms);pasteAt=[(b[0]+b[2])/2+30,(b[1]+b[3])/2+30];pasteClip();return}
+ if(!mod&&(e.key==='Delete'||e.key==='Backspace')){if(sel&&sel.t==='w'){e.preventDefault();wires=wires.filter(x=>x.id!==sel.id);sel=null;draw();return}
+  const ms=curSet();if(!ms.length)return;e.preventDefault();delIds(new Set(ms.map(m=>m.id)));sel=null;msel.clear();pend=null;delArm=null;draw();return}
+ if(e.key==='Escape'&&(sel||msel.size||pend)){sel=null;msel.clear();pend=null;delArm=null;draw()}});
+// ===== Sağ tık menüsü (fare ile) =====
+let cmPT='mouse';addEventListener('pointerdown',e=>{cmPT=e.pointerType},true);
+const cmEl=document.createElement('div');cmEl.id='cmx';cmEl.hidden=true;cmEl.setAttribute('role','menu');document.body.appendChild(cmEl);
+let cmItems=[];
+function cmClose(){cmEl.hidden=true;cmItems=[]}
+function cmOpen(x,y,items){cmItems=items.filter(Boolean);cmEl.innerHTML=cmItems.map((it,i)=>it==='-'?'<hr>':`<button role="menuitem" data-cm="${i}"${it.dis?' disabled':''}${it.bad?' class="bad"':''}><span>${it.ic||''}</span>${esc(T(it.t))}${it.k?`<kbd>${it.k}</kbd>`:''}</button>`).join('');
+ cmEl.hidden=false;const W=cmEl.offsetWidth,H=cmEl.offsetHeight;cmEl.style.left=Math.min(x,innerWidth-W-6)+'px';cmEl.style.top=Math.min(y,innerHeight-H-6)+'px';const f=cmEl.querySelector('button:not([disabled])');f&&f.focus({preventScroll:true})}
+cmEl.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;const it=cmItems[+b.dataset.cm];cmClose();if(it&&it.f)it.f()});
+addEventListener('pointerdown',e=>{if(!cmEl.hidden&&!cmEl.contains(e.target))cmClose()},true);
+addEventListener('keydown',e=>{if(cmEl.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cmClose()}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const bs=[...cmEl.querySelectorAll('button:not([disabled])')],i=bs.indexOf(document.activeElement);bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length].focus()}},true);
+addEventListener('resize',cmClose);svg.addEventListener('wheel',cmClose,{passive:true});
+const MOD=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl+';
+svg.addEventListener('contextmenu',e=>{if(cmPT!=='mouse'||mode!=='d'||(typeof tuL!=='undefined'&&tuL))return;e.preventDefault();
+ const m=svg.getScreenCTM(),q=m?new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()):{x:0,y:0},at=[q.x,q.y];
+ const tg=document.elementFromPoint(e.clientX,e.clientY)||e.target,gC=tg.closest&&tg.closest('g[transform][data-c]'),wE=tg.closest&&(tg.closest('[data-w]')||(tg.classList&&tg.classList.contains('wire')&&tg.nextElementSibling&&tg.nextElementSibling.dataset.w?tg.nextElementSibling:null));
+ const hw=tg.closest&&tg.closest('[data-hw]'),c=gC&&comps.find(x=>x.id===+gC.dataset.c),w=!c&&((wE&&wires.find(x=>x.id===+wE.dataset.w))||(hw&&wires.find(x=>x.id===+hw.dataset.hw)));
+ const dup=()=>{const ms=curSet();if(!ms.length)return;clipSet(ms);const b=gbox(ms);pasteAt=[(b[0]+b[2])/2+30,(b[1]+b[3])/2+30];pasteClip()};
+ const del=()=>{const ms=curSet();delIds(new Set(ms.map(x=>x.id)));sel=null;msel.clear();pend=null;delArm=null;draw()};
+ let it;
+ if(c){const inSel=multi&&msel.has(c.id)&&msel.size>1;if(!inSel){if(!(sel&&sel.t==='g'&&sel.id===c.gr)){msel.clear();multi=false;$('bm').setAttribute('aria-pressed',false);sel=c.gr?{t:'g',id:c.gr}:{t:'c',id:c.id}}}delArm=null;draw();
+  const n=curSet().length,one=n===1&&!c.gr,sv=S[c.k];
+  it=[{t:n>1?n+' eleman':sv.tr,hd:1},
+   {ic:'⧉',t:'Kopyala',k:MOD+'C',f:()=>{clipSet(curSet());toast(curSet().length+' '+T('eleman kopyalandı'))}},
+   {ic:'✂',t:'Kes',k:MOD+'X',f:()=>{clipSet(curSet());del()}},
+   {ic:'⊕',t:'Çoğalt',k:MOD+'D',f:dup},'-',
+   one||sel&&sel.t==='g'?{ic:'⟳',t:'90° döndür',f:()=>doAct(sel&&sel.t==='g'?'grot':'rot',sel&&sel.t==='g'?sel.id:c.id)}:null,
+   one||sel&&sel.t==='g'?{ic:'⇋',t:'Aynala',f:()=>doAct(sel&&sel.t==='g'?'gmir':'mir',sel&&sel.t==='g'?sel.id:c.id)}:null,
+   one?{ic:'⇄',t:'Başka elemanla değiştir',f:()=>doAct('swap',c.id)}:null,
+   one&&sv.tr==='Harici cihaz (hava tüketicisi)'?{ic:'✎',t:'Ad ver',f:()=>devRename(c.id)}:null,
+   one&&sv.v?{ic:'⊤',t:'Port körle',f:()=>doAct('plug',c.id)}:null,
+   {ic:'↔',t:'Bağlı devreyi seç',f:()=>{selectNet(c)}},
+   n>1&&multi?{ic:'▣',t:'Grupla',f:()=>$('bg').click(),dis:$('bg').disabled}:null,
+   c.gr||(multi&&curSet().some(x=>x.gr))?{ic:'▢',t:'Grubu çöz',f:()=>$('bu').click()}:null,
+   one?{ic:'ⓘ',t:'Bilgi',f:()=>{setInfo(true)}}:null,'-',
+   {ic:'✕',t:'Sil',k:'Del',bad:1,f:del}]}
+ else if(w){sel={t:'w',id:w.id};msel.clear();multi=false;delArm=null;draw();
+  it=[{t:'Hortum',hd:1},{ic:'↝',t:'Güzergahı yeniden çiz',f:()=>{w.p=undefined;route(w);draw()}},'-',{ic:'✕',t:'Hortumu sil',k:'Del',bad:1,f:()=>{wires=wires.filter(x=>x.id!==w.id);sel=null;draw()}}]}
+ else{it=[{t:'Şema',hd:1},
+   {ic:'📋',t:clip?'Buraya yapıştır ('+clip.items.length+')':'Yapıştır',k:MOD+'V',dis:!clip,f:()=>{pasteAt=at;pasteClip()}},
+   {ic:'☑',t:'Tümünü seç',k:MOD+'A',dis:!comps.length,f:()=>{msel.clear();comps.forEach(x=>msel.add(x.id));multi=true;autoMulti=true;$('bm').setAttribute('aria-pressed',true);sel=null;draw()}},'-',
+   {ic:'↝',t:'Bütün hortumları düzenle (Rota)',dis:!wires.length,f:()=>$('bs').click()},
+   {ic:'⤢',t:'Ekrana sığdır',f:()=>{fitAll();draw()}},'-',
+   {ic:'↶',t:'Geri al',k:MOD+'Z',dis:$('bun').disabled,f:()=>hGo(-1)},
+   {ic:'↷',t:'Yinele',k:MOD+'Y',dis:$('bre').disabled,f:()=>hGo(1)}]}
+ it=it.map(x=>x&&x.hd?{t:x.t,dis:1,hd:1}:x);cmOpen(e.clientX,e.clientY,it);
+ const hb=cmEl.querySelector('button');if(hb&&it[0]&&it[0].hd)hb.classList.add('hd')});
 </script><script>(function(){var s=document.getElementById('spl');if(!s)return;var t0=Date.now(),gone=0;function go(){if(gone)return;gone=1;var w=Math.max(0,700-(Date.now()-t0));setTimeout(function(){s.classList.add('done');setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},380)},260)},w)}if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,6000)})()</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script>
 </body></html>
