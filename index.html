@@ -545,7 +545,7 @@ body.fm svg path.wire.fmwsel{stroke:#2563eb!important;stroke-width:5!important;s
 <button id="akb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span><span><b>Akademi</b><small>Sembolleri oyunla öğren</small></span></button><button id="egb" type="button"><span class="akbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg></span><span><b>Egzersiz</b><small>Devrede çöz, simülatör kontrol etsin</small></span></button><details class="dsec" open><summary>Öğren</summary><div id="lsl"></div></details><h4>Projelerim</h4><button id="pnew" class="wide p">＋ Yeni proje</button><button id="fnew" class="wide">＋ Yeni klasör</button><div id="plist"></div>
 <details class="dsec"><summary>Araçlar</summary><div class="chips"><button id="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span>Örnek devre (yeni projede aç)</span></button><button id="be"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V6M4 10l4-4 4 4M16 4v14M12 14l4 4 4-4"/></svg><span>Dışa / içe aktar</span></button><button id="bc" class="dng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Devreyi temizle</span></button></div></details><div id="dft"><button id="bst" class="ib" type="button" aria-label="Ayarlar">⚙</button></div></aside></div><div id="ar" hidden><div><b id="art"></b><pre id="arb"></pre><button id="aro" class="p">Tamam</button></div></div>
 <div id="sw" hidden><div id="swb"></div><div id="swp"><div class="swh"><b>Değiştir</b><button id="swx" type="button" class="ib" aria-label="Kapat">✕</button></div><p>Aynı türden bir eleman seç; bağlantılar korunur</p><div id="swg"></div></div></div>
-<div id="st" hidden><div id="stb"></div><div id="stp"><div class="swh"><b>Ayarlar</b><button id="stx" type="button" class="ib" aria-label="Kapat">✕</button></div><h4>Tema</h4><div id="thg"></div><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Hakkında</h4><p class="sv">Pnomatika · v65</p></div></div>
+<div id="st" hidden><div id="stb"></div><div id="stp"><div class="swh"><b>Ayarlar</b><button id="stx" type="button" class="ib" aria-label="Kapat">✕</button></div><h4>Tema</h4><div id="thg"></div><h4>Dil / Language</h4><div id="dil" class="lg"></div><h4>Hakkında</h4><p class="sv">Pnomatika · v68</p></div></div>
 <div id="trg"></div><button id="pbar" type="button" aria-label="Paleti gizle veya göster">Paleti gizle</button><section id="pal"><div id="prow" hidden><input id="ps" type="search" placeholder="Ara: 5/2, silindir, filtre, DSBC…" enterkeyhint="search" aria-label="Eleman ara"><button id="pkb" type="button" aria-label="Klavyeyi gizle">Klavyeyi gizle</button><button id="psx" type="button" aria-label="Aramayı temizle ve kapat">✕</button></div><nav id="tabs"><button id="psb" aria-label="Ara">Ara</button><button id="pxb" aria-pressed="false" aria-label="Paleti büyüt / küçült">Geniş</button></nav><div id="sub"></div><div id="sub2"></div><div id="th"></div></section>
 <div id="zb"><button id="bz1" aria-label="Yakınlaştır">＋</button><button id="bz2" aria-label="Uzaklaştır">－</button><button id="bf" aria-label="Sığdır">⤢</button><button id="bchk" class="dm" aria-label="Devre kontrolü">✔</button><button id="bun" class="dm" aria-label="Geri al" disabled>↶</button><button id="bre" class="dm" aria-label="Yinele" disabled>↷</button></div><div id="toast"></div><div id="ak" hidden></div><div id="eg" hidden></div><div id="egt" hidden></div><div id="egr" hidden></div><div id="egs" hidden></div><div id="lmp" hidden></div><div id="ck" hidden><div id="ckb"></div><div id="ckp"><div class="swh"><b>Devre kontrolü</b><button id="ckx" type="button" class="ib" aria-label="Kapat">✕</button></div><p id="cks"></p><div id="ckl"></div></div></div>
 <div id="vd" hidden><div><video id="vv" controls playsinline muted loop></video><p class="xr"><button id="vsh" class="p">Videoyu paylaş / kaydet</button></p><button id="vcl">Kapat</button></div></div>
@@ -6404,7 +6404,7 @@ document.body.insertAdjacentHTML('beforeend','<div class="pzlive" id="pzlive" hi
 let PZ_HIDE=false;$('pzlive').querySelector('.pzx').onclick=e=>{e.stopPropagation();const el=$('pzlive');el.classList.add('min');delete el.dataset.user;el.dataset.auto='';pzLive()};$('pzlive').querySelector('.pzo').onclick=e=>{e.stopPropagation();const el=$('pzlive');el.classList.remove('min');delete el.dataset.auto;el.dataset.user='1';pzLive()};
 function pzLive(){const el=$('pzlive');const on=EG&&EG.ex&&EG.ex.tp==='proses'&&PZSC[EG.ex.id]&&document.body.classList.contains('egon')&&$('eg').hidden&&$('egr').hidden;if(!on){el.hidden=true;return}
  // paletin ve kaydırıcının üstünde dur
- let bot=8;const pb=$('pbar'),pl=$('pal'),tg=$('trg');[pb,document.body.classList.contains('phd')?null:pl,tg&&tg.innerHTML.trim()?tg:null].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.height>0&&r.top<innerHeight)bot=Math.max(bot,innerHeight-r.top+8)});
+ let bot=8;const pb=$('pbar'),pl=$('pal'),tg=$('trg'),sb=$('solb');[pb,document.body.classList.contains('phd')?null:pl,tg&&tg.innerHTML.trim()?tg:null,sb&&!sb.hidden?sb:null].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.height>0&&r.top<innerHeight)bot=Math.max(bot,innerHeight-r.top+8)});
  el.style.bottom=bot+'px';const palOpen=!document.body.classList.contains('phd'),room=innerHeight-bot-170;el.hidden=false;const tight=palOpen||room<200;if(tight&&!el.classList.contains('min')&&!el.dataset.auto&&!el.dataset.user){el.classList.add('min');el.dataset.auto='1'}if(!tight&&el.dataset.auto){el.classList.remove('min');delete el.dataset.auto}if(!tight)delete el.dataset.user
  if(el.classList.contains('min'))return;const st=pzState(EG.ex),sv=pzScene(EG.ex,st);el.querySelector('.pzlv').innerHTML=sv.svg;
  const sp=st.sp||{};let msg=sv.cap;if(st.run){if(st.br)msg+=' · '+T(sp.brk||'Kırıldı');else if(st.slip)msg+=' · '+T('Kayıyor');else if(st.con)msg+=' · '+Math.round(st.F)+' N';else if(st.pads.length)msg+=' · '+(st.hold?T('Tutuyor'):T('Tutmuyor'))}
@@ -6463,6 +6463,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .ussay ul{margin:6px 0 2px;padding-left:18px}.ussay li{margin:4px 0}
 .ussay .usq{border-left:3px solid #0f7a6c;padding:2px 0 2px 9px;margin:6px 0;color:var(--ink);font-weight:600}
 .ussay .usk{display:inline-block;font:700 11.5px ui-monospace,monospace;background:#fff;border:1px solid #cfe3dd;border-radius:6px;padding:0 5px;margin:0 1px}
+.ussch{position:relative}.usrp{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#0f7a6c;font:700 16px system-ui;cursor:pointer}
+.ussch .ushw{stroke:#22c55e;stroke-width:9;opacity:.45}.ushf{fill:none;stroke:#15803d;stroke-width:3.2;stroke-dasharray:2 12;stroke-linecap:round}
+.ussch .akhl .akhit{animation:usPulse 1.6s ease-in-out infinite}.ussch .akbad .akhit{animation:usPulseR 1.2s ease-in-out infinite}
+@keyframes usPulse{0%,100%{stroke-opacity:1;fill-opacity:.16}50%{stroke-opacity:.35;fill-opacity:.05}}
+@keyframes usPulseR{0%,100%{stroke-opacity:1}50%{stroke-opacity:.25}}
+.uslab{opacity:0;animation:usLab .4s ease-out forwards}.uslab rect{fill:#0f7a6c}.uslab.bad rect{fill:#c62828}.uslab text{fill:#fff;font:700 11px system-ui,sans-serif}
+@keyframes usLab{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .usft{display:flex;align-items:center;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--line)}
 .usft button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:700 14px system-ui,sans-serif;cursor:pointer}
 .usft button.p{background:#0f7a6c;border-color:#0f7a6c;color:#fff;flex:1}
@@ -6556,6 +6563,24 @@ const US_INTRO={tamamla:'Eksik hattı tamamlarken havanın yolunu takip ederim: 
  hesap:'Hesapta acele yok. Önce birimleri toparlarım, sonra adım adım giderim.',
  devreye:'Devreye almada sıra her şeydir. Havayı vermeden önce bakılacakları tek tek kontrol ederim.'};
 
+/* kısa değişiklik etiketi */
+function usShort(o,c){const r=[];
+ if(o.n!==c.n)r.push('değişti');
+ if(o.set!==c.set&&c.set!=null){const u=/Zaman/.test(c.n)?' s':/egülatör|FRL|anahtar|sıralama|Emniyet/.test(c.n)?' bar':'';r.push(`${usF(o.set)}→${usF(c.set)}${u}`)}
+ if(o.kf!==c.kf&&c.kf!=null)r.push(`%${Math.round((o.kf||0)*100)}→%${Math.round(c.kf*100)}`);
+ if(!o.rv&&c.rv)r.push('geri akış açık');
+ if(o.pl&&o.pl.length&&!(c.pl&&c.pl.length))r.push('tapa söküldü');
+ if(o.flt&&!c.flt)r.push({leak:'kaçak giderildi',stuck:'valf değişti',clog:'susturucu temiz'}[o.flt]||'onarıldı');
+ if(o.bo!==c.bo&&c.bo)r.push(`Ø${o.bo}→Ø${c.bo}`);
+ if(o.sq!==c.sq&&c.sq!=null)r.push(`${usF(o.sq)}→${usF(c.sq)} Nl/dk`);
+ if(o.vp&&c.vp&&o.vp.d!==c.vp.d)r.push(`Ø${o.vp.d}→Ø${c.vp.d}`);
+ if(JSON.stringify(o.lm)!==JSON.stringify(c.lm)&&c.lm)r.push(c.lm.e?'ön konum':'arka konum');
+ return r.join(' · ')}
+function usDiffEx(ex){const A=usCirc(akCirc(ex.id,false)),B=usCirc(akCirc(ex.id,true));
+ const wk=w=>[w.a[0],w.a[1],w.b[0],w.b[1]].join(','),wa=new Set(A.d.wires.map(wk)),wb=new Set(B.d.wires.map(wk));
+ const chg=[];B.C.forEach(c=>{const o=A.by[c.id];if(!o)return;const t=usShort(o,c);if(t)chg.push({id:c.id,t})});
+ return{A,B,add:B.C.filter(c=>!A.by[c.id]).map(c=>c.id),rem:A.C.filter(c=>!B.by[c.id]),chg,wAdd:B.d.wires.filter(w=>!wa.has(wk(w))),wRem:A.d.wires.filter(w=>!wb.has(wk(w)))}}
+
 function usSteps(ex){const st=[];
  st.push({k:'iş',h:'Önce işi anla',sch:'b',html:`<p>${esc(T(US_INTRO[ex.tp]||US_INTRO.proses))}</p>`+(ex.hd?`<div class="usq">${esc(T(ex.hd))}</div>`:'')+(ex.kur&&ex.kur.length?`<ul>${ex.kur.map(k=>`<li>${esc(T(k))}</li>`).join('')}</ul>`:'')});
  if(typeof ex.b==='function'&&typeof ex.sol==='function'){let A,B;try{A=usCirc(akCirc(ex.id,false));B=usCirc(akCirc(ex.id,true))}catch(e){A=null}
@@ -6563,7 +6588,7 @@ function usSteps(ex){const st=[];
    const wk=w=>[w.a[0],w.a[1],w.b[0],w.b[1]].join(','),wa=new Set(A.d.wires.map(wk)),wb=new Set(B.d.wires.map(wk));
    let wAdd=B.d.wires.filter(w=>!wa.has(wk(w))),wRem=A.d.wires.filter(w=>!wb.has(wk(w)));
    /* sökülecekler */
-   if(rem.length||wRem.length&&ex.tp!=='tamamla')st.push({k:'sök',h:rem.length?'Gereksizi sök':add.length?'Hattı aç':'Yanlış hattı sök',sch:'b',bad:rem.map(c=>c.id),hr:wRem,
+   if(rem.length||wRem.length&&ex.tp!=='tamamla')st.push({k:'sök',lab:rem.map(c=>({id:c.id,t:'sök',b:1})),h:rem.length?'Gereksizi sök':add.length?'Hattı aç':'Yanlış hattı sök',sch:'b',bad:rem.map(c=>c.id),hr:wRem,
     html:`<p>${rem.length?'Önce yanlış ya da fazla olanı sökerim; üstüne ekleme yapılmaz.':add.length?'Yeni eleman bu hattın arasına girecek. Önce mevcut hortumu ayırırım, sonra elemanı araya alırım.':'Bu hortumlar yanlış yere gidiyor. Önce bunları sökerim, sonra doğrusunu çekerim.'}</p><ul>${rem.map(c=>`<li>${usNm(A,c)} — sök</li>`).join('')}${wRem.map(w=>`<li>${usWtxt(A,w)}</li>`).join('')}</ul>`});
    /* değişen parçalar ve ayarlar */
    const chg=[],set=[];
@@ -6580,13 +6605,13 @@ function usSteps(ex){const st=[];
     if(o.vp&&c.vp&&o.vp.d!==c.vp.d){const r=(c.vp.d/o.vp.d)**2;f.push(`Vantuz çapını <b>Ø${o.vp.d} → Ø${c.vp.d} mm</b> yap. Tutma kuvveti yaklaşık <b>×${usF(r)}</b> olur.`)}
     if(JSON.stringify(o.lm)!==JSON.stringify(c.lm)&&c.lm){const y=B.by[c.lm.y];f.push(`Bu makaralı valfi <b>${y?B.tg[y.id]:'silindir'}</b>’in <b>${c.lm.e?'ön (+)':'arka (−)'}</b> konumuna yerleştir.`)}
     if(f.length)set.push({c,f})});
-   if(chg.length)st.push({k:'parça',h:'Doğru parçayı seç',sch:'s',hl:B.C.filter(c=>A.by[c.id]&&A.by[c.id].n!==c.n).map(c=>c.id),html:`<ul>${chg.join('')}</ul>`});
+   if(chg.length)st.push({k:'parça',lab:B.C.filter(c=>A.by[c.id]&&A.by[c.id].n!==c.n).map(c=>({id:c.id,t:'değişti'})),h:'Doğru parçayı seç',sch:'s',hl:B.C.filter(c=>A.by[c.id]&&A.by[c.id].n!==c.n).map(c=>c.id),html:`<ul>${chg.join('')}</ul>`});
    /* yeni ekipman: her biri kendi hortumlarıyla */
    if(add.length){const ids=new Set(add.map(c=>c.id)),own=wAdd.filter(w=>ids.has(w.a[0])||ids.has(w.b[0]));wAdd=wAdd.filter(w=>!own.includes(w));
     const grp={};add.forEach(c=>{(grp[c.n]=grp[c.n]||[]).push(c)});
-    st.push({k:'ekle',h:add.length>1?'Yeni ekipmanları ekle':'Yeni ekipmanı ekle',sch:'s',hl:add.map(c=>c.id),hw:own,
+    st.push({k:'ekle',lab:add.map(c=>({id:c.id,t:'+ yeni'})),h:add.length>1?'Yeni ekipmanları ekle':'Yeni ekipmanı ekle',sch:'s',hl:add.map(c=>c.id),hw:own,
      html:Object.values(grp).map(g=>`<p>${g.map(c=>usNm(B,c,0)).join(', ')}${g.length>1?` (${g.length} adet)`:''}: ${esc(T(usWhy(g[0].n)||'Bu eleman eksik olan işi üstlenir.'))}</p>`).join('')+(own.length?`<p style="margin-top:8px"><b>Bağlantılar</b></p><ul>${own.map(w=>`<li>${usWtxt(B,w)}</li>`).join('')}</ul>`:'')})}
-   if(set.length)st.push({k:'ayar',h:ex.tp==='ariza'?'Arızayı gider':'Ayarları yap',sch:'s',hl:set.map(x=>x.c.id),html:`<ul>${set.map(x=>`<li>${usNm(B,x.c,1)}: ${x.f.join(' ')}</li>`).join('')}</ul>`});
+   if(set.length)st.push({k:'ayar',lab:set.map(x=>({id:x.c.id,t:usShort(A.by[x.c.id],x.c)})),h:ex.tp==='ariza'?'Arızayı gider':'Ayarları yap',sch:'s',hl:set.map(x=>x.c.id),html:`<ul>${set.map(x=>`<li>${usNm(B,x.c,1)}: ${x.f.join(' ')}</li>`).join('')}</ul>`});
    /* kalan hortumlar: sınıflara göre */
    if(wAdd.length){const cl={};wAdd.forEach(w=>{const k=usWcls(B,w);(cl[k]=cl[k]||[]).push(w)});const many=Object.keys(cl).length>1||wAdd.length>3;
     if(!many)st.push({k:'hat',h:US_WC[usWcls(B,wAdd[0])][0],sch:'s',hw:wAdd,hl:[...new Set(wAdd.flatMap(w=>[w.a[0],w.b[0]]))],html:`<ul>${wAdd.map(w=>`<li>${usWtxt(B,w)}</li>`).join('')}</ul>`});
@@ -6601,13 +6626,23 @@ function usSteps(ex){const st=[];
 let US=null;
 function usSch(ex,s){if(!s.sch||typeof ex.b!=='function')return'';let cd;try{cd=akCirc(ex.id,s.sch==='s')}catch(e){return''}
  let h=akSch(cd,{ok:s.hl||[],bad:(s.bad||[])[0]});if(s.bad&&s.bad.length>1)s.bad.slice(1).forEach(id=>{h=h.replace(`data-c="${id}" class="akcp`,`data-c="${id}" class="akcp akbad`)});
- const ci=usCirc(cd);let ex2='';[[s.hw,'ushw'],[s.hr,'ushr']].forEach(([L,cl])=>(L||[]).forEach(w=>{const A=ci.by[w.a[0]],B=ci.by[w.b[0]];if(A&&B)try{ex2+=`<path class="${cl}" d="${wpath(A,w.a[1],B,w.b[1],w.p)}"/>`}catch(e){}}));
- if(ex2)h=h.replace('<g class="akg0">','<g class="akg0">'+ex2);return`<div class="ussch">${h}</div>`}
+ const ci=usCirc(cd);let ex2='',ix2=0,fl='';[[s.hw,'ushw'],[s.hr,'ushr']].forEach(([L,cl])=>(L||[]).forEach(w=>{const A=ci.by[w.a[0]],B=ci.by[w.b[0]];if(A&&B)try{const d=wpath(A,w.a[1],B,w.b[1],w.p);ex2+=`<path class="${cl}" data-i="${ix2}" d="${d}"/>`;if(cl==='ushw')fl+=`<path class="ushf" data-i="${ix2}" d="${d}"/>`;ix2++}catch(e){}}));
+ if(ex2)h=h.replace('<g class="akg0">','<g class="akg0">'+ex2);
+ let lb='';(s.lab||[]).forEach((L,i)=>{const c=ci.by[L.id];if(!c||!L.t)return;const b=cb(c),cx=(b[0]+b[2])/2,w=L.t.length*6.6+14;lb+=`<g class="uslab${L.b?' bad':''}" style="animation-delay:${.5+i*.25}s"><rect x="${cx-w/2}" y="${b[1]-24}" width="${w}" height="18" rx="9"/><text x="${cx}" y="${b[1]-11.5}" text-anchor="middle">${esc(L.t)}</text></g>`});
+ if(lb||fl)h=h.replace(/<\/g><\/svg><\/div>$/,fl+lb+'</g></svg></div>');
+ return`<div class="ussch usk-${s.k}">${h}<button class="usrp" type="button" aria-label="Tekrar oynat">↻</button></div>`}
+function usAnim(root){const sv=root&&root.querySelector('svg.aksch');if(!sv)return;const ws=[...sv.querySelectorAll('.ushw')],fs=[...sv.querySelectorAll('.ushf')],rs=[...sv.querySelectorAll('.ushr')];
+ const step=Math.min(450,2200/Math.max(1,ws.length));
+ ws.forEach((p,i)=>{let L=0;try{L=p.getTotalLength()}catch(e){}if(!L)return;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:650,delay:250+i*step,easing:'ease-in-out',fill:'forwards'})});
+ fs.forEach((p,i)=>{p.style.opacity=0;p.animate([{opacity:0},{opacity:1}],{duration:300,delay:900+i*step,fill:'forwards'});p.animate([{strokeDashoffset:28},{strokeDashoffset:0}],{duration:700,iterations:Infinity})});
+ rs.forEach(p=>p.animate([{opacity:.9},{opacity:.15},{opacity:.9},{opacity:.15},{opacity:.6}],{duration:1800,delay:200,fill:'forwards'}));
+ sv.querySelectorAll('.akhl,.akbad').forEach((g,i)=>g.animate([{opacity:.15},{opacity:1}],{duration:500,delay:100+i*180,fill:'backwards'}));
+ sv.querySelectorAll('.uslab').forEach(g=>{g.style.animation='none';g.getBoundingClientRect();g.style.animation=''})}
 function usDraw(){const{ex,st,i}=US,s=st[i];
  $('ussub').textContent=T('Çözüm yöntemi')+' · '+T(ex.t);
  $('usdots').innerHTML=st.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');
  $('usbd').innerHTML=`<div class="usst">${T('Adım')} ${i+1}/${st.length}</div>${usSch(ex,s)}${s.calc?`<div class="uscalc">${s.calc}</div>`:''}<div class="usbub"><div class="usav">${US_AVS[i===st.length-1?'t':(s.k==='sök'||(ex.tp==='ariza'&&s.k==='ayar'))?'u':'n']}</div><div class="ussay"><h4>${esc(T(s.h))}</h4>${s.html}</div></div>`;
- $('usbd').scrollTop=0;try{akFitSch($('usbd'))}catch(e){}
+ $('usbd').scrollTop=0;try{akFitSch($('usbd'))}catch(e){}usAnim($('usbd'));const rp=$('usbd').querySelector('.usrp');if(rp)rp.onclick=()=>usAnim($('usbd'));
  $('usprev').disabled=i===0;$('usnext').textContent=i===st.length-1?T('Tamam, anladım'):T('Devam')+' ›'}
 function usOpen(ex){ex=ex||(EG&&EG.ex)||(EGC&&EGC.ex);if(!ex)return;US={ex,st:usSteps(ex),i:0};$('usp').hidden=false;usDraw()}
 const usClose=()=>{$('usp').hidden=true;US=null};
@@ -6619,9 +6654,301 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-us]');if(!
 /* başarı ekranı: "Neden böyle?" yerine ustanın kartı */
 {const _sr=egShowRes;egShowRes=function(rows){_sr.apply(this,arguments);try{const el=$('egr').querySelector('.egrs');if(!el||!rows.every(r=>r.ok))return;const nd=el.querySelector('.egnd'),c=usCard('Eline sağlık, devre çalıştı! Ben bu işi nasıl çözerim, adım adım anlatayım mı? Kendi kurduğunla karşılaştırırsın.');if(nd)nd.outerHTML=c;else el.insertAdjacentHTML('beforeend',c)}catch(e){}}}
 /* "Çözümü göster" sonrası usta kendisi anlatır */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-e="sol"]');if(!b)return;setTimeout(()=>{if(EG&&EG.ex&&typeof EG.ex.b==='function')usOpen(EG.ex)},380)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-e="sol"]');if(!b)return;const ex=EG&&EG.ex;setTimeout(()=>{if(ex&&typeof ex.b==='function'&&EG.ex===ex)solHlOn(ex)},60)},true);
 /* hesap ekranı */
 {const _c=egCalc;egCalc=function(){let h=_c.apply(this,arguments);const C=EGC;if(C&&(C.shown||(C.res&&C.res.every(x=>x)))){const i=h.lastIndexOf('</div><div class="akft">');if(i>0)h=h.slice(0,i)+usCard('Hesabı birlikte adım adım yürüyelim mi? Nereden nereye geldiğimizi göstereyim.')+h.slice(i)}return h}}
+
+/* ===== Çözümü göster: tuvalde ne değişti ===== */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.solb{position:fixed;left:10px;right:10px;bottom:52px;z-index:45;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.14);padding:9px 10px;display:flex;align-items:center;gap:9px;max-width:540px;margin:0 auto}
+.solb[hidden]{display:none}.solb .usav{width:36px;height:36px;flex-basis:36px}.solb .solt{flex:1;min-width:0;font-size:12.5px;line-height:1.35}.solb .solt b{font-size:13.5px;display:block}
+.solb .soll{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:2px;color:var(--mut)}.solb .soll i{font-style:normal;display:inline-flex;align-items:center;gap:4px}.solb .soll i:before{content:'';width:9px;height:9px;border-radius:3px;background:var(--c)}
+.solb .solu{border:0;border-radius:10px;background:#0f7a6c;color:#fff;font:700 12.5px system-ui;padding:8px 10px;cursor:pointer;white-space:nowrap}.solb .solx{border:0;background:none;color:var(--mut);font-size:17px;padding:4px 6px;cursor:pointer}
+.solov{pointer-events:none}.solov .sa{fill:rgba(22,163,74,.10);stroke:#16a34a}.solov .sc{fill:rgba(245,158,11,.10);stroke:#f59e0b}.solov .sr{fill:rgba(198,40,40,.06);stroke:#c62828;stroke-dasharray:6 5}
+.solov .sa,.solov .sc{animation:solP 1.8s ease-in-out infinite}@keyframes solP{0%,100%{stroke-opacity:1}50%{stroke-opacity:.3}}
+.solov .wa{fill:none;stroke:#16a34a;opacity:.4;stroke-linecap:round;stroke-linejoin:round}.solov .wf{fill:none;stroke:#fff;stroke-linecap:round;animation:solF .8s linear infinite}.solov .wr{fill:none;stroke:#c62828;opacity:.7;stroke-linecap:round}
+@keyframes solF{to{stroke-dashoffset:-28}}
+.solov .bd text{font-weight:800;fill:#fff;font-family:system-ui,sans-serif}.solov .lb text{font-weight:700;fill:#fff;font-family:system-ui,sans-serif}
+</style>`);
+document.body.insertAdjacentHTML('beforeend','<div class="solb" id="solb" hidden><div class="usav">'+US_AVS.n+'</div><div class="solt"><b>Çözümde ne değişti?</b><div class="soll" id="soll"></div></div><button class="solu" type="button" id="solu">Usta anlatsın</button><button class="solx" type="button" id="solx" aria-label="Kapat">✕</button></div>');
+let SOLHL=null;
+const solSig=()=>comps.map(c=>c.id+c.n).join('|')+'#'+wires.length;
+function solHlOn(ex){let D;try{D=usDiffEx(ex)}catch(e){return}
+ const n=D.add.length+D.chg.length+D.wAdd.length+D.wRem.length+D.rem.length;if(!n){SOLHL=null;solBar();return}
+ SOLHL={ex,D,sig:solSig()};try{$('toast').classList.remove('on');const pl=$('pzlive');if(pl){pl.classList.add('min');delete pl.dataset.user}}catch(e){}draw();solBar();try{egFit()}catch(e){}setTimeout(()=>{if(SOLHL)draw()},400)}
+function solOff(){SOLHL=null;$('solb').hidden=true;draw()}
+function solBar(){const el=$('solb');if(!SOLHL||!document.body.classList.contains('egon')||!$('eg').hidden){el.hidden=true;return}
+ const D=SOLHL.D,it=[];if(D.add.length)it.push(['#16a34a',D.add.length+' yeni parça']);if(D.chg.length)it.push(['#f59e0b',D.chg.length+' değişiklik']);if(D.wAdd.length)it.push(['#16a34a',D.wAdd.length+' yeni hortum']);if(D.rem.length+D.wRem.length)it.push(['#c62828',(D.rem.length+D.wRem.length)+' söküldü']);
+ $('soll').innerHTML=it.map(([c,t])=>`<i style="--c:${c}">${t}</i>`).join('');el.hidden=false;
+ let bot=8;[$('pbar'),document.body.classList.contains('phd')?null:$('pal')].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.height>0&&r.top<innerHeight)bot=Math.max(bot,innerHeight-r.top+8)});el.style.bottom=bot+'px'}
+$('solx').onclick=solOff;$('solu').onclick=()=>{if(SOLHL)usOpen(SOLHL.ex)};
+function solOv(){if(!SOLHL)return;if(!EG||EG.ex!==SOLHL.ex||solSig()!==SOLHL.sig){SOLHL=null;$('solb').hidden=true;return}
+ const D=SOLHL.D,k=vb.w/(svg.getBoundingClientRect().width||400),by={};comps.forEach(c=>by[c.id]=c);let h='';
+ const box=(c,cl)=>{const b=cb(c),p=5*k;return`<rect class="${cl}" x="${b[0]-p}" y="${b[1]-p}" width="${b[2]-b[0]+2*p}" height="${b[3]-b[1]+2*p}" rx="${7*k}" style="stroke-width:${2.4*k}"/>`};
+ const badge=(c,t,col)=>{const b=cb(c),r=9*k;return`<g class="bd"><circle cx="${b[2]+2*k}" cy="${b[1]-2*k}" r="${r}" style="fill:${col};stroke:#fff;stroke-width:${1.5*k}"/><text x="${b[2]+2*k}" y="${b[1]-2*k}" text-anchor="middle" dominant-baseline="central" style="font-size:${12*k}px;fill:#fff;stroke:none">${t}</text></g>`};
+ const lab=(c,t,col)=>{const b=cb(c),cx=(b[0]+b[2])/2,fs=11*k,w=(t.length*6.4+14)*k,hh=18*k,y=b[1]-hh-9*k;return`<g class="lb"><rect x="${cx-w/2}" y="${y}" width="${w}" height="${hh}" rx="${hh/2}" style="fill:${col};stroke:none"/><text x="${cx}" y="${y+hh/2}" text-anchor="middle" dominant-baseline="central" style="font-size:${fs}px;fill:#fff;stroke:none">${esc(t)}</text></g>`};
+ D.wAdd.forEach(w=>{const A=by[w.a[0]],B=by[w.b[0]];if(!A||!B)return;const d=wpath(A,w.a[1],B,w.b[1],w.p);h+=`<path class="wa" d="${d}" style="stroke-width:${7*k}"/><path class="wf" d="${d}" style="stroke-width:${2.2*k};stroke-dasharray:${3*k} ${11*k}"/>`});
+ D.wRem.forEach(w=>{const A=by[w.a[0]]||D.A.by[w.a[0]],B=by[w.b[0]]||D.A.by[w.b[0]];if(!A||!B)return;try{h+=`<path class="wr" d="${wpath(A,w.a[1],B,w.b[1],w.p)}" style="stroke-width:${2.4*k};stroke-dasharray:${7*k} ${6*k}"/>`}catch(e){}});
+ D.rem.forEach(c=>{h+=box(c,'sr')+badge(c,'✕','#c62828')+lab(c,T(c.n).split(',')[0]+' sökül','#c62828')});
+ D.add.forEach(id=>{const c=by[id];if(c)h+=box(c,'sa')+badge(c,'+','#16a34a')});
+ D.chg.forEach(x=>{const c=by[x.id];if(c)h+=box(c,'sc')+badge(c,'✎','#f59e0b')+lab(c,x.t,'#d97706')});
+ svg.insertAdjacentHTML('beforeend',`<g class="solov">${h}</g>`)}
+{const _d=draw;draw=function(){_d.apply(this,arguments);try{solOv();if(SOLHL)solBar()}catch(e){}}}
+{const _s=egStart;egStart=function(){SOLHL=null;$('solb').hidden=true;return _s.apply(this,arguments)}}
+{const _l=egLeave;egLeave=function(){SOLHL=null;$('solb').hidden=true;return _l.apply(this,arguments)}}
+/* ===== Boyutlandır: hesap makinesiz, dokunarak öğrenme ===== */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.bzc{border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px;background:var(--card)}
+.bzc.lock{opacity:.45;pointer-events:none}.bzc.ok{border-color:#16a34a66;background:linear-gradient(180deg,#f1fbf4,var(--card))}
+.bzh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.bzh b{flex:1;font-size:14.5px}.bzh .bzst{color:#f59e0b;font-size:14px;letter-spacing:1px}.bzh .bzok{color:#16a34a;font-weight:800}
+.bztag{display:inline-block;font:700 10.5px system-ui;letter-spacing:.05em;text-transform:uppercase;color:#0f7a6c;background:#e6f4f1;border-radius:6px;padding:2px 6px;margin-bottom:6px}
+.bzs{width:100%;height:auto;display:block;background:linear-gradient(180deg,#f7fbfa,#eef5f3);border-radius:12px}
+.bzs .mt{fill:#cfd8dc;stroke:#5b6b73;stroke-width:1.5}.bzs .dk{fill:#5b6b73}.bzs .rd{fill:#9aa7ae;stroke:#5b6b73;stroke-width:1.2}.bzs .pr{fill:#f6c26b;stroke:#b7832f;stroke-width:1.5}.bzs .fl{fill:#8d99a0}
+.bzs text{font:700 11px system-ui,sans-serif;fill:#33414a}
+.bzs .mv,.bzs .pq,.bzs .lf,.bzs .ca,.bzs .pl{transition:none}
+.st-ok .mv,.st-low .mv{animation:bzDn .6s ease-in forwards}.st-high .mv{animation:bzDnH .7s ease-in forwards}
+.st-high .pq{transform-box:fill-box;transform-origin:50% 100%;animation:bzSq .35s .55s ease-out forwards}.st-high .pq rect{animation:bzRed .3s .55s forwards}
+.st-low .pq{animation:bzSlip .5s .7s 3 ease-in-out}
+@keyframes bzDn{to{transform:translateY(6px)}}@keyframes bzDnH{to{transform:translateY(13px)}}
+@keyframes bzSq{to{transform:scaleY(.7)}}@keyframes bzRed{to{fill:#ef9a9a;stroke:#c62828}}
+@keyframes bzSlip{0%,100%{transform:translateX(0)}30%{transform:translateX(-7px)}70%{transform:translateX(7px)}}
+.st-ok .lf{animation:bzUpL 1.3s ease-in-out forwards}.st-high .lf{animation:bzUpL .45s ease-in forwards}@keyframes bzUpL{to{transform:translateY(-18px)}}.st-low .lf{animation:bzTr .12s 8 linear}
+@keyframes bzUp{to{transform:translateY(-34px)}}@keyframes bzTr{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.st-ok .ps{animation:bzPs 1.4s ease-in-out forwards}.st-high .ps{animation:bzPs .5s ease-in forwards}.st-low .ps{animation:bzTrX .12s 8 linear}
+@keyframes bzPs{to{transform:translateX(70px)}}@keyframes bzTrX{0%,100%{transform:translateX(0)}50%{transform:translateX(1.5px)}}
+.st-ok .vu,.st-high .vu{animation:bzUp 1.2s ease-in-out forwards}.st-low .vu{animation:bzUp 1.2s ease-in-out forwards}.st-low .pl{animation:bzFall .7s 1.1s ease-in forwards}
+@keyframes bzFall{to{transform:translateY(52px) rotate(6deg)}}
+.st-ok .ca{animation:bzRun 1.3s cubic-bezier(.3,.6,.4,1) forwards}.st-low .ca{animation:bzRun 2.6s ease-out forwards}.st-high .ca{animation:bzRunH .55s linear forwards,bzShk .08s .55s 6 linear}
+@keyframes bzRun{to{transform:translateX(196px)}}@keyframes bzRunH{to{transform:translateX(200px)}}@keyframes bzShk{0%,100%{transform:translateX(200px)}50%{transform:translateX(194px)}}
+.bzs .bam{opacity:0}.st-high .bam{animation:bzBam .5s .55s forwards}@keyframes bzBam{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+.bzs .bam{transform-box:fill-box;transform-origin:center}
+.bzrow{display:flex;align-items:center;gap:8px;margin:10px 0 4px}.bzrow input[type=range]{flex:1;accent-color:#0f7a6c;height:30px}
+.bzrow output{min-width:78px;text-align:right;font:800 18px system-ui;color:var(--ink)}.bzrow output small{font-size:12px;color:var(--mut);font-weight:700;margin-left:2px}
+.bzpm{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:800 18px system-ui;color:var(--ink);cursor:pointer}
+.bztry{width:100%;margin-top:6px;border:0;border-radius:12px;background:#0f7a6c;color:#fff;font:800 15px system-ui;padding:11px;cursor:pointer}
+.bzfb{margin:8px 0 0;font-size:13.5px;line-height:1.45;padding:8px 10px;border-radius:10px}.bzfb.ok{background:#e9f8ee;color:#14532d}.bzfb.low{background:#fff5e6;color:#7a4a00}.bzfb.high{background:#fdecec;color:#7f1d1d}
+.bzg{position:relative;height:12px;border-radius:6px;background:#e7eeec;margin:24px 0 3px;overflow:visible}.bzg>span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#0f7a6c;transition:width .8s ease}.bzg.low>span{background:#f59e0b}.bzg.high>span{background:#dc2626}
+.bzg>i{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:#1f2937}.bzg>em{position:absolute;top:-18px;transform:translateX(-50%);font:700 10px system-ui;color:#1f2937;font-style:normal;white-space:nowrap}
+.bzgl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.bzch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bzch.std{grid-template-columns:repeat(3,1fr)}
+.bzch button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 6px;font:800 16px system-ui;color:var(--ink);cursor:pointer}
+.bzch button small{font-size:12px;color:var(--mut);margin-left:3px;font-weight:700}
+.bzch button.no{border-color:#fca5a5;background:#fef2f2;color:#b91c1c;opacity:.75}.bzch button.ok{border-color:#16a34a;background:#e9f8ee;color:#14532d}
+.bzk{display:flex;flex-direction:column;gap:8px}.bzk button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font:600 14.5px system-ui;color:var(--ink);cursor:pointer;line-height:1.4}
+.bzk button .f{font:700 15px ui-serif,Georgia,serif;letter-spacing:.01em}.bzk button .r{display:block;font:600 12.5px system-ui;margin-top:4px}
+.bzk button.no{border-color:#fca5a5;background:#fef2f2}.bzk button.no .r{color:#b91c1c}.bzk button.ok{border-color:#16a34a;background:#e9f8ee}.bzk button.ok .r{color:#14532d}
+.bzch button:disabled,.bzk button:disabled,.bzv button:disabled{opacity:.5}.bzch button.ok,.bzk button.ok,.bzv button.ok,.bzch button.no,.bzk button.no,.bzv button.no{opacity:1!important}
+.bzwhy{font-size:13px;color:#7f1d1d;margin:6px 0 0}
+.bzsum{text-align:center;padding:12px;border-radius:14px;background:#e9f8ee;margin:4px 0 12px}.bzsum b{display:block;font-size:17px;color:#14532d}.bzsum span{font-size:22px;color:#f59e0b;letter-spacing:2px}
+.bzv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bzv button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px 12px;cursor:pointer;color:var(--ink)}
+.bzv button svg{width:100%;height:84px;display:block}.bzv button b{display:block;font:800 16px system-ui;margin-top:4px}.bzv button small{display:block;font:700 13px system-ui;color:var(--mut);min-height:17px}
+.bzv button.ok{border-color:#16a34a;background:#e9f8ee}.bzv button.no{border-color:#fca5a5;background:#fef2f2}
+.bzrd{display:flex;gap:4px;justify-content:center;margin:0 0 10px}.bzrd i{width:22px;height:6px;border-radius:3px;background:#dfe7e5}.bzrd i.ok{background:#16a34a}.bzrd i.no{background:#dc2626}.bzrd i.cur{background:#0f7a6c55}
+.bznx{width:100%;margin-top:10px;border:0;border-radius:12px;background:#0f7a6c;color:#fff;font:800 15px system-ui;padding:11px;cursor:pointer}
+</style>`);
+
+const bzNums=t=>[...String(t).matchAll(/<b>([^<]*)<\/b>/g)].map(m=>{const x=m[1].match(/(\d+(?:[.,]\d+)?)/);return x?parseFloat(x[1].replace(',','.')):null}).filter(v=>v!=null);
+const bzR=v=>{const a=Math.abs(v);return a>=100?Math.round(v):a>=10?Math.round(v*10)/10:a>=1?Math.round(v*100)/100:Math.round(v*1000)/1000};
+const bzFmt=v=>egF2(bzR(v),3);
+const bzShuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function bzDist(a,facs,n=3){const out=[a],F=bzShuf([...(facs||[]),4,.25,10,.1,2,.5,4/Math.PI,Math.PI/4,1.5,.67]);
+ for(const f of F){if(out.length>n)break;const v=bzR(a*f);if(!(v>0))continue;if(out.every(o=>Math.max(o,v)/Math.min(o,v)>1.12))out.push(v)}
+ return bzShuf(out.map(v=>({v,ok:v===out[0]})))}
+
+/* ---- sahneler ---- */
+function bzScene(sc,st,P){const S=`<svg class="bzs st-${st}" viewBox="0 0 320 150" aria-hidden="true">`;let h='';
+ if(sc==='clamp'){h=`<rect x="58" y="6" width="204" height="9" rx="2" class="dk"/><rect x="60" y="6" width="7" height="124" class="dk"/><rect x="253" y="6" width="7" height="124" class="dk"/>
+<rect x="36" y="128" width="248" height="10" rx="2" class="fl"/><rect x="134" y="15" width="52" height="40" rx="5" class="mt"/><rect x="134" y="27" width="52" height="3" class="dk" opacity=".3"/>
+<g class="mv"><rect x="155" y="55" width="10" height="35" class="rd"/><rect x="128" y="90" width="64" height="8" rx="2" class="dk"/></g>
+<g class="pq"><rect x="124" y="104" width="72" height="24" rx="3" class="pr"/></g><text x="160" y="120" text-anchor="middle">${P.lb||'ürün'}</text>
+<text x="200" y="40">Ø${P.D}</text>`}
+ else if(sc==='lift'){h=`<rect x="20" y="138" width="280" height="8" class="fl"/><rect x="143" y="100" width="34" height="38" rx="4" class="mt"/>
+<g class="lf"><rect x="155" y="64" width="10" height="38" class="rd"/><rect x="110" y="58" width="100" height="7" rx="2" class="dk"/><rect x="125" y="22" width="70" height="36" rx="4" class="pr"/><text x="160" y="45" text-anchor="middle">${P.m} kg</text></g>
+<text x="184" y="124">Ø${P.D}</text><path d="M70 50v40M64 84l6 8 6-8" stroke="#94a3b8" stroke-width="2.5" fill="none"/><text x="58" y="44">g</text>`}
+ else if(sc==='push'){h=`<rect x="10" y="128" width="300" height="10" class="fl"/>${Array.from({length:14},(_,i)=>`<path d="M${18+i*21} 138l-8 8" stroke="#6b7780" stroke-width="1.5"/>`).join('')}
+<rect x="14" y="94" width="58" height="30" rx="4" class="mt"/><text x="22" y="90">Ø${P.D}</text>
+<g class="ps"><rect x="72" y="104" width="44" height="10" class="rd"/><rect x="116" y="96" width="6" height="26" rx="1" class="dk"/><rect x="122" y="84" width="64" height="44" rx="4" class="pr"/><text x="154" y="110" text-anchor="middle">${P.m} kg</text></g>
+<text x="196" y="122">μ ${egF2(P.mu,2)}</text>`}
+ else if(sc==='vac'){const n=Math.max(1,Math.min(12,P.n|0)),w=180,x0=70;let cups='';for(let i=0;i<n;i++){const cx=x0+(n===1?w/2:i*w/(n-1));cups+=`<rect x="${cx-1.5}" y="34" width="3" height="16" class="dk"/><path d="M${cx-8} 58 L${cx-5} 50 L${cx+5} 50 L${cx+8} 58Z" fill="#334155"/>`}
+  h=`<rect x="20" y="140" width="280" height="6" class="fl"/><g class="vu"><rect x="56" y="26" width="208" height="9" rx="2" class="dk"/>${cups}<g class="pl"><rect x="48" y="58" width="224" height="9" rx="2" class="pr"/><text x="160" y="82" text-anchor="middle">${P.m} kg · ${n} vantuz</text></g></g>`}
+ else if(sc==='speed'){h=`<rect x="14" y="104" width="292" height="6" rx="3" class="fl"/><rect x="290" y="70" width="14" height="40" rx="2" class="dk"/><rect x="280" y="78" width="10" height="24" rx="3" fill="#60a5fa"/>
+<g class="ca"><rect x="30" y="72" width="54" height="30" rx="4" class="pr"/><circle cx="42" cy="104" r="5" class="dk"/><circle cx="72" cy="104" r="5" class="dk"/><text x="57" y="92" text-anchor="middle">${P.m} kg</text></g>
+<g class="bam"><path d="M262 52l8 14 14-6-6 14 14 8-15 4 3 15-12-9-10 12-2-15-15 1 11-10-9-12 15 3z" fill="#fde047" stroke="#dc2626" stroke-width="2"/></g><text x="16" y="40">yastık ${egF2(P.Em,1)} J</text>`}
+ return S+h+'</svg>'}
+
+/* ---- egzersiz tanımları: her soru için bir etkileşim ---- */
+const BZ={
+ h1:(n,g)=>{const[F,D]=n,A=egA_(D);return[{w:'rig',tag:'Çevir ve dene',sc:'clamp',P:{D,lb:'ürün'},x:{min:0,max:10,st:.1,u:'bar',v:3},out:x=>A*x/10,need:F,lo:.96,hi:1.04,
+  msg:{low:o=>`Sıkmadı: ${bzFmt(o)} N verdi, ürün kayıyor. ${F} N lazım.`,high:o=>`Fazla: ${bzFmt(o)} N ürünü ezdi! En fazla ${F} N olmalı.`,ok:o=>`Tam kıvamında: ${bzFmt(o)} N.`},gl:'Sıkma kuvveti'}]},
+ h2:(n,g)=>{const[D,d,pb]=n,A=egA_(D),a=egA_(d),p=pb/10;return[{w:'chip',tag:'Seç',fx:[4,.25,10]},{w:'kur',tag:'Doğru formülü seç',o:[
+  {f:'F = (A − a) · p',v:(A-a)*p,ok:1},{f:'F = A · p',v:A*p,why:'Geri giderken hava kolun olduğu tarafa basar; kolun kapladığı alan (a) düşülmeli.'},
+  {f:'F = (A + a) · p',v:(A+a)*p,why:'Kol alanı eklenmez, çıkarılır: kol o yüzeyi kapatıyor.'},{f:'F = a · p',v:a*p,why:'Bu sadece kolun alanı; hava kolun etrafındaki halka alana basar.'}]}]},
+ h3:(n,g)=>{const[m,pb,k]=n,F=m*9.81*k,p=pb/10;return[{w:'kur',tag:'Doğru formülü seç',o:[
+  {f:'D = √(4·F / (π·p))',v:Math.sqrt(4*F/(Math.PI*p)),ok:1},{f:'D = √(F / (π·p))',v:Math.sqrt(F/(Math.PI*p)),why:'Alan π·D²/4. 4 unutulunca çap yarıya iner.'},
+  {f:'D = 4·F / (π·p)',v:4*F/(Math.PI*p),why:'Karekök alınmadı: bu sayı alanla ilgili, çap değil.'},{f:'D = √(4·m / (π·p))',v:Math.sqrt(4*m*k/(Math.PI*p)),why:'Kütle kuvvet değildir: önce m·g ile Newton’a çevir.'}],nt:'Yük kuvveti F = m · g · S = '+bzFmt(F)+' N, p = '+egF2(p,1)+' N/mm²'},
+  {w:'std',tag:'Katalogdan seç'}]},
+ h4:(n,g)=>{const[D,d,s,pb,t]=n,A=egA_(D),a=egA_(d),V1=A*s/1e6,V2=(A-a)*s/1e6;return[{w:'kur',tag:'Doğru formülü seç',nt:`V₁ = ${bzFmt(V1)} L, V₂ = ${bzFmt(V2)} L`,o:[
+  {f:'Q = V₁ · (p + 1) / t · 60',v:V1*(pb+1)/t*60,ok:1},{f:'Q = V₁ · p / t · 60',v:V1*pb/t*60,why:'Serbest havaya çevirirken mutlak basınç kullanılır: p + 1.'},
+  {f:'Q = V₁ · (p + 1) · t · 60',v:V1*(pb+1)*t*60,why:'Debi birim zamandaki hava: süreyle çarpılmaz, bölünür.'},{f:'Q = (V₁ + V₂) · (p + 1) / t · 60',v:(V1+V2)*(pb+1)/t*60,why:'İleri hareketin debisi sadece ileri hacmi doldurur.'}]},
+  {w:'kur',tag:'Doğru formülü seç',o:[{f:'C = (V₁ + V₂) · (p + 1)',v:(V1+V2)*(pb+1),ok:1},{f:'C = V₁ · (p + 1)',v:V1*(pb+1),why:'Çevrimde silindir geri de döner: V₂ de harcanır.'},
+  {f:'C = 2 · V₁ · (p + 1)',v:2*V1*(pb+1),why:'Geri hacim daha küçüktür: kol yer kaplıyor.'},{f:'C = (V₁ + V₂) · p',v:(V1+V2)*pb,why:'Atmosfer basıncı da eklenir: p + 1.'}]}]},
+ h5:(n,g)=>[{w:'chip',tag:'Seç',fx:[4,.25,10,.1]}],
+ h6:(n,g)=>[{w:'chip',tag:'Seç',fx:[10,.1,100]},{w:'chip',tag:'Seç',fx:[.1,1/14.5*1.45,2]}],
+ h7:(n,g)=>[{w:'chip',tag:'Seç',fx:[1000,.001,2,.5]},{w:'chip',tag:'Seç',fx:[1000,10,.1,.001]}],
+ h8:(n,g)=>{const[m,D]=n,A=egA_(D),W=m*9.81;return[{w:'chip',tag:'Seç',fx:[1/9.81,.1,10,.5]},{w:'rig',tag:'Çevir ve dene',sc:'lift',P:{m,D},x:{min:0,max:8,st:.05,u:'bar',v:1},out:x=>A*x/10,need:W,lo:1,hi:1.08,
+  msg:{low:o=>`Kalkmadı: ${bzFmt(o)} N, yük ${bzFmt(W)} N.`,high:o=>`Kalktı ama gereğinden yüksek: ${bzFmt(o)} N. Hava israfı, sert hareket. En düşüğünü bul.`,ok:o=>`Yükü kaldıran en düşük basınç bu: ${bzFmt(o)} N.`},gl:'Silindir kuvveti'}]},
+ h9:(n,g)=>[{w:'chip',tag:'Seç',fx:[1000,.001,4,.25]},{w:'chip',tag:'Seç',fx:[1000,10,.1]}],
+ h10:(n,g)=>{const[m,mu,k,D]=n,A=egA_(D),Fs=mu*m*9.81;return[{w:'chip',tag:'Seç',fx:[1/mu,9.81,k]},{w:'rig',tag:'Çevir ve dene',sc:'push',P:{m,D,mu},x:{min:0,max:8,st:.05,u:'bar',v:1},out:x=>A*x/10,need:Fs*k,lo:.97,hi:1.08,
+  msg:{low:o=>o>=Fs?`Kıpırdadı (${bzFmt(o)} N) ama emniyet payı yok: ${bzFmt(Fs*k)} N lazım.`:`İtemedi: ${bzFmt(o)} N, sürtünme ${bzFmt(Fs)} N.`,high:o=>`İtti ama gereğinden yüksek: ${bzFmt(o)} N. Emniyetli en düşüğü bul.`,ok:o=>`Emniyet payıyla itiyor: ${bzFmt(o)} N.`},gl:'İtme kuvveti'}]},
+ h11:(n,g)=>{const[D,d,s,pb,nc]=n,A=egA_(D),a=egA_(d),V1=A*s/1e6,V2=(A-a)*s/1e6;return[{w:'kur',tag:'Doğru formülü seç',nt:`V₁ = ${bzFmt(V1)} L, V₂ = ${bzFmt(V2)} L`,o:[{f:'C = (V₁ + V₂) · (p + 1)',v:(V1+V2)*(pb+1),ok:1},{f:'C = V₁ · (p + 1)',v:V1*(pb+1),why:'Geri dönüşün havası da harcanır.'},{f:'C = (V₁ + V₂) · p',v:(V1+V2)*pb,why:'Serbest hava için p + 1.'},{f:'C = 2 · V₁ · p',v:2*V1*pb,why:'Geri hacim küçük ve p + 1 kullanılır.'}]},{w:'chip',tag:'Seç',fx:[60,1/60,2,.5]}]},
+ h12:(n,g)=>{const[Q,t,p1,p2]=n,Va=Q*t/60;return[{w:'chip',tag:'Seç',fx:[60,1/60,2]},{w:'kur',tag:'Doğru formülü seç',o:[{f:'V = Hava / (p₁ − p₂)',v:Va/(p1-p2),ok:1},{f:'V = Hava / p₁',v:Va/p1,why:'Tanktan çekilebilen hava, izin verilen basınç düşümüyle orantılı.'},{f:'V = Hava · (p₁ − p₂)',v:Va*(p1-p2),why:'Düşüm büyüdükçe daha küçük tank yeter: bölünür.'},{f:'V = Hava / p₂',v:Va/p2,why:'Önemli olan alt sınır değil, ikisi arasındaki fark.'}],nt:'Bu sürede çekilen hava = '+bzFmt(Va)+' Nl'}]},
+ h13:(n,g)=>{const[di,L,D,s,pb]=n,ah=egA_(di),Vh1=ah*L*1000/1e6;return[{w:'kur',tag:'Doğru formülü seç',nt:`Bir hortumun hacmi = ${bzFmt(Vh1)} L`,o:[{f:'2 · V<sub>hortum</sub> · (p + 1)',v:2*Vh1*(pb+1),ok:1},{f:'V<sub>hortum</sub> · (p + 1)',v:Vh1*(pb+1),why:'Silindire iki hat gider: biri ileri, biri geri.'},{f:'2 · V<sub>hortum</sub> · p',v:2*Vh1*pb,why:'Serbest hava için p + 1.'},{f:'2 · V<sub>hortum</sub>',v:2*Vh1,why:'Hortum basınçlı havayla dolar: (p + 1) ile çarp.'}]},{w:'chip',tag:'Seç',fx:[.5,2,10]}]},
+ h14:(n,g)=>[{w:'chip',tag:'Seç',fx:[4,.25,10]},{w:'chip',tag:'Seç',fx:[1.25,.8,1.5]}],
+ h15:(n,g)=>{const[q0,q1,q2,kk]=n;return[{w:'chip',tag:'Seç',fx:[1.6,1.3,.7]},{w:'chip',tag:'Seç',fx:[1.1,.85,1.4]}]},
+ h16:(n,g)=>{const[m,Dv,pv,a,k]=n,F1=pv/10*egA_(Dv),Fr=m*(9.81+a)*k;return[{w:'chip',tag:'Seç',fx:[4,.25,10]},{w:'rig',tag:'Ekle ve dene',sc:'vac',P:{m},x:{min:1,max:12,st:1,u:'adet',v:1,int:1},out:x=>x*F1,need:Fr,exact:g.q[1].a,
+  msg:{low:o=>`Plaka düştü: ${bzFmt(o)} N tutuyor, ${bzFmt(Fr)} N lazım.`,high:o=>`Tuttu ama fazla vantuz: gereksiz hava ve maliyet. En azını bul.`,ok:o=>`En az vantuzla güvenle tutuyor: ${bzFmt(o)} N.`},gl:'Tutma kuvveti'}]},
+ h17:(n,g)=>{const[m,v,Em]=n;return[{w:'kur',tag:'Doğru formülü seç',o:[{f:'E = ½ · m · v²',v:m*v*v/2,ok:1},{f:'E = m · v²',v:m*v*v,why:'Kinetik enerjide ½ var.'},{f:'E = ½ · m · v',v:m*v/2,why:'Hızın karesi alınır: hız iki katına çıkınca enerji dört kat.'},{f:'E = m · g · v',v:m*9.81*v,why:'Bu güç gibi bir şey; hareket enerjisi ½·m·v².'}]},
+  {w:'rig',tag:'Hızı ayarla ve dene',sc:'speed',P:{m,Em},x:{min:.05,max:2,st:.01,u:'m/s',v:.2},out:x=>m*x*x/2,need:Em,rev:1,lo:.86,hi:1,
+  msg:{low:o=>`Güvenli ama yavaş: ${bzFmt(o)} J. Daha hızlı gidebilirsin.`,high:o=>`BAM! ${bzFmt(o)} J, yastık ${egF2(Em,1)} J taşıyor.`,ok:o=>`Yastığın sınırına yakın, güvenli: ${bzFmt(o)} J.`},gl:'Çarpma enerjisi'}]},
+ h18:(n,g)=>{const[m,pb,s,t]=n,Ds=g.q[0].a,A=egA_(Ds),V=A*s/1e6,Dm=Math.sqrt(4*m*9.81*2/(pb/10)/Math.PI);return[{w:'std',tag:'Katalogdan seç',nt:`Gereken en küçük çap ≈ Ø${egF2(Dm,1)} mm`},{w:'kur',tag:'Doğru formülü seç',nt:`Ø${Ds} ile strok hacmi V = ${bzFmt(V)} L`,o:[
+  {f:'Q = V · (p + 1) / t · 60',v:V*(pb+1)/t*60,ok:1},{f:'Q = V · p / t · 60',v:V*pb/t*60,why:'Serbest hava: p + 1.'},{f:'Q = V · (p + 1) / t',v:V*(pb+1)/t,why:'Bu litre/saniye; dakikaya çevirmek için × 60.'},{f:'Q = V · (p + 1) · t · 60',v:V*(pb+1)*t*60,why:'Süreye bölünür.'}]}]},
+ h19:(n,g)=>{const[Fk,L1,L2,D]=n,A=egA_(D);return[{w:'kur',tag:'Doğru formülü seç',o:[{f:'F = F<sub>sıkma</sub> · L₂ / L₁ · 1,3',v:Fk*L2/L1*1.3,ok:1},{f:'F = F<sub>sıkma</sub> · L₁ / L₂ · 1,3',v:Fk*L1/L2*1.3,why:'Kaldıraç ters kurulmuş: silindirin kolu uzunsa daha az kuvvet gerekir.'},{f:'F = F<sub>sıkma</sub> · L₂ / L₁',v:Fk*L2/L1,why:'%30 emniyet payı unutuldu.'},{f:'F = F<sub>sıkma</sub> · 1,3',v:Fk*1.3,why:'Kaldıraç oranı hesaba katılmadı.'}]},
+  {w:'rig',tag:'Çevir ve dene',sc:'clamp',P:{D,lb:'parça'},x:{min:0,max:10,st:.05,u:'bar',v:3},out:x=>A*x/10,need:g.q[0].a,lo:.97,hi:1.06,
+  msg:{low:o=>`Yetmedi: silindir ${bzFmt(o)} N, ${bzFmt(g.q[0].a)} N lazım.`,high:o=>`Fazla: ${bzFmt(o)} N. Parçayı ve kolu zorlar.`,ok:o=>`Tamam: silindir ${bzFmt(o)} N, parçada ≈ ${bzFmt(o*L1/L2)} N.`},gl:'Silindir kuvveti'}]},
+ h20:(n,g)=>{const[D1,s1,D2,s2,pb,nc,t,dp]=n;const Q=g.q[0].a;return[{w:'chip',tag:'Seç',fx:[.5,2,1/nc*2]},{w:'kur',tag:'Doğru formülü seç',o:[{f:'V = Q · t / 60 / Δp',v:Q*t/60/dp,ok:1},{f:'V = Q · t / Δp',v:Q*t/dp,why:'Q dakikalık; saniyeyi dakikaya çevir: /60.'},{f:'V = Q · t / 60 · Δp',v:Q*t/60*dp,why:'İzin verilen düşüm büyüdükçe tank küçülür: bölünür.'},{f:'V = Q / 60 / Δp',v:Q/60/dp,why:'Süre unutuldu.'}]}]}
+};
+const BZSTD=a=>{const i=egStd.indexOf(a),b=Math.max(0,Math.min(i-2,egStd.length-6)),L=egStd.slice(b,b+6);return L.map(v=>({v,ok:v===a}))};
+
+/* ---- yeni: hızlı karşılaştırma ---- */
+const BZK_N=8;
+function bzKiyas(kind){const R=[];let guard=0;while(R.length<BZK_N&&guard++<500){
+  if(kind==='F'){const D1=egPick([20,25,32,40,50,63,80]),D2=egPick([20,25,32,40,50,63,80]),p1=egPick([3,3.5,4,4.5,5,5.5,6,6.5,7,8]),p2=egPick([3,3.5,4,4.5,5,5.5,6,6.5,7,8]);if(D1===D2)continue;
+   const F1=egA_(D1)*p1/10,F2=egA_(D2)*p2/10,r=Math.max(F1,F2)/Math.min(F1,F2);if(r<1.08||r>1.7)continue;R.push({a:{D:D1,t:`${egF2(p1,1)} bar`,v:F1},b:{D:D2,t:`${egF2(p2,1)} bar`,v:F2},u:'N'})}
+  else{const D1=egPick([25,32,40,50,63]),D2=egPick([25,32,40,50,63]),s1=egPick([50,100,150,200,300,400]),s2=egPick([50,100,150,200,300,400]),p1=egPick([4,5,6,7]),p2=egPick([4,5,6,7]);if(D1===D2&&s1===s2)continue;
+   const c=(D,s,p)=>(2*egA_(D)-egA_(egRod[D]))*s/1e6*(p+1),C1=c(D1,s1,p1),C2=c(D2,s2,p2),r=Math.max(C1,C2)/Math.min(C1,C2);if(r<1.1||r>1.8)continue;
+   R.push({a:{D:D1,t:`${s1} mm · ${p1} bar`,v:C1},b:{D:D2,t:`${s2} mm · ${p2} bar`,v:C2},u:'Nl'})}}
+ return R}
+function bzMini(D,s){const h=18+D*.55,w=70+(s||150)*.12,y=42-h/2;return`<svg viewBox="0 0 160 84"><rect x="${80-w/2}" y="${y}" width="${w}" height="${h}" rx="5" style="fill:#cfd8dc;stroke:#5b6b73;stroke-width:1.5"/><rect x="${80+w/2}" y="${42-4}" width="${26}" height="8" style="fill:#9aa7ae;stroke:#5b6b73"/><rect x="${80-w/2+w*.35}" y="${y}" width="5" height="${h}" style="fill:#5b6b73"/></svg>`}
+EGX.push(
+ {id:'h23',t:'Hangisi daha çok iter?',tp:'hesap',konu:'Karşılaştırma',zr:1,kq:'F',sen:'Hesap yok, sezgi var. İki silindirden hangisinin daha çok kuvvet vereceğini tahmin et. Çap mı, basınç mı daha etkili?',hd:`${BZK_N} turun en az 6’sını bil.`,kur:['Kuvvet çapın karesiyle, basınçla doğrusal artar.'],pr:[],ck:[{t:`${BZK_N} turdan en az 6 doğru`}],
+  gen(){return{txt:'Her turda iki silindir var. Daha çok <b>itme kuvveti</b> verene dokun.',q:[],kiyas:bzKiyas('F'),st:['F = p · A, A = π·D²/4','Çap 1,25 kat büyürse alan ≈ 1,56 kat büyür; basınç 1,25 kat artarsa kuvvet sadece 1,25 kat artar.','Bu yüzden çap farkı çoğu zaman basınç farkından ağır basar.']}},
+  nd:'Kuvvet basınçla doğrusal, çapla karesel büyür. Ø40’tan Ø50’ye geçmek, 4 bardan 6 bara çıkmakla neredeyse aynı etkiyi verir.',sh:'Sahada basıncı artırmak kolay görünür ama tüm hattı etkiler. Kuvvet yetmiyorsa önce bir üst çapa bakılır.'},
+ {id:'h24',t:'Hangisi daha çok hava yer?',tp:'hesap',konu:'Karşılaştırma',zr:2,kq:'C',sen:'Kompresörü yoran hangisi? Çap, strok ve basınç birlikte değişiyor; çevrim başına daha çok hava harcayanı bul.',hd:`${BZK_N} turun en az 6’sını bil.`,kur:['Tüketim ≈ çap² × strok × (p + 1).'],pr:[],ck:[{t:`${BZK_N} turdan en az 6 doğru`}],
+  gen(){return{txt:'Her turda iki silindir var. Çevrim başına daha çok <b>serbest hava</b> harcayana dokun.',q:[],kiyas:bzKiyas('C'),st:['Çevrim başına tüketim = (2A − a) · s · (p + 1)','Çap karesel, strok doğrusal, basınç (p + 1) olarak etkiler.','6 bar’dan 4 bar’a inmek tüketimi 7/5 = %29 azaltır.']}},
+  nd:'Hava tüketimi çapın karesi, strok ve mutlak basınçla büyür. Gereğinden büyük çap ve yüksek basınç, kompresör faturasına doğrudan yansır.',sh:'Kısa strok ve doğru çap, hattaki basıncı düşürmekten daha çok tasarruf sağlar. Ölü hortum hacimlerini de unutma.'});
+
+/* ---- durum ve çizim ---- */
+function bzInit(C){const ex=C.ex,g=C.g;if(C.bz)return C.bz;
+ if(g.kiyas){C.bz={k:1,i:0,ans:[]};return C.bz}
+ const f=BZ[ex.id];if(!f)return null;let defs;try{defs=f(bzNums(g.txt),g)}catch(e){return null}if(!defs||defs.length!==g.q.length)return null;
+ C.bz={defs,w:defs.map((d,i)=>{const q=g.q[i];const s={tries:0,ok:false,bad:[],x:d.x?d.x.v:null,st:'idle',last:null};
+  if(d.w==='chip')s.opts=bzDist(q.a,d.fx);else if(d.w==='std')s.opts=BZSTD(q.a);else if(d.w==='kur')s.opts=bzShuf(d.o.map(o=>({...o})));return s})};return C.bz}
+const bzStars=t=>t<=1?3:t===2?2:1;
+function bzCard(C,i,lock){const B=C.bz,d=B.defs[i],s=B.w[i],q=C.g.q[i],show=C.shown&&!s.ok;
+ let h=`<div class="bzc${s.ok?' ok':''}${lock?' lock':''}"><div class="bzh"><b>${i+1}. ${esc(T(q.l))}${q.u?` <small style="color:var(--mut);font-weight:600">(${q.u})</small>`:''}</b>${s.ok?`<span class="bzst">${'★'.repeat(bzStars(s.tries))}${'☆'.repeat(3-bzStars(s.tries))}</span>`:''}</div><span class="bztag">${esc(T(d.tag))}</span>`;
+ if(d.nt)h+=`<p style="margin:2px 0 8px;font-size:13px;color:var(--mut)">${d.nt}</p>`;
+ if(d.w==='rig'){const P={...d.P};if(d.sc==='vac')P.n=s.x;h+=bzScene(d.sc,s.st,P);
+  const o=s.last;if(o!=null){const mx=Math.max(d.need,o)*1.25,cls=s.st==='ok'?'':s.st;h+=`<div class="bzg ${cls}"><span style="width:${Math.min(100,o/mx*100)}%"></span><i style="left:${d.need/mx*100}%"></i><em style="left:${d.need/mx*100}%">${d.rev?'sınır':'gereken'} ${bzFmt(d.need)}</em></div><div class="bzgl"><span>${esc(d.gl)}: <b>${bzFmt(o)}</b></span></div>`}
+  if(!s.ok&&!show){h+=`<div class="bzrow"><button class="bzpm" data-bz="dec" data-i="${i}">−</button><input type="range" min="${d.x.min}" max="${d.x.max}" step="${d.x.st}" value="${s.x}" data-bzr="${i}"><button class="bzpm" data-bz="inc" data-i="${i}">+</button><output id="bzo${i}">${egF2(s.x,2)}<small>${d.x.u}</small></output></div><button class="bztry" data-bz="try" data-i="${i}">${T('Dene')}</button>`}
+  else h+=`<div class="bzrow"><output style="text-align:left">${egF2(s.ok?s.x:q.a,2)}<small>${d.x.u}</small></output></div>`;
+  if(s.st!=='idle'&&s.last!=null)h+=`<p class="bzfb ${s.st}">${esc(d.msg[s.st](s.last))}</p>`;
+  if(s.tries>=3&&!s.ok&&!show)h+=`<p style="font-size:12.5px;color:var(--mut);margin:6px 0 0">${T('İpucu: verdiğin değer ile çıkan sonuç orantılı. Gereken / bulunan oranıyla çarp.')}</p>`}
+ else if(d.w==='chip'||d.w==='std'){h+=`<div class="bzch${d.w==='std'?' std':''}">${s.opts.map((o,k)=>{const c=(s.ok||show)&&o.ok?'ok':s.bad.includes(k)?'no':'';return`<button data-bz="pick" data-i="${i}" data-k="${k}" class="${c}"${s.ok||show||s.bad.includes(k)?' disabled':''}>${d.w==='std'?'Ø'+o.v:bzFmt(o.v)}<small>${d.w==='std'?'':q.u}</small></button>`}).join('')}</div>`;
+  if(d.w==='std'&&s.bad.length&&!s.ok){const k=s.bad[s.bad.length-1],v=s.opts[k].v;h+=`<p class="bzwhy">${v<q.a?`Ø${v} yetmez: alan küçük, kuvvet yetişmiyor.`:`Ø${v} çalışır ama gereğinden büyük: daha pahalı, daha çok hava yer.`}</p>`}
+  if(d.w==='chip'&&s.bad.length&&!s.ok)h+=`<p class="bzwhy">${T('Olmadı. Birimlere ve çarpanlara bir daha bak; kafadan kaba bir tahmin yap.')}</p>`}
+ else if(d.w==='kur'){h+=`<div class="bzk">${s.opts.map((o,k)=>{const c=(s.ok||show)&&o.ok?'ok':s.bad.includes(k)?'no':'';const r=c?`<span class="r">= ${bzFmt(o.v)} ${q.u}${c==='no'&&o.why?' — '+esc(T(o.why)):''}</span>`:'';return`<button data-bz="pick" data-i="${i}" data-k="${k}" class="${c}"${s.ok||show||s.bad.includes(k)?' disabled':''}><span class="f">${o.f}</span>${r}</button>`}).join('')}</div>`}
+ return h+'</div>'}
+function bzKCard(C){const B=C.bz,R=C.g.kiyas,r=R[Math.min(B.i,R.length-1)],done=B.i>=R.length,sc=B.ans.filter(x=>x).length;
+ let h=`<div class="bzrd">${R.map((_,j)=>`<i class="${j<B.ans.length?(B.ans[j]?'ok':'no'):j===B.i?'cur':''}"></i>`).join('')}</div>`;
+ if(done){const win=sc>=6;return h+`<div class="bzsum" style="${win?'':'background:#fff5e6'}"><b>${sc} / ${R.length} ${T('doğru')}</b>${win?`<span>${'★'.repeat(sc>=8?3:sc>=7?2:1)}${'☆'.repeat(3-(sc>=8?3:sc>=7?2:1))}</span>`:`<p style="margin:6px 0 0">${T('En az 6 lazım. Yeni turlarla tekrar dene.')}</p>`}</div>`}
+ const pk=B.pick;const card=(o,k)=>{const big=r.a.v>r.b.v?'a':'b',c=pk==null?'':k===big?'ok':pk===k?'no':'';return`<button data-bz="kp" data-k="${k}" class="${c}"${pk!=null?' disabled':''}>${bzMini(o.D,C.ex.kq==='C'?parseInt(o.t):150)}<b>Ø${o.D}</b><small>${o.t}</small>${pk!=null?`<small style="color:var(--ink)">${bzFmt(o.v)} ${r.u}</small>`:''}</button>`};
+ h+=`<div class="bzc"><div class="bzh"><b>${T('Tur')} ${B.i+1}/${R.length}</b></div><div class="bzv">${card(r.a,'a')}${card(r.b,'b')}</div>`;
+ if(pk!=null){const big=r.a.v>r.b.v?r.a:r.b,sm=big===r.a?r.b:r.a;h+=`<p class="bzfb ${B.ans[B.ans.length-1]?'ok':'high'}">${B.ans[B.ans.length-1]?T('Doğru!'):T('Olmadı.')} ${T('Fark')} ×${egF2(big.v/sm.v,2)}.</p><button class="bznx" data-bz="kn">${B.i+1<R.length?T('Sonraki')+' ›':T('Sonucu gör')}</button>`}
+ return h+'</div>'}
+function bzDone(C){const B=C.bz;if(B.k)return B.i>=C.g.kiyas.length&&B.ans.filter(x=>x).length>=6;return B.w.every(s=>s.ok)}
+{const _c=egCalc;egCalc=function(){const C=EGC;if(!C||!bzInit(C))return _c.apply(this,arguments);
+ const ex=C.ex,g=C.g,B=C.bz,ok=bzDone(C);if(ok&&!C.res){C.res=[true];EGD.s[ex.id]=EGD.s[ex.id]||(EGD.v[ex.id]?2:1);egSave()}
+ let h=`<div class="akh"><button class="akx" data-e="back" aria-label="${T('Geri')}">‹</button><div class="akt"><b>${esc(T(ex.t))}</b><small>${esc(T(ex.konu))}</small></div>${egGear(ex.zr)}</div><div class="akbd egdt">`;
+ h+=`<div class="akrk egq">${g.txt}</div>`;
+ if(B.k)h+=bzKCard(C);
+ else{if(ok){const t=B.w.reduce((a,s)=>a+bzStars(s.tries),0),n=B.w.length*3,st=Math.round(t/n*3);h+=`<div class="bzsum"><b>${T('Tamam!')}</b><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></div>`}
+  let lock=false;B.defs.forEach((d,i)=>{h+=bzCard(C,i,lock&&!C.shown);if(!B.w[i].ok)lock=true})}
+ if(ok||C.shown){h+=`<div class="egnd" style="margin-top:12px"><b>${ok?T('Adım adım'):T('Çözüm')}</b><ol class="egsteps">${g.st.map(x=>`<li>${x}</li>`).join('')}</ol><b>${T('Neden böyle?')}</b><p>${esc(T(ex.nd))}</p><b>${T('Sahada')}</b><p>${esc(T(ex.sh))}</p></div>`}
+ h+='</div><div class="akft">';
+ const kEnd=B.k&&B.i>=g.kiyas.length;
+ h+=ok||C.shown||kEnd?`<button data-e="lib2" style="flex:1">${T('Kütüphane')}</button><button class="p" data-e="calcnew">${T('Yeni değerlerle')}</button>`:`<button data-e="calcsol" style="flex:1">${T('Çözümü göster')}</button>`;
+ return h+'</div>'}}
+function bzRe(){const bd=$('eg').querySelector('.akbd'),st=bd?bd.scrollTop:0;egDraw();const b2=$('eg').querySelector('.akbd');if(b2)b2.scrollTop=st}
+document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-bzr]');if(!r||!EGC||!EGC.bz)return;const i=+r.dataset.bzr,s=EGC.bz.w[i],d=EGC.bz.defs[i];s.x=+r.value;const o=$('bzo'+i);if(o)o.innerHTML=`${egF2(s.x,2)}<small>${d.x.u}</small>`},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bz]');if(!b||!EGC||!EGC.bz)return;e.stopPropagation();e.preventDefault();const C=EGC,B=C.bz,a=b.dataset.bz,i=+b.dataset.i;
+ if(a==='kp'){if(B.pick!=null)return;const r=C.g.kiyas[B.i],big=r.a.v>r.b.v?'a':'b';B.pick=b.dataset.k;B.ans.push(B.pick===big);bzRe();return}
+ if(a==='kn'){B.i++;B.pick=null;bzRe();return}
+ const d=B.defs[i],s=B.w[i],q=C.g.q[i];
+ if(a==='dec'||a==='inc'){s.x=Math.min(d.x.max,Math.max(d.x.min,+(s.x+(a==='inc'?1:-1)*d.x.st).toFixed(4)));const r=$('eg').querySelector(`[data-bzr="${i}"]`);if(r)r.value=s.x;const o=$('bzo'+i);if(o)o.innerHTML=`${egF2(s.x,2)}<small>${d.x.u}</small>`;return}
+ if(a==='try'){s.tries++;const o=d.out(s.x);s.last=o;
+  if(d.exact!=null)s.st=s.x===d.exact?'ok':s.x<d.exact?'low':'high';
+  else{const r=s.x/q.a;s.st=r<d.lo?'low':r>d.hi?'high':'ok'}
+  if(s.st==='ok')s.ok=true;bzRe();return}
+ if(a==='pick'){const k=+b.dataset.k;s.tries++;if(s.opts[k].ok){s.ok=true}else s.bad.push(k);bzRe();return}},true);
+{const _n=egCalcNew;egCalcNew=function(){_n.apply(this,arguments)}}
+/* metinler */
+try{EGTM.hesap.d='Çevir, dene, seç: hesap makinesi gerekmez'}catch(e){}
+EGX.forEach(x=>{if(x.tp==='hesap'&&(BZ[x.id]||x.kq))x.kur=x.kur.filter(k=>!/tolerans/i.test(k))});
+/* usta kartı */
+{const _c=egCalc;egCalc=function(){let h=_c.apply(this,arguments);const C=EGC;if(C&&C.bz&&(bzDone(C)||C.shown)&&!h.includes('data-us="open"')){const i=h.lastIndexOf('</div><div class="akft">');if(i>0)h=h.slice(0,i)+usCard('Nasıl düşündüğümü adım adım anlatayım mı? Hesap makinesine gerek yok, mantığı yeter.')+h.slice(i)}return h}}
+/* ===== Başlarken yol gösterici: neye bakmalı? ===== */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.hintb{position:fixed;left:10px;right:10px;bottom:52px;z-index:46;max-width:540px;margin:0 auto;background:var(--card);border:1.5px solid #f59e0b;border-radius:16px;box-shadow:0 8px 26px rgba(0,0,0,.18);padding:11px 12px;display:flex;gap:10px;align-items:flex-start}
+.hintb[hidden]{display:none}.hintb .usav{width:40px;height:40px;flex-basis:40px}.hintb .ht{flex:1;min-width:0}.hintb .ht small{display:block;font:800 10.5px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#b45309}
+.hintb .ht p{margin:3px 0 8px;font-size:13.8px;line-height:1.45}.hintb .ht button{border:0;border-radius:10px;background:#0f7a6c;color:#fff;font:800 13px system-ui;padding:8px 14px;cursor:pointer}
+.hintc{position:fixed;right:12px;bottom:60px;z-index:44;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 12px;font:800 12.5px system-ui;color:#b45309;box-shadow:0 3px 10px rgba(0,0,0,.12);cursor:pointer}
+.hintc[hidden]{display:none}
+.hintov{pointer-events:none}.hintov .hr{fill:rgba(245,158,11,.10);stroke:#f59e0b;animation:hintP 1.1s ease-in-out infinite}
+@keyframes hintP{0%,100%{stroke-opacity:1;fill-opacity:1}50%{stroke-opacity:.35;fill-opacity:.3}}
+.hintov text{font-weight:800;fill:#fff;font-family:system-ui,sans-serif}
+</style>`);
+document.body.insertAdjacentHTML('beforeend','<div class="hintb" id="hintb" hidden><div class="usav">'+US_AVS.n+'</div><div class="ht"><small>Nereden başlamalı?</small><p id="hintt"></p><button type="button" id="hintok">Anladım</button></div></div><button class="hintc" id="hintc" type="button" hidden>💡 İpucu</button>');
+let HINT=null;
+function usHint(ex){let D;try{D=usDiffEx(ex)}catch(e){return null}const A=D.A,B=D.B,nm=id=>{const c=A.by[id]||B.by[id];return c?(A.tg[id]||B.tg[id]||T(c.n).split(',')[0]):''};
+ const act=c=>!!S[c.k].cy||/Vantuz|motor|kas|tutucu|Körüklü|nozul/.test(c.n);
+ if(ex.tp==='ariza'){const ids=A.C.filter(act).map(c=>c.id).slice(0,2);return{ids,t:'Önce belirtiyi gör: Uygulama sekmesinde devreyi çalıştır ve bu elemanı izle. Ne yapmalıydı, ne yapıyor? Sonra havanın yolunu buradan geriye doğru takip et.'}}
+ for(const x of D.chg){const o=A.by[x.id],c=B.by[x.id];if(!o||!c)continue;const n=nm(x.id);
+  if(o.bo!==c.bo&&c.bo)return{ids:[x.id],t:`${n} silindirinin çapına bak. Verdiği kuvvet bu işe yetiyor mu? Kuvvet çapın karesiyle büyür.`};
+  if(o.vp&&c.vp&&o.vp.d!==c.vp.d)return{ids:[x.id],t:'Vantuzlara bak: bu yükü güvenle tutacak kadar büyükler mi?'};
+  if(o.sq!==c.sq&&c.sq!=null)return{ids:[x.id],t:'Ejektörün emiş kapasitesine bak: yüzeydeki kaçağı karşılayabiliyor mu?'};
+  if(o.set!==c.set&&c.set!=null){if(/egülatör|FRL/.test(c.n))return{ids:[x.id],t:`${n} basınç ayarına bak. Ürüne ya da yüke ne kadar kuvvet gidiyor?`};
+   if(/Zaman/.test(c.n))return{ids:[x.id],t:`${n} gecikme süresine bak: bekleme yeterince uzun mu?`};return{ids:[x.id],t:`${n} ayar değerine bak: ne zaman sinyal veriyor?`}}
+  if(o.kf!==c.kf&&c.kf!=null)return{ids:[x.id],t:`${n} kısma ayarına bak: hava yeterince geçebiliyor mu?`};
+  if(o.n!==c.n)return{ids:[x.id],t:`${n} elemanının tipine bak: bu iş için doğru eleman mı?`};
+  if(JSON.stringify(o.lm)!==JSON.stringify(c.lm))return{ids:[x.id],t:`${n} makaralı valfine bak: hangi hareketin sonunda basılıyor?`};
+  return{ids:[x.id],t:`${n} elemanına bak: ayarında ya da tipinde bir sorun olabilir.`}}
+ if(D.add.length){const ad=new Set(D.add),ids=[];D.wAdd.forEach(w=>[w.a[0],w.b[0]].forEach(id=>{if(!ad.has(id)&&A.by[id]&&!ids.includes(id))ids.push(id)}));const f=ids.slice(0,2);
+  if(ex.tp==='proses')return{ids:f,t:`${f.map(nm).join(' ile ')} arasındaki hatta bak. Ürüne ne oluyor? Önce simülasyonda gör, bu hatta neyin eksik olduğunu düşün.`};
+  return{ids:f,t:`${f.map(nm).join(' ile ')} arasına bak. Mevcut parçalar istenen işi tek başına yapabiliyor mu, arada bir eleman eksik mi?`}}
+ if(D.rem.length)return{ids:D.rem.map(c=>c.id).slice(0,2),t:'Bu elemana bak: devrede gerçekten bir görevi var mı?'};
+ if(D.wAdd.length||D.wRem.length){const ids=[];[...D.wAdd,...D.wRem].forEach(w=>[w.a[0],w.b[0]].forEach(id=>{if(A.by[id]&&!ids.includes(id))ids.push(id)}));
+  const pick=ids.filter(id=>!act(A.by[id])).slice(0,3);const f=pick.length?pick:ids.slice(0,2);
+  if(ex.tp==='sira')return{ids:f,t:'Sinyal elemanlarına bak: her biri hangi hareketin bittiğini haber veriyor, sinyali hangi valfe gitmeli?'};
+  if(D.wRem.length&&!D.wAdd.length)return{ids:f,t:'Bu hortumların nereye gittiğine bak: hepsi gerçekten gerekli mi?'};
+  return{ids:f,t:'Boşta kalan portlara bak: hava nereden gelip nereye gitmeli?'}}
+ return null}
+function hintPos(){let bot=8;[$('pbar'),document.body.classList.contains('phd')?null:$('pal')].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.height>0&&r.top<innerHeight)bot=Math.max(bot,innerHeight-r.top+8)});$('hintb').style.bottom=bot+'px';$('hintc').style.bottom=(bot+4)+'px'}
+function hintShow(){if(!HINT)return;$('hintt').textContent=T(HINT.t);HINT.on=true;$('hintb').hidden=false;$('hintc').hidden=true;hintPos();draw()}
+function hintHide(keep){if(HINT)HINT.on=false;$('hintb').hidden=true;$('hintc').hidden=!(keep&&HINT&&EG&&EG.ex===HINT.ex);if(!$('hintc').hidden)hintPos();draw()}
+$('hintok').onclick=()=>hintHide(true);$('hintc').onclick=()=>hintShow();
+function hintOv(){if(!HINT||!HINT.on)return;if(!EG||EG.ex!==HINT.ex||!document.body.classList.contains('egon')){hintHide(false);return}
+ const k=vb.w/(svg.getBoundingClientRect().width||400),by={};comps.forEach(c=>by[c.id]=c);let h='';
+ HINT.ids.forEach(id=>{const c=by[id];if(!c)return;const b=cb(c),p=9*k,cx=(b[0]+b[2])/2;h+=`<rect class="hr" x="${b[0]-p}" y="${b[1]-p}" width="${b[2]-b[0]+2*p}" height="${b[3]-b[1]+2*p}" rx="${10*k}" style="stroke-width:${3*k};stroke-dasharray:${8*k} ${5*k}"/>`;
+  const w=58*k,hh=20*k,y=b[1]-p-hh-4*k;h+=`<g><rect x="${cx-w/2}" y="${y}" width="${w}" height="${hh}" rx="${hh/2}" style="fill:#f59e0b;stroke:none"/><text x="${cx}" y="${y+hh/2}" text-anchor="middle" dominant-baseline="central" style="font-size:${11.5*k}px;fill:#fff;stroke:none">👀 Bak</text></g>`});
+ svg.insertAdjacentHTML('beforeend',`<g class="hintov">${h}</g>`)}
+{const _d=draw;draw=function(){_d.apply(this,arguments);try{hintOv()}catch(e){}}}
+{const _s=egStart;egStart=function(id){HINT=null;$('hintb').hidden=true;$('hintc').hidden=true;const r=_s.apply(this,arguments);const ex=EG&&EG.ex;
+ if(ex&&typeof ex.b==='function'&&typeof ex.sol==='function'&&ex.tp!=='hesap'&&ex.tp!=='devreye'){const H=usHint(ex);if(H&&H.ids&&H.ids.length){HINT={...H,ex,on:false};let n=0;const tm=setInterval(()=>{n++;if(!HINT||!EG||EG.ex!==ex||n>400){clearInterval(tm);return}if(!EG.open&&$('eg').hidden&&document.body.classList.contains('egon')){clearInterval(tm);setTimeout(()=>{if(HINT&&EG&&EG.ex===ex)hintShow()},350)}},250)}}return r}}
+{const _l=egLeave;egLeave=function(){HINT=null;$('hintb').hidden=true;$('hintc').hidden=true;return _l.apply(this,arguments)}}
+/* çözüm gösterilince ipucu kalkar */
+document.addEventListener('click',e=>{if(e.target.closest('[data-e="sol"]')&&HINT){HINT=null;$('hintb').hidden=true;$('hintc').hidden=true}},true);
+/* ipucu açıkken sahne paneli ve çözüm şeridi çakışmasın */
+{const _p=typeof solBar==='function'?solBar:null}
 
 let EGC=null;
 const egNum=v=>{const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(x)?x:null};
